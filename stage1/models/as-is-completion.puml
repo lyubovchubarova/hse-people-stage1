@@ -1,0 +1,30 @@
+@startuml as-is-completion
+!theme plain
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam activityFontSize 15
+skinparam activityDiamondFontSize 15
+skinparam ArrowFontSize 15
+skinparam legendFontSize 15
+skinparam titleFontSize 19
+skinparam wrapWidth 330
+skinparam shadowing false
+title M02. Исходный процесс — P5–P6
+start
+:Вход P5: ДС из M01/P4;\nответственный проверяет ДС;
+while (ДС требует исправления?) is (да)
+:Ответственный: «Вернуть»;\nHR · P4: исправить, «Продолжить»;\nответственный · P5: повторить проверку;
+endwhile (нет)
+:Ответственный · P5\nПечать ДС/заявления + подписи;
+:Сотрудник + ответственный\nПодписать оба; экземпляр ДС → сотруднику;
+:Ответственный · P5\nОригиналы — у себя; сканы — бухгалтерии;\nкомментарий + список расходов; «Продолжить»;
+:Сотрудник · P6\nОригиналы расходов + авансовый отчёт;
+:Новый руководитель · P6\nПодписать авансовый отчёт;
+:Сотрудник · P6\nОтчёт и подтверждения → бухгалтерии;\n«Завершить» — заявка закрыта;
+stop
+legend bottom
+Вариант 11, с. 15–16. ДС: руководитель сотрудника.
+Заявление: линейный, HR-руководитель, директор.
+Расходные документы — полный состав в отчёте.
+endlegend
+@enduml

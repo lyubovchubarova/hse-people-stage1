@@ -1,0 +1,33 @@
+@startuml as-is-entry
+!theme plain
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam activityFontSize 15
+skinparam activityDiamondFontSize 15
+skinparam ArrowFontSize 15
+skinparam legendFontSize 15
+skinparam titleFontSize 19
+skinparam wrapWidth 330
+skinparam shadowing false
+title M01. Исходный процесс — P1–P4
+start
+:Сотрудник · P1\nЗаявление + ответственный дивизиона;\n«Завершить оформление заявки»;
+repeat
+:Ответственный · P2\nПроверить / исправить заявку;
+while (Нужны сведения сотрудника?) is (да)
+:Ответственный: вопросы в комментарии;\nсотрудник · P3: прочитать;
+if (Сотрудник отменяет?) then (да)
+:«Отменить» — заявка закрыта;
+stop
+endif
+:Сотрудник: уточнить, «Продолжить»;\nответственный: повторить проверку P2;
+endwhile (нет)
+:Ответственный · P2\nВерное заявление: вложить и проверить;\n«Продолжить»;
+:HR · P4: готовить ДС по заявлению;\nвопросы — комментарий + «Вернуть»;
+repeat while (HR вернул с вопросами?) is (да — к P2) not (нет)
+:HR: шаблон переезда / продления;\nвложить ДС, «Продолжить» → M02/P5;
+detach
+legend bottom
+Вариант 11, с. 14–15. Решение о переезде уже принято.
+endlegend
+@enduml

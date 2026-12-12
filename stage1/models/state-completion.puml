@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam nodesep 20
+skinparam ranksep 24
+title M05b Согласования и расходы
+state "Согласования\nmanagement_approvals" as M
+state "Подпись сотрудника\nemployee_signing" as E
+state "Подписанный пакет\ncoordinator_signatures" as S
+state "Сбор расходов\nexpense_collection" as R
+state "Новый руководитель\nadvance_manager_review" as N
+state "Бухгалтерия\naccounting_review" as A
+state "Закрытие сотрудником\nemployee_close" as C
+state "Завершена\ncompleted" as F
+M --> M : approve [<3]
+M --> E : approve [=3]
+E --> S : sign
+S --> R : register_signatures
+R --> N : submit_expenses
+N --> A : approve_expenses
+A --> R : return_expenses
+A --> C : accept_accounting
+C --> F : close
+F --> [*]
+note bottom of F
+return_to_review → M05a coordinator_review.
+Новая версия заявления или ДС в M:
+approvals=[]; → проверка ДС M05a.
+end note
+@enduml

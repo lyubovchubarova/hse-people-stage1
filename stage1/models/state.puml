@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+scale max 1000*1200
+title M05 Состояния People v2
+[*] --> draft
+draft --> coordinator_review : сотрудник / заявление
+draft --> cancelled : сотрудник / отмена
+coordinator_review --> employee_revision : координатор / вопрос
+employee_revision --> coordinator_review : сотрудник / уточнение
+employee_revision --> cancelled : сотрудник / отмена
+coordinator_review --> hr_preparation : координатор / проверено
+hr_preparation --> coordinator_questions : HR / вопрос
+coordinator_questions --> hr_preparation : координатор / ответ
+hr_preparation --> coordinator_document_review : HR / ДС
+coordinator_document_review --> hr_preparation : координатор / исправить
+coordinator_document_review --> management_approvals : координатор / проверено
+management_approvals --> coordinator_review : руководитель / вернуть
+management_approvals --> employee_signing : три актуальных согласования
+employee_signing --> coordinator_signatures : сотрудник / внешняя подпись
+coordinator_signatures --> expense_collection : координатор / сканы и оригиналы
+expense_collection --> advance_manager_review : сотрудник / пакет расходов
+advance_manager_review --> accounting_review : новый руководитель / внешняя подпись
+accounting_review --> expense_collection : бухгалтерия / замечание
+accounting_review --> employee_close : бухгалтерия / пакет получен
+employee_close --> completed : сотрудник / завершить
+completed --> [*]
+cancelled --> [*]
+note right of draft
+T.version: устаревшая команда даёт 409.
+Назначение + состояние + версия обязательны.
+Значимая новая версия заявления/ДС:
+старые approvals недействительны, повтор согласований.
+Три approvals имеют общий механизм; G08 открыт.
+Это учёт внешних подписей, выплаты отсутствуют.
+end note
+@enduml

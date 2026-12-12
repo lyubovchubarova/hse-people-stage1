@@ -1,0 +1,10 @@
+id,date,actor,action,artifacts,basis,human_gate,gate_status
+S1-01,2026-12-12,Основной агент,Проверка задания и прежнего отчёта,PLAN.md; case-audit.md,Описание задания с.1–3; вариант11 с.14–16,G1-S,pending
+S1-02,2026-12-12,Независимый агент case audit,"Сверка маршрута, подписей и Excel; реконструкция ASIS",case-audit.md; models/as-is-*,Только исходный вариант11,G1-S,pending
+S1-03,2026-12-12,Независимый агент portal audit,"Сверка кода, API, ролей и существующих тестов",portal-audit.md,server/*.mjs; app/client.tsx; tests/backend.test.mjs,G1-S,pending
+S1-04,2026-12-12,Основной агент,Формулировка FR/EARS/NFR/KPI/AI и реестра разрывов,content.py; requirements.json,Исходный кейс; оба аудита; актуальный код,G1-S,pending
+S1-05,2026-12-12,Основной агент,Обновление Activity/State доступа и отчётности; локальный PlantUML-рендер,models/*.puml; *.png; *.svg,PlantUML1.2026.8; server/workflow.mjs,G1-S,pending
+S1-06,2026-12-12,Основной агент,Constitution и предварительные Specify/Plan/Tasks,constitution.md; constitution.json; spec/*.md,Задание; ручной SDD-аналог,G1-S/G1-P,pending
+S1-07,2026-12-12,Независимый агент final review,Проверка покрытия и противоречий; корректировка по замечаниям,final-review.md; content.py; spec/plan.md,Сопоставление требований и assertions,G1-S,pending
+S1-08,2026-12-12,Основной агент,"Сборка отчёта, trace, покрытия задания и двухстраничного анализа ошибок",build_report.py; report.md; traceability.csv; assignment-coverage.csv; outputs/stage1-v2/*.docx,content.py; модели; реестр G,G1,pending
+S1-09,2026-12-12,Основной агент и независимые проверяющие,Визуальная и структурная проверка текущей версии; локальная упаковка,qa-*.json; verification.json; manifest.json; PDF/DOCX/ZIP,Фактические рендеры и локальные тесты,G1,pending

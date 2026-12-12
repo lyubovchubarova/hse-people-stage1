@@ -1,0 +1,37 @@
+@startuml
+!theme plain
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam nodesep 25
+skinparam ranksep 30
+title M05a Подача и подготовка
+state "Черновик\ndraft" as D
+state "Проверка\ncoordinator_review" as C
+state "Уточнение\nemployee_revision" as E
+state "Подготовка ДС\nhr_preparation" as H
+state "Вопрос координатору\ncoordinator_questions" as Q
+state "Проверка ДС\ncoordinator_document_review" as V
+state "Отменена\ncancelled" as X
+state "Согласования\nmanagement_approvals" as M
+[*] --> D
+D --> C : отправить
+D --> X : отменить
+C --> E : вопрос сотруднику
+E --> C : уточнить
+E --> X : отменить
+C --> H : в HR
+H --> Q : вопрос
+Q --> H : ответ
+H --> V : передать ДС
+V --> H : исправить
+V --> M : согласовать ДС
+X --> [*]
+note bottom of M
+Далее M05b. Возврат руководителя
+ведёт в coordinator_review.
+T.version: устаревшая команда → 409.
+end note
+' Event mapping: отправить=submit; отменить=cancel; вопрос сотруднику=return_to_employee
+' уточнить=resubmit; в HR=accept; вопрос=return_to_coordinator; ответ=answer_questions
+' передать ДС=prepare_agreement; исправить=return_to_hr; согласовать ДС=approve_document
+@enduml

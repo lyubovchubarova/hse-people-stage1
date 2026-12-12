@@ -1,0 +1,66 @@
+{
+  "reviewer": "Основной агент",
+  "method": "Каждая страница 1–12 открыта целиком через view_image. После повторной сборки изменённые 6/7/8/11 просмотрены повторно; остальные сопоставлены по SHA256.",
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "2181b860ea997f4e60b3fbffbbf840ab106b7b6f7eb5d35a867de285e7e311a3",
+      "status": "no_issue"
+    },
+    {
+      "page": 2,
+      "sha256": "9c3f4ba0439e7c6e13b836ee3d9d710a452955e824dd7b4b56b6774a863fc2b4",
+      "status": "no_issue"
+    },
+    {
+      "page": 3,
+      "sha256": "51fda2beedee68b50180007566067817c667f1925080bf744611b624893e7d69",
+      "status": "no_issue"
+    },
+    {
+      "page": 4,
+      "sha256": "7289a08d8b2b7dd4f47485dd989fa6c95d182766cf264e76052fb130d27264ce",
+      "status": "no_issue"
+    },
+    {
+      "page": 5,
+      "sha256": "93fbb145ce7e2e93b1ddbad7600eff51b4c6f3f12d07160d3bf23aa85b823738",
+      "status": "no_issue"
+    },
+    {
+      "page": 6,
+      "sha256": "703135f18b0486e6a60830719cab1d8df5d450c87156cf047d475c6f7f83f5f6",
+      "status": "no_issue"
+    },
+    {
+      "page": 7,
+      "sha256": "0b7e3afd59b97f92b0ee404da78dff894bd71c4d70ffaefa609516951efb79ce",
+      "status": "no_issue"
+    },
+    {
+      "page": 8,
+      "sha256": "07fc11ac7b85120a93d9ed5db73ef92ccc9a81e13dee3c031980a2f0fedefe33",
+      "status": "no_issue"
+    },
+    {
+      "page": 9,
+      "sha256": "6b16fae1f457597cb95700e8289d2774b4c97656207569e3123fa0e74e6ec869",
+      "status": "no_issue"
+    },
+    {
+      "page": 10,
+      "sha256": "19abf1d83389884203e7bcf764887887f96e22bbb53b448797c126842615b8b3",
+      "status": "no_issue"
+    },
+    {
+      "page": 11,
+      "sha256": "ddcb9383a23e3f627de5e3c83f466e872dbfb66d0bcf097d346f8720fa0cc294",
+      "status": "no_issue"
+    },
+    {
+      "page": 12,
+      "sha256": "bb0623d43bb3874b52cba77baf5d73c4cbcbf093f080113055695a996acad036",
+      "status": "no_issue"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+✔ anonymous identity does not bootstrap; first trusted owner is admin; later stranger cannot join (32.758083ms)
+✔ invitation binds matching email once and persists across service instances (6.878625ms)
+✔ HR cannot grant privileged roles, create cross-department, or change own role (2.050125ms)
+✔ suspension blocks identity and crafted preview cookie cannot confer admin (2.518ms)
+✔ case11 full route requires three assigned approvals and complete expenses, with stale conflict (9.214542ms)
+✔ financial documents filtered by assigned participant role, not global role; report rounding exact (5.454375ms)
+✔ tickets, notification reads and onboarding ownership are durable and scoped (3.312958ms)
+✔ binary uploads validate MIME, size and assigned audience and download original bytes (12.729291ms)
+✔ return comments, document versions and three approvals are invalidated by corrected agreement (6.00125ms)
+✔ extension requires own completed parent and cannot overlap after field edit (2.132375ms)
+✔ rules assistant is read-only, scoped, source-cited and checks version (2.09575ms)
+✔ financial access follows assigned business role even after directory role changes (2.042083ms)
+✔ invitation expiration, reissue revocation and non-demo preview restrictions (3.464958ms)
+✔ cross-department HR tickets and inactive directory records remain scoped (2.534959ms)
+✔ same-origin mutation requirement and dates/amount validation reject bad writes (1.694167ms)
+✔ reports count people once, retain request counts, round multi-month amounts and exclude cancelled (2.490125ms)
+✔ D1 records survive closing and reopening durable SQLite storage (7.4885ms)
+✔ concurrent request writes use atomic version predicates (2.066708ms)
+✔ changing directory role cannot broaden report scope beyond assigned reporting responsibilities (1.449708ms)
+✔ concurrent duplicate provisioning returns conflict instead of a nonexistent employee invitation (2.454042ms)
+✔ synthetic or unbound invited admins cannot authorize suspension of the last real admin (1.498ms)
+✔ a second active non-demo identity-bound admin permits safe owner suspension (1.921667ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.977625

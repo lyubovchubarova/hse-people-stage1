@@ -1,0 +1,191 @@
+{
+  "review": "visual QA of final report pages 25–35",
+  "method": "Each original final-render PNG was initially opened individually with view_image(detail=original). Release-render pages 26, 27 and 34 were then opened individually again with view_image(detail=original); pages 25, 28–33 and 35 were verified byte-identical by SHA256 to the individually inspected originals.",
+  "render_source": "bundled render supplied by parent; no desktop LibreOffice used",
+  "source_directory": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release",
+  "ai_critique": {
+    "pages": [
+      32,
+      33
+    ],
+    "exactly_two_pages": true,
+    "spills_to_adjacent_pages": false
+  },
+  "detached_headings_found": false,
+  "pages": [
+    {
+      "page": 25,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-25.png",
+      "sha256": "d20fed892e20ef564701e55c1d071266cdfc81857d89fe54b9d3b48dee694286",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "KPI continuation: readable text; headings stay with following paragraphs; no clipping or overlap.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 26,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-26.png",
+      "sha256": "1d7422aa3af49a92d6444bc129b18f15f278a9a4a6467f5e2ee026b9f5c491e3",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "Release table E01–E08: multiline module names fit inside cells; all rows and closing note complete and readable.",
+      "issues": [],
+      "previous_sha256": "37c78809e1d6482a4fabf80cdb836df8ef40319e20f3a33d940179b5e8e002a6",
+      "release_verification": "Reopened and visually inspected at original resolution"
+    },
+    {
+      "page": 27,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-27.png",
+      "sha256": "9502be5bc8f22cd36995f1d10ae5d257d4f340058bcb6cc2758d6fa9c2f82444",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "Release table E09–E15: E15 module names now each on a separate line; no crossing into status column; overflow issue closed.",
+      "issues": [],
+      "previous_sha256": "6540bbdbb2f1f7db07f542cde07ddd01d8f2956942698b329e689e0296c79151",
+      "release_verification": "Reopened and visually inspected at original resolution",
+      "closed_issues": [
+        {
+          "severity": "medium",
+          "location": "Table E15, columns 3 and 4",
+          "description": "Future module text overflows cell and joins adjacent status text.",
+          "recommendation": "Wrap module names onto separate lines or reduce that cell text width.",
+          "status": "closed",
+          "resolution": "Explicit line breaks keep content within cell boundaries; visually verified in release render."
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-28.png",
+      "sha256": "3402945754acbb26bf8412412e08fb2186f8a7d8a71da401519415ba3f2bf7e5",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "Constitution C1–C7: readable text; all headings paired with their content; no clipping.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 29,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-29.png",
+      "sha256": "5c043725b9f324345625de8c11827872ce07029287324b43b73aa3d6b6480983",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "SDD tables and closing paragraph: readable, complete rows, no clipping or detached headings.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 30,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-30.png",
+      "sha256": "f22197cb281964540ff7e94aa6650c89e5a11e7a515841da790448fcbdc1cec1",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "G01–G04: readable, all headings paired with content, no clipping.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 31,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-31.png",
+      "sha256": "574edefb3db6b4f23f9cb25f12b1d7f2e7193e39b2028f5257c1759790c7256b",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "G05–G08: readable, all headings paired with content; AI critique has not started yet.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 32,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-32.png",
+      "sha256": "4986ff83e4242407a20dd938ef51d6e53dcfcb1053ebf22170736861d7f1b9d1",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "AI critique section 21 first page, points 1–4 and closing paragraph; readable, no clipping or detached headings.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 33,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-33.png",
+      "sha256": "ed00e449b7626a2e27efad7813ed36612bfc870eab66d31eacf9fc249e7df516",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "AI critique section 21 second page, points 5–8 and final compromise; complete on this page and does not spill into page 34.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    },
+    {
+      "page": 34,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-34.png",
+      "sha256": "914c2c8bae31a452fe9c5d846862ea26bf86a69da91df0466e5f10d55df8aeae",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "Release checklist table: A02 version now on its own line, no overlap with status; A14 source list wraps cleanly with margin. Both previous observations closed; table and closing paragraph complete.",
+      "issues": [],
+      "previous_sha256": "5a66735570820d82609f79c2759c19ad8d7888128f808d8cfff440b41198f152",
+      "release_verification": "Reopened and visually inspected at original resolution",
+      "closed_issues": [
+        {
+          "severity": "medium",
+          "location": "Table A02, columns 3 and 4",
+          "description": "PlantUML version overflows third cell and joins adjacent Обоснован.",
+          "recommendation": "Insert line break before PlantUML version or shorten cell wording.",
+          "status": "closed",
+          "resolution": "Explicit line breaks keep content within cell boundaries; visually verified in release render."
+        },
+        {
+          "severity": "low",
+          "location": "Table A14, column 3",
+          "description": "Excel и is very tight against right cell boundary.",
+          "recommendation": "Wrap Excel/source list onto next line.",
+          "status": "closed",
+          "resolution": "Explicit line breaks keep content within cell boundaries; visually verified in release render."
+        }
+      ]
+    },
+    {
+      "page": 35,
+      "file": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/render-release/page-35.png",
+      "sha256": "549e1fa888c6df8966be02611ba8ab0960ac0ebb7d26e916919e9da8d903d380",
+      "status": "noissue",
+      "visually_inspected": true,
+      "detail": "original",
+      "notes": "Sources/reproducibility table and closing paragraphs readable; no clipping, overlaps or detached headings.",
+      "issues": [],
+      "release_verification": "SHA256 byte-identical to individually visually inspected final-render page"
+    }
+  ],
+  "release_recheck": {
+    "visually_reopened_pages": [
+      26,
+      27,
+      34
+    ],
+    "byte_identical_pages": [
+      25,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      35
+    ],
+    "open_issue_count": 0,
+    "closed_issue_pages": [
+      27,
+      34
+    ]
+  }
+}

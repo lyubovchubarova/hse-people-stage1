@@ -134,7 +134,7 @@ for text,sty in [
  if text=='Рабочий отчёт':q.paragraph_format.space_before=Pt(22)
 q=p(c.AUTHOR+'\nГруппа '+c.GROUP);q.alignment=WD_ALIGN_PARAGRAPH.LEFT;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(58)
 q=p('Проектирование информационно-управляющих систем\nМИЭМ НИУ ВШЭ · 2026');q.alignment=WD_ALIGN_PARAGRAPH.LEFT;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(20)
-q=p(c.DATE+' · Версия '+c.VERSION);q.alignment=WD_ALIGN_PARAGRAPH.LEFT;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(92)
+q=p(c.DATE);q.alignment=WD_ALIGN_PARAGRAPH.LEFT;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(92)
 # Содержание с проверенными номерами страниц и внутренними ссылками
 q=D.add_paragraph('Содержание','Title');q.paragraph_format.page_break_before=True;q.alignment=WD_ALIGN_PARAGRAPH.CENTER
 for title in TOC_ENTRIES:
@@ -285,12 +285,12 @@ for start in [0,8]:
  p('Технический тест подтверждает только собственные assertions. Часть требований остаётся целевой из-за G01–G08. Успешный прогон не означает полную приёмку EARS и не заменяет рецензию.','Caption')
 
 page('18 Constitution проекта')
-p('Семь принципов и ограничений зафиксированы в constitution.md с YAML front matter и массивом principles; дополнительно экспортированы в constitution.json. Версия 2.3, статус proposed. Изменение принципа требует обновить затронутые требования, модели, проверки и журнал, затем получить решение на human-gate.')
+p('Семь принципов и ограничений зафиксированы в constitution.md с YAML front matter и массивом principles; дополнительно экспортированы в constitution.json. Статус — proposed. Изменение принципа требует обновить затронутые требования, модели, проверки и журнал, затем получить решение на human-gate.')
 for ident,name,text in c.PRINCIPLES:h(ident+' '+name,2);p(text)
 
 page('19 SDD цикл и версии артефактов')
 p('Работа со спецификацией строится по схеме Specify → согласование → Plan → согласование → Tasks. Используется ручной аналог GitHub Spec Kit, без запуска CLI [S1; S9].')
-p('Требования версии 2.3 хранятся в content.py. Из него собираются requirements.json, отчёт и матрица трассируемости. Файл spec/spec.md связывает требования с моделями. Чтобы документы не расходились, изменения сначала вносятся в общий источник.')
+p('Требования хранятся в content.py. Из него собираются requirements.json, отчёт и матрица трассируемости. Файл spec/spec.md связывает требования с моделями. Чтобы документы не расходились, изменения сначала вносятся в общий источник.')
 table(['Артефакт','Содержание и роль'],[
  ['spec/spec.md','Specify: границы, истории, допущения, ссылки на точные FR/EARS/NFR/KPI и модели; определения требований.'],
  ['spec/plan.md','Предварительный Plan: порядок согласования и устранения G, связь со следующей архитектурной работой.'],
@@ -363,7 +363,7 @@ p('Дата обращения к публичным первичным исто
 p('Электронное приложение к отчёту включает исходные модели, спецификацию требований, принципы проекта, план работ, перечень задач и матрицу трассируемости. Состав электронного приложения приведён в manifest.json.')
 
 (BASE/'formal-toc-entries.json').write_text(json.dumps(TOC_ENTRIES,ensure_ascii=False,indent=2)+'\n')
-D.save(OUT/'People-Этап1-v2.3.docx')
+D.save(OUT/'People-Этап1.docx')
 (BASE/'report.md').write_text('\n'.join(MD).rstrip()+'\n')
 # Export machine-readable specifications and traceability from same definitions.
 data={'version':c.VERSION,'date':'2026-12-12','status':'proposed','fr':[dict(zip(['id','process','text'],r)) for r in c.FR],'ears':c.EARS,'nfr':[dict(zip(['id','name','text','verification'],r)) for r in c.NFR],'ai':[dict(zip(['id','text'],r)) for r in c.AI],'kpi':[dict(zip(['id','name','formula','source_owner','target_limit'],r)) for r in c.KPI],'gaps':[dict(zip(['id','name','issue','requirements','next_action'],r)) for r in c.GAPS]}
@@ -377,4 +377,4 @@ with (BASE/'traceability.csv').open('w',newline='') as f:
  for e in c.EARS:w.writerow([e['id'],';'.join(e['fr']),node_map[e['id']],e['architecture'],';'.join(f"{e['id']}.{i}" for i in range(1,len(e['ac'])+1)),';'.join(e['evidence']),e['status']])
 with (BASE/'assignment-coverage.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['ID','assignment_requirement','artifact','status']);w.writerows(CHECKS)
-print(json.dumps({'docx':str(OUT/'People-Этап1-v2.3.docx'),'ears':len(c.EARS),'fr':len(c.FR),'nfr':len(c.NFR),'principles':len(c.PRINCIPLES)},ensure_ascii=False))
+print(json.dumps({'docx':str(OUT/'People-Этап1.docx'),'ears':len(c.EARS),'fr':len(c.FR),'nfr':len(c.NFR),'principles':len(c.PRINCIPLES)},ensure_ascii=False))

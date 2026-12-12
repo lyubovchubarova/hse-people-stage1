@@ -37,6 +37,8 @@ for styname in ['Normal','Title','Subtitle','Heading 1','Heading 2','Heading 3',
 f=s.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER;f.paragraph_format.first_line_indent=Cm(0)
 fld=OxmlElement('w:fldSimple');fld.set(qn('w:instr'),'PAGE');f._p.append(fld)
 D.core_properties.author=c.AUTHOR;D.core_properties.title=c.TITLE;D.core_properties.subject='Кейс 11 Модель процессов и требования';D.core_properties.comments=''
+for prop in list(D.core_properties._element):
+ if prop.tag.rsplit('}',1)[-1] in {'created','modified','lastPrinted'}:D.core_properties._element.remove(prop)
 PROSE=json.loads((BASE/'formal-prose.json').read_text())
 TOC_ENTRIES=['Перечень сокращений и терминов']
 for old,title in HEADINGS.items():
@@ -261,7 +263,7 @@ for start,end in [(0,2),(2,4),(4,6),(6,8),(8,10),(10,12),(12,15)]:
 
 for i in [0,4,8]:
  page('14 Нефункциональные требования'+(' продолжение' if i else ''))
- if not i:p('Численные пороги ниже — проектные цели для согласования. Они не являются измеренными свойствами опубликованного портала. Повторный локальный backend-прогон: 22/22; Node SQLite с D1-подобным адаптером и in-memory R2 double [S4].')
+ if not i:p('Численные пороги ниже — проектные цели для согласования. Они не являются измеренными свойствами опубликованного портала. Результат локальных тестов прототипа: 22/22; Node SQLite с D1-подобным адаптером и in-memory R2 double [S4].')
  for ident,name,req,check in c.NFR[i:i+4]:
   h(ident+' '+name,2);p(req);p('Проверка: '+check)
 
@@ -302,7 +304,7 @@ table(['Артефакт','Содержание и роль'],[
  ['spec/spec.md','Specify: границы, истории, допущения, ссылки на точные FR/EARS/NFR/KPI и модели; определения требований.'],
  ['spec/plan.md','Предварительный Plan: порядок согласования и устранения G, связь со следующей архитектурной работой.'],
  ['spec/tasks.md','Предварительные Tasks: ID, зависимости, EARS, проверяемый результат, состояние.'],
- ['sdd-journal.csv','Проверяемые операции подготовки этой версии: дата, роль агента, артефакты, источник, human-gate и pending.'],
+ ['sdd-journal.csv','Журнал решений и изменений: операция, исполнитель, затронутые артефакты, основание и статус согласования.'],
  ['traceability.csv','EARS → конкретный узел → модуль → тест и точный статус, без автоматического признания требования выполненным.']],[1.55,5.25],9.5)
 table(['Gate','Требуемое решение','Текущий статус'],[
  ['G1-S','Рецензия спецификации после Specify.','Решение преподавателя не зафиксировано.'],

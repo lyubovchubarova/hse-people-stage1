@@ -1,0 +1,50 @@
+{
+  "source_repository": "hse-people",
+  "source_head": "d538a2e84323fe638835215bb8c03f4494538916",
+  "application_basis_commit": "c8801328176f7d298cad55c0e2f8f6ee7a8bba52",
+  "history_scope": [
+    "stage1-v2/",
+    "outputs/stage1-v2/People-Этап1.pdf",
+    "outputs/stage1-v2/People-Этап1.docx"
+  ],
+  "path_mapping": {
+    "stage1-v2/": "stage1/",
+    "outputs/stage1-v2/": "report/"
+  },
+  "commit_mapping": [
+    {
+      "source_commit": "47d2a2e752a4978f1034c5cf12bbd9e46582a77a",
+      "documentation_commit": "9305e4b4ba13b3aa1905ed4ddf1660befb221d6d"
+    },
+    {
+      "source_commit": "767eee1f29905a91cd733cdd72bd42f0b0438897",
+      "documentation_commit": "c5e380b6822c0c1dd33f1342d8f38021aecfc8b3"
+    },
+    {
+      "source_commit": "7ee04b9c244b66532c1ffc3d583fc838c62119a8",
+      "documentation_commit": "16c12b9822e9c9293b5f169d2b77e9fcd63ee2c3"
+    },
+    {
+      "source_commit": "9d66b0760e20b1b58c7908fac7f3bbae3445b2c7",
+      "documentation_commit": "776b562cc896dc922d7b9f337bc79f4e4acc1613"
+    },
+    {
+      "source_commit": "b6fa1065840d5e60fdf38e1b33c8e3eb1e59c2ce",
+      "documentation_commit": "3d42b6b813782bdb92fe73f072df5d8c7238892f"
+    },
+    {
+      "source_commit": "d538a2e84323fe638835215bb8c03f4494538916",
+      "documentation_commit": "c25f18f097e9378a2d929fb53181cbe933514844"
+    },
+    {
+      "source_commit": "e14f86edad600dc6e62a39081b33a9dba5752627",
+      "documentation_commit": "548d02f699658fe2efa11a5f1ec8e99f1d2ece7b"
+    }
+  ],
+  "imported_report_checksums": {
+    "People-Этап1.pdf": "466058199213c70ff879d87a69182c13c5d6fda3eca7a7e21cf09e78a698c48d",
+    "People-Этап1.docx": "913e60bee1ab7f98c18ed2d32863e456379fd0dac4b9390dbfaec3e23726e8d7"
+  },
+  "human_gates": "pending",
+  "lms_changed": false
+}

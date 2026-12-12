@@ -1,0 +1,6 @@
+{
+  "filtered_history_commits": 7,
+  "history_paths_scanned": true,
+  "credential_pattern_findings": 0,
+  "note": "Pattern scan is limited to private key headers and GitHub credential formats; no credential values are printed."
+}

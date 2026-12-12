@@ -11,7 +11,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image
-BASE=Path(__file__).parent;ROOT=BASE.parent;OUT=ROOT/'outputs/stage1-v2';OUT.mkdir(parents=True,exist_ok=True)
+BASE=Path(__file__).parent;ROOT=BASE.parent;OUT=ROOT/'report';OUT.mkdir(parents=True,exist_ok=True)
 D=Document();s=D.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7)
 s.top_margin=Cm(2);s.bottom_margin=Cm(2);s.left_margin=Cm(3);s.right_margin=Cm(1.5)
 s.header_distance=Cm(1);s.footer_distance=Cm(1);s.different_first_page_header_footer=True

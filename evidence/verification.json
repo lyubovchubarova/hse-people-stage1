@@ -1,0 +1,666 @@
+{
+  "passed": 164,
+  "failed": 0,
+  "pages": 38,
+  "human_gates": "pending",
+  "application_tests_executed": false,
+  "visual_pixel_comparison": true,
+  "checks": [
+    {
+      "name": "FR23 NFR12 KPI6 AI5 C7 EARS15",
+      "passed": true
+    },
+    {
+      "name": "five EARS templates",
+      "passed": true
+    },
+    {
+      "name": "fr export exact",
+      "passed": true
+    },
+    {
+      "name": "nfr export exact",
+      "passed": true
+    },
+    {
+      "name": "ai export exact",
+      "passed": true
+    },
+    {
+      "name": "kpi export exact",
+      "passed": true
+    },
+    {
+      "name": "gaps export exact",
+      "passed": true
+    },
+    {
+      "name": "EARS export exact",
+      "passed": true
+    },
+    {
+      "name": "constitution export exact",
+      "passed": true
+    },
+    {
+      "name": "all EARS traced",
+      "passed": true
+    },
+    {
+      "name": "E01 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E01 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E01 FR references",
+      "passed": true
+    },
+    {
+      "name": "E01 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E01 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E02 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E02 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E02 FR references",
+      "passed": true
+    },
+    {
+      "name": "E02 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E02 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E03 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E03 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E03 FR references",
+      "passed": true
+    },
+    {
+      "name": "E03 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E03 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E04 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E04 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E04 FR references",
+      "passed": true
+    },
+    {
+      "name": "E04 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E04 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E05 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E05 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E05 FR references",
+      "passed": true
+    },
+    {
+      "name": "E05 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E05 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E06 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E06 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E06 FR references",
+      "passed": true
+    },
+    {
+      "name": "E06 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E06 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E07 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E07 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E07 FR references",
+      "passed": true
+    },
+    {
+      "name": "E07 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E07 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E08 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E08 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E08 FR references",
+      "passed": true
+    },
+    {
+      "name": "E08 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E08 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E09 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E09 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E09 FR references",
+      "passed": true
+    },
+    {
+      "name": "E09 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E09 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E10 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E10 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E10 FR references",
+      "passed": true
+    },
+    {
+      "name": "E10 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E10 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E11 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E11 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E11 FR references",
+      "passed": true
+    },
+    {
+      "name": "E11 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E11 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E12 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E12 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E12 FR references",
+      "passed": true
+    },
+    {
+      "name": "E12 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E12 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E13 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E13 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E13 FR references",
+      "passed": true
+    },
+    {
+      "name": "E13 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E13 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E14 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E14 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E14 FR references",
+      "passed": true
+    },
+    {
+      "name": "E14 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E14 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "E15 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E15 requirement in report",
+      "passed": true
+    },
+    {
+      "name": "E15 FR references",
+      "passed": true
+    },
+    {
+      "name": "E15 trace node/module/status",
+      "passed": true
+    },
+    {
+      "name": "E15 recorded historical test evidence",
+      "passed": true
+    },
+    {
+      "name": "file spec/spec.md",
+      "passed": true
+    },
+    {
+      "name": "file spec/plan.md",
+      "passed": true
+    },
+    {
+      "name": "file spec/tasks.md",
+      "passed": true
+    },
+    {
+      "name": "file constitution.md",
+      "passed": true
+    },
+    {
+      "name": "file sdd-journal.csv",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/spec.md",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/plan.md",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/tasks.md",
+      "passed": true
+    },
+    {
+      "name": "14 assignment coverage rows",
+      "passed": true
+    },
+    {
+      "name": "retained baseline log: 22 pass 0 fail",
+      "passed": true
+    },
+    {
+      "name": "normative invariant FR",
+      "passed": true
+    },
+    {
+      "name": "normative invariant EARS",
+      "passed": true
+    },
+    {
+      "name": "normative invariant NFR",
+      "passed": true
+    },
+    {
+      "name": "normative invariant AI",
+      "passed": true
+    },
+    {
+      "name": "normative invariant KPI",
+      "passed": true
+    },
+    {
+      "name": "normative invariant PRINCIPLES",
+      "passed": true
+    },
+    {
+      "name": "normative invariant GAPS",
+      "passed": true
+    },
+    {
+      "name": "application and other stages excluded",
+      "passed": true
+    },
+    {
+      "name": "nine UML model sources",
+      "passed": true
+    },
+    {
+      "name": "model render to-be-entry",
+      "passed": true
+    },
+    {
+      "name": "model render as-is-completion",
+      "passed": true
+    },
+    {
+      "name": "model render state",
+      "passed": true
+    },
+    {
+      "name": "model render state-completion",
+      "passed": true
+    },
+    {
+      "name": "model render reports",
+      "passed": true
+    },
+    {
+      "name": "model render as-is-entry",
+      "passed": true
+    },
+    {
+      "name": "model render access",
+      "passed": true
+    },
+    {
+      "name": "model render state-entry",
+      "passed": true
+    },
+    {
+      "name": "model render to-be-completion",
+      "passed": true
+    },
+    {
+      "name": "38 pages",
+      "passed": true
+    },
+    {
+      "name": "approved short critique page37",
+      "passed": true
+    },
+    {
+      "name": "sources page38",
+      "passed": true
+    },
+    {
+      "name": "no PDF info dates",
+      "passed": true
+    },
+    {
+      "name": "no PDF XMP dates",
+      "passed": true
+    },
+    {
+      "name": "valid DOCX package",
+      "passed": true
+    },
+    {
+      "name": "no DOCX timestamps",
+      "passed": true
+    },
+    {
+      "name": "28 valid DOCX contents links",
+      "passed": true
+    },
+    {
+      "name": "28 TOC destinations exact",
+      "passed": true
+    },
+    {
+      "name": "28 PDF contents links",
+      "passed": true
+    },
+    {
+      "name": "seven sources",
+      "passed": true
+    },
+    {
+      "name": "no discarded cover/date/appendix wording",
+      "passed": true
+    },
+    {
+      "name": "no version label in report",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 1",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 2",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 3",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 4",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 5",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 6",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 7",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 8",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 9",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 10",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 11",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 12",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 13",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 14",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 15",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 16",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 17",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 18",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 19",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 20",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 21",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 22",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 23",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 24",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 25",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 26",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 27",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 28",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 29",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 30",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 31",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 32",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 33",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 34",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 35",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 36",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 37",
+      "passed": true
+    },
+    {
+      "name": "unchanged approved visual page 38",
+      "passed": true
+    }
+  ]
+}

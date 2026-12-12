@@ -3,40 +3,90 @@ from pathlib import Path
 import sys,json,csv,re,hashlib,subprocess,shutil
 sys.path.insert(0,str(Path(__file__).parent))
 import content as c
+from formal_layout import HEADINGS,MAJORS,TERMS
 from docx import Document
-from docx.shared import Inches,Pt,RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches,Pt,RGBColor,Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH,WD_TAB_ALIGNMENT,WD_TAB_LEADER
 from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image
 BASE=Path(__file__).parent;ROOT=BASE.parent;OUT=ROOT/'outputs/stage1-v2';OUT.mkdir(parents=True,exist_ok=True)
-D=Document();s=D.sections[0];s.page_width=Inches(8.27);s.page_height=Inches(11.69)
-s.top_margin=Inches(.65);s.bottom_margin=Inches(.65);s.left_margin=Inches(.72);s.right_margin=Inches(.72)
-s.header_distance=Inches(.25);s.footer_distance=Inches(.25);s.different_first_page_header_footer=True
+D=Document();s=D.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7)
+s.top_margin=Cm(2);s.bottom_margin=Cm(2);s.left_margin=Cm(3);s.right_margin=Cm(1.5)
+s.header_distance=Cm(1);s.footer_distance=Cm(1);s.different_first_page_header_footer=True
 for name in ['Normal','Body Text','List Bullet','List Number']:
- t=D.styles[name];t.font.name='Arial';t.font.size=Pt(10.5);t.font.color.rgb=RGBColor(0,0,0)
- t.paragraph_format.line_spacing=1.08;t.paragraph_format.space_after=Pt(6);t.paragraph_format.widow_control=True
-for name,size in [('Title',25),('Subtitle',13),('Heading 1',17),('Heading 2',12),('Heading 3',10.5),('Caption',8.5)]:
- t=D.styles[name];t.font.name='Arial';t.font.size=Pt(size);t.font.color.rgb=RGBColor(0,0,0)
- t.paragraph_format.keep_with_next=True;t.paragraph_format.space_before=Pt(10);t.paragraph_format.space_after=Pt(6)
-for b in list(D.styles.element.xpath('.//w:pBdr')):b.getparent().remove(b)
-D.styles['Header'].font.name='Arial';D.styles['Header'].font.size=Pt(8)
-s.header.paragraphs[0].text='PEOPLE   /   ИУС   /   ЭТАП 1   /   ВЕРСИЯ 2.1'
-f=s.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+ t=D.styles[name];t.font.name='Times New Roman';t.font.size=Pt(12);t.font.color.rgb=RGBColor(0,0,0)
+ t.paragraph_format.line_spacing=1.15;t.paragraph_format.space_after=Pt(6);t.paragraph_format.widow_control=True
+ t.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
+ t.paragraph_format.first_line_indent=Cm(1.25)
+for name,size in [('Title',16),('Subtitle',12),('Heading 1',14),('Heading 2',13),('Heading 3',12),('Caption',10.5)]:
+ t=D.styles[name];t.font.name='Times New Roman';t.font.size=Pt(size);t.font.color.rgb=RGBColor(0,0,0)
+ t.font.italic=False;t.font.bold=name not in ['Subtitle','Caption'];t.paragraph_format.first_line_indent=Cm(0)
+ t.paragraph_format.keep_with_next=True;t.paragraph_format.space_before=Pt(10);t.paragraph_format.space_after=Pt(8)
+for bb in list(D.styles.element.xpath('.//w:pBdr')):bb.getparent().remove(bb)
+D.styles['Caption'].paragraph_format.keep_with_next=False
+D.styles['Footer'].font.name='Times New Roman';D.styles['Footer'].font.size=Pt(10)
+for styname in ['Normal','Title','Subtitle','Heading 1','Heading 2','Heading 3','Caption','Footer']:
+ st=D.styles[styname];rp=st.element.get_or_add_rPr();rf=rp.find(qn('w:rFonts'))
+ if rf is None:rf=OxmlElement('w:rFonts');rp.insert(0,rf)
+ for key in list(rf.attrib):
+  if key.endswith('Theme'):del rf.attrib[key]
+ for key in ['ascii','hAnsi','eastAsia','cs']:rf.set(qn('w:'+key),'Times New Roman')
+
+f=s.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER;f.paragraph_format.first_line_indent=Cm(0)
 fld=OxmlElement('w:fldSimple');fld.set(qn('w:instr'),'PAGE');f._p.append(fld)
 D.core_properties.author=c.AUTHOR;D.core_properties.title=c.TITLE;D.core_properties.subject='Кейс 11 Модель процессов и требования';D.core_properties.comments=''
+PROSE=json.loads((BASE/'formal-prose.json').read_text())
+TOC_ENTRIES=['Перечень сокращений и терминов']
+for old,title in HEADINGS.items():
+ key=title.split(' ',1)[0]
+ if key in MAJORS and MAJORS[key] not in TOC_ENTRIES:TOC_ENTRIES.append(MAJORS[key])
+ if title not in TOC_ENTRIES:TOC_ENTRIES.append(title)
+BOOKMARKS={title:f'toc_{i:03d}' for i,title in enumerate(TOC_ENTRIES,1)}
+TOC_PAGES=json.loads((BASE/'formal-toc.json').read_text()) if (BASE/'formal-toc.json').exists() else {}
+SEEN=set();DRAWINGS=[];TABLES={}
 MD=[]
 def p(text,style=None):
- MD.append(str(text)+'\n');return D.add_paragraph(str(text),style)
+ text=PROSE.get(str(text),str(text))
+ MD.append(text+'\n');return D.add_paragraph(text,style)
 def h(text,level=1):
- MD.append('#'*(level+1)+' '+text+'\n');return D.add_heading(text,level)
+ MD.append('#'*(level+2)+' '+text+'\n');return D.add_heading(text,min(level+1,3))
+def bookmark(par,title):
+ if title in SEEN:return
+ SEEN.add(title);bid=list(BOOKMARKS).index(title)+1
+ a=OxmlElement('w:bookmarkStart');a.set(qn('w:id'),str(bid));a.set(qn('w:name'),BOOKMARKS[title]);par._p.insert(0,a)
+ z=OxmlElement('w:bookmarkEnd');z.set(qn('w:id'),str(bid));par._p.append(z)
+def named_heading(text,break_before=False):
+ level=2 if re.match(r'^\d+\.',text) else 1
+ q=D.add_heading(text,level);q.paragraph_format.page_break_before=break_before;bookmark(q,text)
+ MD.append('#'*(level+1)+' '+text+'\n');return q
 def page(text):
- z=h(text);z.paragraph_format.page_break_before=True;return z
+ continued=text.endswith(' продолжение') or text=='21 Ограничения проверки и принятые компромиссы'
+ old=text.removesuffix(' продолжение');title=HEADINGS.get(old,old)
+ key=title.split(' ',1)[0]
+ if key in MAJORS and MAJORS[key] not in SEEN:
+  named_heading(MAJORS[key],True);return named_heading(title)
+ if title in SEEN or continued:
+  q=D.add_paragraph(title+' Продолжение','Heading 2');q.paragraph_format.page_break_before=True;return q
+ return named_heading(title,True)
 def bullets(xs):
  for x in xs:p(x,'List Bullet')
 def table(head,rows,widths=None,size=9.0):
  widths=widths or [6.8/len(head)]*len(head)
+ widths=[w*6.49/6.8 for w in widths];size=max(size,10.5)
+ titles={
+ 'Сокращение или термин':'Сокращения и термины','Шаг':'Этапы процесса релокации','Документ':'Состав подписантов и порядок передачи документов','Поток':'Информационные потоки','Вариант':'Сравнение нотаций моделирования','Модель':'Состав моделей процесса','Условие':'Возвраты и условия переходов','Роль':'Роли пользователей','Артефакт':'Состав документов спецификации','Gate':'Контрольные точки согласования'}
+ if head[:2]==['ID','Процесс']:title='Функциональные требования'
+ elif head[0]=='EARS':title='Матрица трассируемости требований'
+ elif head[:2]==['ID','Требование и приёмка']:title='Требования к интеллектуальному компоненту'
+ elif head[:2]==['ID','Требование задания']:title='Матрица соответствия требованиям задания'
+ else:title=titles.get(head[0],'Сводные сведения')
+ cont=title in TABLES
+ if not cont:TABLES[title]=len(TABLES)+1
+ label=('Продолжение таблицы '+str(TABLES[title])) if cont else ('Таблица '+str(TABLES[title])+' — '+title)
+ cap=p(label,'Caption');cap.paragraph_format.first_line_indent=Cm(0);cap.alignment=WD_ALIGN_PARAGRAPH.LEFT;cap.paragraph_format.keep_with_next=True
+
  MD.extend(['| '+' | '.join(head)+' |','|'+'|'.join(['---']*len(head))+'|']+['| '+' | '.join(str(x).replace('\n','<br>') for x in r)+' |' for r in rows]+[''])
  t=D.add_table(rows=1,cols=len(head));t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER
  for col,w in zip(t.columns,widths):col.width=Inches(w)
@@ -60,29 +110,50 @@ def table(head,rows,widths=None,size=9.0):
    if ri==0:
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'F1F3F2');pr.append(sh)
    for par in cell.paragraphs:
-    par.paragraph_format.space_after=Pt(3);par.paragraph_format.space_before=Pt(2);par.paragraph_format.line_spacing=1.03
-    for run in par.runs:run.font.name='Arial';run.font.size=Pt(size);run.bold=ri==0
+    par.paragraph_format.space_after=Pt(3);par.paragraph_format.space_before=Pt(2);par.paragraph_format.line_spacing=1.0;par.paragraph_format.first_line_indent=Cm(0);par.alignment=WD_ALIGN_PARAGRAPH.LEFT
+    for run in par.runs:run.font.name='Times New Roman';run.font.size=Pt(size);run.bold=ri==0
  p('').paragraph_format.space_after=Pt(0)
  return t
 
 def diagram(title,stem,caption,maxh=8.5):
  page(title);file=BASE/'models'/f'{stem}.png'
- im=Image.open(file);w,hh=im.size;scale=min(6.75/w,maxh/hh)
- pp=D.add_paragraph();pp.alignment=WD_ALIGN_PARAGRAPH.CENTER;pp.add_run().add_picture(str(file),width=Inches(w*scale),height=Inches(hh*scale))
- p(caption,'Caption');MD.append(f'![{title}](models/{stem}.png)\n')
+ im=Image.open(file);w,hh=im.size;scale=min(6.44/w,maxh/hh)
+ pp=D.add_paragraph();pp.paragraph_format.first_line_indent=Cm(0);pp.alignment=WD_ALIGN_PARAGRAPH.CENTER;pp.add_run().add_picture(str(file),width=Inches(w*scale),height=Inches(hh*scale))
+ p('Рисунок '+str(len(DRAWINGS)+1)+' — '+caption,'Caption');DRAWINGS.append({'source':stem,'heading':HEADINGS.get(title,title),'caption':caption});MD.append(f'![{title}](models/{stem}.png)\n')
 
-p('Проектирование информационно управляющих систем','Subtitle')
-p('People','Title');p(c.TITLE,'Title');p('Этап 1 Модель процессов и требования','Subtitle')
-p(c.AUTHOR+'\n'+c.GROUP+'\n'+c.DATE)
-p('Кейс 11. Версия 2.1. Спецификация релокации в составе личного кабинета сотрудника.')
-p('Цель проекта — провести заявку от оформления до передачи расходов через персональные рабочие места участников, сохранив документы, назначения и историю. Первый этап определяет процесс, требования и условия их проверки.')
-p('Отчёт обновлён по текущим исходникам People v2. Исходный процесс и дополнительные правила прототипа показаны раздельно. Обнаруженные пробелы реализации включены в реестр G01–G08; требования не ослаблены под существующий код.')
-p('Содержание: постановка; процессы и UML; роли и документы; функциональные требования; 15 EARS; NFR и требования к ИИ; KPI; трассируемость; constitution и SDD; открытые вопросы; анализ ошибок ИИ; проверка соответствия заданию.')
-p('Рецензия спецификации и последующие human-gates ожидаются. Пакет подготовлен для рецензирования спецификации.','Caption')
+# Титульный лист
+for text,sty in [
+ ('Национальный исследовательский университет',None),
+ ('«Высшая школа экономики»',None),
+ ('Московский институт электроники и математики\nимени А. Н. Тихонова',None),
+ ('ОТЧЁТ ПО ПРАКТИЧЕСКОМУ ЗАДАНИЮ','Title'),
+ ('по дисциплине\n«Проектирование информационно-управляющих систем»',None),
+ ('Этап 1 Модель процессов и требования','Subtitle'),
+ ('Создание автоматизированной системы\nHR-администрирования релокации сотрудников','Title'),
+ ('Вариант 11',None)]:
+ q=p(text,sty);q.alignment=WD_ALIGN_PARAGRAPH.CENTER;q.paragraph_format.first_line_indent=Cm(0)
+ q.paragraph_format.space_after=Pt(12 if sty=='Title' else 8)
+ if text.startswith('ОТЧЁТ'):q.paragraph_format.space_before=Pt(68)
+ if text.startswith('Создание'):q.paragraph_format.space_before=Pt(18)
+q=p('Выполнила: '+c.AUTHOR+'\nГруппа '+c.GROUP);q.alignment=WD_ALIGN_PARAGRAPH.RIGHT;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(32)
+q=p('Москва 2026');q.alignment=WD_ALIGN_PARAGRAPH.CENTER;q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_before=Pt(230)
+# Содержание с проверенными номерами страниц и внутренними ссылками
+q=D.add_paragraph('Содержание','Title');q.paragraph_format.page_break_before=True;q.alignment=WD_ALIGN_PARAGRAPH.CENTER
+for title in TOC_ENTRIES:
+ q=D.add_paragraph();q.paragraph_format.first_line_indent=Cm(0);q.paragraph_format.space_after=Pt(4);q.paragraph_format.line_spacing=1
+ q.paragraph_format.tab_stops.add_tab_stop(Inches(6.43),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
+ if re.match(r'^\d+\.',title):q.paragraph_format.left_indent=Cm(.6)
+ link=OxmlElement('w:hyperlink');link.set(qn('w:anchor'),BOOKMARKS[title])
+ rr=OxmlElement('w:r');rp=OxmlElement('w:rPr');ff=OxmlElement('w:rFonts');ff.set(qn('w:ascii'),'Times New Roman');ff.set(qn('w:hAnsi'),'Times New Roman');rp.append(ff)
+ sz=OxmlElement('w:sz');sz.set(qn('w:val'),'23');rp.append(sz);rr.append(rp)
+ t=OxmlElement('w:t');t.text=title;rr.append(t);rr.append(OxmlElement('w:tab'));n=OxmlElement('w:t');n.text=str(TOC_PAGES.get(title,'00'));rr.append(n);link.append(rr);q._p.append(link)
+ MD.append(f'{title} — {TOC_PAGES.get(title,"00")}\n')
+named_heading('Перечень сокращений и терминов',True)
+table(['Сокращение или термин','Определение'],TERMS,[1.55,5.25],10.5)
 
 page('1 Постановка задачи и границы')
 p('Объект автоматизации — администрирование сопровождения релокации сотрудника либо продления срока переезда. Решение о самом переезде принято до начала процесса. Владелец — Группа Оплаты труда Центра HR-сервиса [S2, с. 14].')
-p('Нужно спроектировать модуль релокации в общей HR-оболочке People. Сотрудник оформляет и уточняет заявку; ответственный принимающего дивизиона проверяет её и организует документы; HR готовит ДС; руководители выполняют предусмотренные подписи; сотрудник передаёт расходы бухгалтерии. Каждому участнику нужны свои задачи и доступ к актуальному комплекту.')
+p('Разрабатываемая система предназначена для сопровождения релокации в составе корпоративного портала сотрудника People. Сотрудник оформляет и уточняет заявку; ответственный принимающего дивизиона проверяет её и организует документы; HR готовит ДС; руководители выполняют предусмотренные подписи; сотрудник передаёт расходы бухгалтерии. Каждому участнику нужны свои задачи и доступ к актуальному комплекту.')
 p('Проблема для проектирования — согласованность маршрута, текущей версии вложения и полномочий участников. В кейсе прямо требуется убедиться в корректной версии заявления [S2, с. 15]. Потери документов, фактические задержки и затраты предприятия не измерялись; это гипотезы для обследования, а не установленные результаты.')
 h('Входы и выходы',2)
 p('Входы — заявка на релокацию или продление, вложенное заявление, данные сотрудника и выбранного ответственного. Основание — упомянутое Положение о переезде работника; сам текст положения и действующие шаблоны не предоставлены. Выходы — дополнительное соглашение, авансовый отчёт и отчёт запрашиваемого вида и параметров [S2, с. 14].')
@@ -136,7 +207,7 @@ p('ID P1.1–P6.5 на M03/M04, H1.1–H1.8 на M06, R0.1–R3.1 на M07 и T.
 
 diagram('5 Исходная модель подачи и подготовки','as-is-entry','M01. Вариант 11, P1–P4. Возврат HR ведёт к проверке ответственным; исправление сотрудником и отмена сохраняются. Источник [S2, с. 14–15].',8.8)
 diagram('6 Исходная модель подписей и передачи расходов','as-is-completion','M02. Вариант 11, P5–P6. Подписи различаются по документам. Дополнительного обязательного accounting approval в источнике нет [S2, с. 15–16].',8.8)
-diagram('7 Машина состояний подачи и подготовки','state-entry','M05a. Из server/workflow.mjs. Подписи рёбер обозначают действия; точные ID команд и участники раскрыты в UML-исходнике и разделе 8. T.version действует для всех записей.',8.65)
+diagram('7 Машина состояний подачи и подготовки','state-entry','M05a. Из server/workflow.mjs. Подписи рёбер обозначают действия; точные ID команд и участники раскрыты в UML-исходнике и разделе 3.6. T.version действует для всех записей.',8.65)
 diagram('7 Машина состояний согласований и расходов','state-completion','M05b. Продолжение M05a. Три согласования — разные назначенные участники; матрица подписей G08 открыта. Условия документов заданы E06–E08.',8.65)
 
 page('8 Возвраты и отличия целевого выполнения')
@@ -175,18 +246,18 @@ for i,items in enumerate([c.FR[:12],c.FR[12:]],1):
  table(['ID','Процесс','Требование'],items,[.6,.8,5.4],9.2)
  p('FR описывают требуемое поведение. Наличие формулировки не означает её полную реализацию; статус задаётся EARS, реестром G и проверками. Источники P1–P6/R1–R3 — [S2], H1–H3 — запрос пользователя и контракты текущего портала [S3–S5].','Caption')
 
-for start in [0,3,6,9,12]:
+for start,end in [(0,2),(2,4),(4,6),(6,8),(8,10),(10,12),(12,15)]:
  page('13 EARS и критерии приёмки'+(' продолжение' if start else ''))
  if start==0:p('15 ключевых требований охватывают все пять шаблонов EARS. Ubiquitous — постоянное правило; Event-driven — событие; State-driven — состояние; Optional — наличие функции; Unwanted behaviour — нежелательное условие [S8]. Optional означает область продукта, а не существующий feature flag. Критерии обязательны, статус реализации дан отдельно.')
- for e in c.EARS[start:start+3]:
+ for e in c.EARS[start:end]:
   h(e['id']+' '+e['type'],2);p(e['text'])
   for j,ac in enumerate(e['ac'],1):p(f"{e['id']}.{j} {ac}")
   p('Связь: '+', '.join(e['fr'])+'. Статус: '+e['status']+'.','Caption')
 
-for i in [0,6]:
+for i in [0,4,8]:
  page('14 Нефункциональные требования'+(' продолжение' if i else ''))
  if not i:p('Численные пороги ниже — проектные цели для согласования. Они не являются измеренными свойствами опубликованного портала. Повторный локальный backend-прогон 12 декабря: 22/22; Node SQLite с D1-подобным адаптером и in-memory R2 double [S4].')
- for ident,name,req,check in c.NFR[i:i+6]:
+ for ident,name,req,check in c.NFR[i:i+4]:
   h(ident+' '+name,2);p(req);p('Проверка: '+check)
 
 page('15 Требования к помощнику и данным')
@@ -212,28 +283,28 @@ node_map={
 'E01':'M05 T.version; M06 H1.7','E02':'M05 T.version; M06 H1.2','E03':'M06 H1.1–H1.6','E04':'M03 P1.1–P1.2','E05':'M03 P2.2 P3.1–P3.3','E06':'M03 P4.1–P4.4; M04 P5.1–P5.2','E07':'M04 P5.3–P5.5','E08':'M04 P5.6–P6.5','E09':'M06 H1.1 H1.2 H1.7','E10':'M03 P1.1','E11':'M04 A1','E12':'M07 R0.1–R3.1','E13':'M05 T.version','E14':'M03 P1.1 P4.4; M04 P5.6 P6.1','E15':'M06 H1.5–H1.8 H2.1 H3.1'}
 for start in [0,8]:
  if start:page('17 Матрица трассируемости продолжение')
- table(['EARS','Элемент процесса и модели','Будущий модуль','Состояние проверки'],[[e['id'],node_map[e['id']],e['architecture'].replace(' ','\n'),e['status']] for e in c.EARS[start:start+8]],[.5,1.65,2.15,2.5],8.9)
+ table(['EARS','Элемент процесса и модели','Будущий модуль','Состояние проверки'],[[e['id'],node_map[e['id']],e['architecture'].replace(' ','\n'),e['status']] for e in c.EARS[start:start+8]],[.6,1.55,2.15,2.5],8.9)
  p('Технический тест подтверждает только собственные assertions. Часть требований остаётся целевой из-за G01–G08. Успешный прогон не означает полную приёмку EARS и не заменяет рецензию.','Caption')
 
 page('18 Constitution проекта')
-p('Семь принципов и ограничений зафиксированы в constitution.md с YAML front matter и массивом principles; дополнительно экспортированы в constitution.json. Версия 2.1, статус proposed. Изменение принципа требует обновить затронутые требования, модели, проверки и журнал, затем получить решение на human-gate.')
+p('Семь принципов и ограничений зафиксированы в constitution.md с YAML front matter и массивом principles; дополнительно экспортированы в constitution.json. Версия 2.2, статус proposed. Изменение принципа требует обновить затронутые требования, модели, проверки и журнал, затем получить решение на human-gate.')
 for ident,name,text in c.PRINCIPLES:h(ident+' '+name,2);p(text)
 
 page('19 SDD цикл и версии артефактов')
-p('Применён ручной аналог GitHub Spec Kit: Specify → human-gate → Plan → human-gate → Tasks. Spec Kit CLI не запускался. Для сохранения проверяемости отдельные spec.md, plan.md, tasks.md находятся в stage1-v2/spec; их нельзя объявлять утверждёнными только потому, что файлы существуют [S1; S9].')
-p('Единый нормативный источник — stage1-v2/content.py версии 2.1: FR, EARS с приёмкой, NFR, AI, KPI, constitution и пробелы. Сборка экспортирует requirements.json и отчёт, а spec/spec.md служит индексом на эти определения и модели. Изменения в сгенерированных представлениях без обновления источника запрещены. Технические API/docs описывают реализацию; при расхождении её дефект фиксируется в G, а требование не меняется задним числом.')
+p('Для разработки спецификации предусмотрена последовательность Specify → согласование → Plan → согласование → Tasks. Применён ручной аналог GitHub Spec Kit; интерфейс командной строки не использовался [S1; S9].')
+p('Требования версии 2.2 определены в content.py. Файл requirements.json и отчёт формируются из единого источника; spec/spec.md содержит ссылки на определения и модели. Изменения вносятся в единый источник с последующим обновлением производных документов и матрицы трассируемости.')
 table(['Артефакт','Содержание и роль'],[
- ['spec/spec.md','Specify: границы, истории, допущения, ссылки на точные FR/EARS/NFR/KPI и модели; пакет рецензии.'],
+ ['spec/spec.md','Specify: границы, истории, допущения, ссылки на точные FR/EARS/NFR/KPI и модели; определения требований.'],
  ['spec/plan.md','Предварительный Plan: порядок согласования и устранения G, связь со следующей архитектурной работой.'],
  ['spec/tasks.md','Предварительные Tasks: ID, зависимости, EARS, проверяемый результат, состояние.'],
  ['sdd-journal.csv','Проверяемые операции подготовки этой версии: дата, роль агента, артефакты, источник, human-gate и pending.'],
  ['traceability.csv','EARS → конкретный узел → модуль → тест и точный статус, без автоматического признания требования выполненным.']],[1.55,5.25],9.5)
 table(['Gate','Требуемое решение','Текущий статус'],[
- ['G1-S','Рецензия спецификации после Specify.','pending — решения преподавателя нет.'],
- ['G1-P','Рецензия Plan после G1-S.','pending — Plan подготовлен предварительно.'],
- ['G1','Приёмка полного первого этапа.','pending — техническая проверка не заменяет рецензию.'],
- ['G2','Демо и защита архитектуры этапа 2.','pending — вне завершения этой работы.']],[.65,3.45,2.7],9)
-p('Фактическая подготовка Plan/Tasks и прежней реализации до рецензии нарушает предписанную последовательность согласования. Это явно зафиксированное отклонение: файлы остаются предварительными, хронология не исправляется задним числом. Следующий человеческий шаг — рецензия Specify и решение по открытым вопросам.')
+ ['G1-S','Рецензия спецификации после Specify.','Решение преподавателя не зафиксировано.'],
+ ['G1-P','Рецензия Plan после G1-S.','Ожидает согласования; план предварительный.'],
+ ['G1','Приёмка полного первого этапа.','Ожидает рецензирования.'],
+ ['G2','Демо и защита архитектуры этапа 2.','Ожидает защиты на этапе 2.']],[.65,3.45,2.7],9)
+p('Документы Plan/Tasks подготовлены до рецензирования спецификации и сохраняют предварительный статус. Следующая контрольная точка — согласование Specify.')
 
 for start in [0,4]:
  page('20 Открытые вопросы и разрывы реализации'+(' продолжение' if start else ''))
@@ -256,22 +327,22 @@ p('Принятый компромисс — обновление докумен
 
 CHECKS=[
 ('A01','Модель UML/ARIS','M01–M07, .puml и PNG/SVG','Подготовлена; бизнес-согласование pending'),
-('A02','Выбор нотации и CASE','Раздел 4\nUML и PlantUML\n1.2026.8','Обоснован; синтаксис моделей проверяется сборкой'),
+('A02','Выбор нотации и CASE','Раздел 3.1\nUML и PlantUML\n1.2026.8','Обоснован; синтаксис моделей проверяется сборкой'),
 ('A03','Функциональные требования','FR01–FR23','Подготовлены; G01–G08 показывают неполную реализацию'),
 ('A04','KPI и нефункциональные требования','K1–K6, NFR01–NFR12','Формулы и проверки заданы; baseline и цели не измерены'),
 ('A05','10–15 EARS и приёмка','E01–E15, пять типов, критерии E##.#','15; критерии связаны с моделью и тестами'),
 ('A06','Требования к ИИ','AI01–AI05, данные, качество и fallback','Контракт задан; runtime LLM v2 отсутствует'),
 ('A07','5–7 принципов constitution','C1–C7, .md и JSON','7; машиночитаемые представления'),
 ('A08','Specify Plan Tasks','spec/spec.md plan.md tasks.md','Ручной аналог; Plan/Tasks preliminary'),
-('A09','Матрица трассируемости','traceability.csv и раздел 17','EARS → узел → модуль → проверка'),
+('A09','Матрица трассируемости','traceability.csv и раздел 6.1','EARS → узел → модуль → проверка'),
 ('A10','Рецензия спецификации','G1-S G1-P G1','pending; не подменена техническим тестом'),
 ('A11','Версионирование и источник истины','content.py, README, manifest','Локальный комплект версионируется; v1 сохранён'),
 ('A12','Журнал влияющих действий агента','sdd-journal.csv','Текущая подготовка фиксируется; старые события не выдумываются'),
-('A13','Анализ ошибок ИИ 1–2 стр','Раздел 21, две отдельные страницы','Фактические ошибки и компромиссы'),
+('A13','Анализ ошибок ИИ 1–2 стр','Раздел 7','Фактические ошибки и компромиссы'),
 ('A14','Сохранение предметной области','P1–P6 и подписи\nДокументы и Excel\nR1–R3','В спецификации сохранены; G04/G08 требуют реализации/решения')]
 page('22 Проверка по полному заданию')
 table(['ID','Требование задания','Артефакт','Результат'],CHECKS,[.45,1.65,2.1,2.6],8.7)
-p('Итог: комплект документов первого этапа обновлён под People v2 и покрывает перечисленные пункты задания на уровне спецификации. Это не заявление о прохождении human-gates или полном соответствии приложения: критичные вопросы G01–G08 явно остаются открытыми. Содержание подготовлено для совместного просмотра и рецензии.')
+p('В приложении приведено соответствие результатов первого этапа требованиям практического задания. Состояние согласования и вопросы, требующие уточнения, указаны в разделе 6.')
 
 page('23 Источники и воспроизводимость')
 SOURCES=[
@@ -284,23 +355,28 @@ SOURCES=[
 ('S7','PlantUML','https://plantuml.com/activity-diagram-beta и /state-diagram; релиз github.com/plantuml/plantuml/releases/tag/v1.2026.8. Локальный renderer 1.2026.8.'),
 ('S8','Alistair Mavin EARS','https://alistairmavin.com/ears/ — пять шаблонов формулировки требований.'),
 ('S9','GitHub Spec Kit','https://github.com/github/spec-kit — ориентир SDD. Использован ручной аналог без запуска CLI.'),
-('S10','Запрос пользователя','Развивать личные кабинеты, роли и создание сотрудников; 12 декабря — проверить и обновить полный первый этап под текущую версию портала.')]
-table(['ID','Источник','Что использовано'],SOURCES,[.45,1.8,4.55],8.5)
+('S10','Требования к порталу сотрудника','Личные кабинеты участников, ролевая модель, создание и приглашение сотрудников. Дополнительные требования к общей оболочке системы.'),
+('S11','МИЭМ НИУ ВШЭ Представление проекта','https://miem.hse.ru/project_office/presentation — рекомендации к структуре технического задания.'),
+('S12','Силич М П Моделирование и анализ бизнес процессов','ТУСУР, 2018. https://edu.tusur.ru/publications/10317/download — структура учебного отчёта и оформление титульного листа.')
+]
+for sid,name,usage in SOURCES:
+ q=p('['+sid+'] '+name+'. '+usage);q.paragraph_format.left_indent=Cm(.8);q.paragraph_format.first_line_indent=Cm(-.8);q.paragraph_format.line_spacing=1.05
 p('Дата обращения к публичным первичным источникам — 12 декабря 2026 года. KTS использовался ранее как ориентир общей HR-оболочки; показатели клиентов, внутреннее устройство Яндекса и корпоративный регламент из этих примеров не переносятся в требования кейса.')
-p('Сборка: bundled Python → stage1-v2/build_report.py; PlantUML 1.2026.8 → models/*.puml → PNG/SVG; render_docx.py → PNG/PDF. Полный состав и контрольные суммы записываются в manifest.json. PDF и DOCX — представления одной версии, редактирование источника требует пересборки. Секреты, реальные кадровые файлы и зависимости в пакет не включаются.')
+p('Электронное приложение к отчёту включает исходные модели, спецификацию требований, принципы проекта, план работ, перечень задач и матрицу трассируемости. Состав электронного приложения приведён в manifest.json.')
 
-D.save(OUT/'People-Этап1-v2.1.docx')
+(BASE/'formal-toc-entries.json').write_text(json.dumps(TOC_ENTRIES,ensure_ascii=False,indent=2)+'\n')
+D.save(OUT/'People-Этап1-v2.2.docx')
 (BASE/'report.md').write_text('\n'.join(MD).rstrip()+'\n')
 # Export machine-readable specifications and traceability from same definitions.
 data={'version':c.VERSION,'date':'2026-12-12','status':'proposed','fr':[dict(zip(['id','process','text'],r)) for r in c.FR],'ears':c.EARS,'nfr':[dict(zip(['id','name','text','verification'],r)) for r in c.NFR],'ai':[dict(zip(['id','text'],r)) for r in c.AI],'kpi':[dict(zip(['id','name','formula','source_owner','target_limit'],r)) for r in c.KPI],'gaps':[dict(zip(['id','name','issue','requirements','next_action'],r)) for r in c.GAPS]}
 (BASE/'requirements.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 constitution={'version':c.VERSION,'status':'proposed','principles':[dict(zip(['id','name','rule'],r)) for r in c.PRINCIPLES]}
 (BASE/'constitution.json').write_text(json.dumps(constitution,ensure_ascii=False,indent=2)+'\n')
-constitution_md='---\nversion: "2.1"\nstatus: proposed\nprinciples:\n'+''.join(f'  - id: {i}\n    name: "{n}"\n    rule: "{t}"\n' for i,n,t in c.PRINCIPLES)+'---\n\n# Constitution People\n\n'+'\n\n'.join(f'## {i} {n}\n\n{t}' for i,n,t in c.PRINCIPLES)+'\n'
+constitution_md='---\nversion: "2.2"\nstatus: proposed\nprinciples:\n'+''.join(f'  - id: {i}\n    name: "{n}"\n    rule: "{t}"\n' for i,n,t in c.PRINCIPLES)+'---\n\n# Constitution People\n\n'+'\n\n'.join(f'## {i} {n}\n\n{t}' for i,n,t in c.PRINCIPLES)+'\n'
 (BASE/'constitution.md').write_text(constitution_md)
 with (BASE/'traceability.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['EARS','FR','process_node','architecture','acceptance_ids','exact_test_names','status'])
  for e in c.EARS:w.writerow([e['id'],';'.join(e['fr']),node_map[e['id']],e['architecture'],';'.join(f"{e['id']}.{i}" for i in range(1,len(e['ac'])+1)),';'.join(e['evidence']),e['status']])
 with (BASE/'assignment-coverage.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['ID','assignment_requirement','artifact','status']);w.writerows(CHECKS)
-print(json.dumps({'docx':str(OUT/'People-Этап1-v2.1.docx'),'ears':len(c.EARS),'fr':len(c.FR),'nfr':len(c.NFR),'principles':len(c.PRINCIPLES)},ensure_ascii=False))
+print(json.dumps({'docx':str(OUT/'People-Этап1-v2.2.docx'),'ears':len(c.EARS),'fr':len(c.FR),'nfr':len(c.NFR),'principles':len(c.PRINCIPLES)},ensure_ascii=False))

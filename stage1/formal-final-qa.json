@@ -1,0 +1,329 @@
+{
+  "version": "2.2",
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "77ca89762f773cc1ac1b8073878735813b379577949cb6d4307e80885bf1e062",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 2,
+      "sha256": "2902b82ec9eff419e69a41ed8fa21f33b4457240383b57f78fc76a08425ebb6c",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 3,
+      "sha256": "bdf8ca336084908154b452dab2af8bbda35568ad1563555b42436b7f16a0a355",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 4,
+      "sha256": "402af03b3db23ee75279d8f528963a98874bc5d4057823eae3f7d85dd5a20828",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 5,
+      "sha256": "ee6c4bee789fbfdd38a73f69b88712371763d77ed53195739dde48572a786e83",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 6,
+      "sha256": "4ecdc721729f1ad2651b5603e9380bf8d5f7061576b480643232ebeeb693ce5d",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 7,
+      "sha256": "5d0068e6b2cc71d6a68eae885419cc6422b82acbefc1553971942c3c9daaa31b",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 8,
+      "sha256": "17b590897392c26be363c73cad31e934c250419bd8f58500653665728a800a6c",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 9,
+      "sha256": "999826545c64940a8c5b69ac73e75c646b0f7c17cbe5a45d2ee239b2a3cbf62d",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 10,
+      "sha256": "b2bffc9c8a5d23ca4e79e2acd7500b3f4b42b0cfda3e9a30126fe90cbd3c38b3",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 11,
+      "sha256": "81b29493dd9781a1dd09123b754fac62285d27469adad9b1646a365ab693800e",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 12,
+      "sha256": "85a04a6e183acc13ef5c43d49729577501471276df2ba47f4f4a7263a2f25734",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 13,
+      "sha256": "7fd1cd284befd28f55b41752f36ffd634996947a8b2eb7a8f23d842ac259e0e4",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 14,
+      "sha256": "8517ea8e70993b40843d734b157b7419247e657e10715e6bbcd06ca30e3de6ad",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 15,
+      "sha256": "11a3ad9ffdbb1a0c25665ab8ba185f5b000fc84ee222e5565933b2c7c56aa206",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 16,
+      "sha256": "f03d8beb0e47b534eabd760aabef2468ccb55149beafb957302889e118811c91",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 17,
+      "sha256": "db6d671921627ed6a11a7ea1869d1d2ae0d509d76155eecff08903f9b149fe1d",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 18,
+      "sha256": "54ffa4e9de38e0eded5c1823519b947d5be8f4c1efb854ea3a956bd03cb66d53",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 19,
+      "sha256": "c0cdaabb35680c4eae895f8950fb6939639001b753568557d433dfbdd29fdefc",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 20,
+      "sha256": "804b6959a99a4cf0ad1382218f5feeb7468fcc28c5c3507bc191343644cc4080",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 21,
+      "sha256": "57f04b7d1f97e4674d915933791d62f760a9534079f079f86820ad1c584df825",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 22,
+      "sha256": "81d10549276966e0950c01cd09477d3d2bde77cad8ee5665143b7c87207916c9",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 23,
+      "sha256": "e3cdc1fcf2c73a9a149030eaf02464ebc0ba9e99474c7c640e41ca46caa50be8",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 24,
+      "sha256": "ee1804a904d1f24e370dec96bfad162e34a1f77999050af541c81e21ed200e41",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 25,
+      "sha256": "f738497ffb501ead610c5e38e13636688276457aa5958eaae13e4b7ee535ca5c",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 26,
+      "sha256": "9149f6e9a8e4960a3e36b891b99010d07f3349ac0139f1e27882ae46d7d4170d",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 27,
+      "sha256": "af8664a8463838b732806dd883fc1636f684aa9fb3e496044a965fdd651ce5a7",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 28,
+      "sha256": "38ad1b52904edc59f420c14413118bd156bb5fff92e64e51f95f41916b5c4069",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 29,
+      "sha256": "f61a385e5e62b1436da162d64b99c61120044bb310dac085047aef3ae89b4d6f",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 30,
+      "sha256": "bfeac783547bb1b546b4ed06bdfb3c30df1d39b1f700c31369fd2b3a568310d7",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 31,
+      "sha256": "a566996ba5ac4a274eea82bfbc8eb1cc6ebe967ff47faa964dbb2b5eac83334f",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 32,
+      "sha256": "60be30583e505ed0596892ceda156464262629e696bf967d97d2eff94618fef3",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column."
+    },
+    {
+      "page": 33,
+      "sha256": "96c42831245c619fea4f44e19699f2d43cdfea55e76dc625bee682620f5cc723",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 34,
+      "sha256": "41d0995a64bbd15f833ad1eddff2cba08ee6fa0279df3efe27d81c99d722d00a",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 35,
+      "sha256": "f32ef59840f55d5eed2b76fa10142ba083a9d0fcc0daf5179f95fc3f1786a796",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 36,
+      "sha256": "ee297b590e203c42c65f3fd8f32d9150981cb83c2a6a0c78a7950365d2853a3e",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 37,
+      "sha256": "13dafb87f5cfa7f28793009754245168c713dd901e46f57e6b1be144bd84b558",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 38,
+      "sha256": "f0ad95cc3f7ccc31c6bc18cee2a20831f547b8d22dae1bb3dbaba648b3d021ac",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 39,
+      "sha256": "a6ad26145cc22f39e1a10e2e53922e739bece5843549382196b30af505cf7a70",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    },
+    {
+      "page": 40,
+      "sha256": "06d5afd210ceaf9d568ec7b87059fddec88fc89231ef556198caa6d790b15de1",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-29-40.json",
+      "carryover": "pixel-identical to reviewed render"
+    }
+  ],
+  "page_count": 40,
+  "unresolved_visual_issues": 0,
+  "render_directory": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/formal-verified",
+  "lms_changed": false
+}

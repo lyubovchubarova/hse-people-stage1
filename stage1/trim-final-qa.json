@@ -1,0 +1,323 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "ae56ae556a1ced1fbbae57f934ffea0f0bf9046b3cb34238ab76e4b1bbcb31cf",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 2,
+      "sha256": "27e946ad6e2e910e3c5655c7ef0a873298a640258e637399b2d635dbeec620f2",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 3,
+      "sha256": "bdf8ca336084908154b452dab2af8bbda35568ad1563555b42436b7f16a0a355",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column.",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 4,
+      "sha256": "30cafa1e8a351aa950aa967a36f6bdc08f73c7395d8f3b6f46d8cc8731813bac",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 5,
+      "sha256": "d13c4a5518c1f80849806e48fa1720ea17770e29e3200aecc239e0fcf652eb97",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 6,
+      "sha256": "a7893ce41a5df08e82b26fb27a17fb1341a4ae45d2f87555799201b64fdd6fde",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 7,
+      "sha256": "4c7399c32c057b9d8906ee5afccd991b01a1151cb3407a84f58f5e211c556a16",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 8,
+      "sha256": "361cb368f96bd0e85e3c1805380f961656451353be1757113d0076e562d41b01",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 9,
+      "sha256": "e83c52b1193a61d5908ff4439842d0d6469447c5b8711d374c4f91079e570100",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Диаграмма и подпись полностью помещаются, текст читается; обрезания, наложений и висячих заголовков нет.",
+      "evidence": "trim-qa-middle.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 10,
+      "sha256": "b2bffc9c8a5d23ca4e79e2acd7500b3f4b42b0cfda3e9a30126fe90cbd3c38b3",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column.",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 11,
+      "sha256": "81b29493dd9781a1dd09123b754fac62285d27469adad9b1646a365ab693800e",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column.",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 12,
+      "sha256": "f12fc290d134abb828cee7965aabbc7f5365e95fe7ae861feb835b2f201d3e2c",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 13,
+      "sha256": "7fd1cd284befd28f55b41752f36ffd634996947a8b2eb7a8f23d842ac259e0e4",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original renders inspected; pages 31–32 rechecked after widening EARS column.",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 14,
+      "sha256": "5088314ea7aad4c429ee246036d6d2112af7ff781b5ef84a1e8fdb8aedd977e5",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 15,
+      "sha256": "6ae7edd239144834872576d87aa3324618f174f8d030fdd9b41343a74b22b7bf",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Таблица ролей полностью помещается; строки и текст читаются, обрезания, наложений и висячих заголовков нет.",
+      "evidence": "working-qa-middle.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 16,
+      "sha256": "eac835624e1046b8a2324b7c4610481230709c83bc92272037d124c559b805c1",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 17,
+      "sha256": "33acdc325888d5ba64c2cfcfa4d7c6415035165bcc1cc4c30942749e0db7f81a",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 18,
+      "sha256": "b71a9062fd9559c1cc3a979764958bcaa0fc16e90b8cc4217147b655b7a26258",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Заголовок и блоки E01/E02 читаются и целиком помещаются; обрезания, наложений и висячих заголовков нет.",
+      "evidence": "trim-qa-middle.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 19,
+      "sha256": "c0cdaabb35680c4eae895f8950fb6939639001b753568557d433dfbdd29fdefc",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 20,
+      "sha256": "804b6959a99a4cf0ad1382218f5feeb7468fcc28c5c3507bc191343644cc4080",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 21,
+      "sha256": "57f04b7d1f97e4674d915933791d62f760a9534079f079f86820ad1c584df825",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 22,
+      "sha256": "81d10549276966e0950c01cd09477d3d2bde77cad8ee5665143b7c87207916c9",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 23,
+      "sha256": "e3cdc1fcf2c73a9a149030eaf02464ebc0ba9e99474c7c640e41ca46caa50be8",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 24,
+      "sha256": "ee1804a904d1f24e370dec96bfad162e34a1f77999050af541c81e21ed200e41",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 25,
+      "sha256": "ce82629c5a0c08e25e35940e927294b64914d270215762236f98be809a4c8e24",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "reviewer": "root",
+      "notes": "Full-page original checked; dangling source text on 8/16/17 corrected and rechecked."
+    },
+    {
+      "page": 26,
+      "sha256": "9149f6e9a8e4960a3e36b891b99010d07f3349ac0139f1e27882ae46d7d4170d",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "evidence": "formal-qa-16-28.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 27,
+      "sha256": "062e421ce6dbf947755d4ae2a0163d74263f566a11e93f7743d8c9357e5b1a64",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Продолжение раздела 4.4, NFR09–NFR12: текст целиком в пределах страницы, висячих заголовков и обрезки нет.",
+      "evidence": "trim-qa-end.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 28,
+      "sha256": "58d4f7aff218348cfe736910e3e5c59239e9fbb7be1d03b0bf80e9abb8dbafbd",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Раздел 5 и таблица 10: все строки AI01–AI05 целиком, текст ячеек читается, два нижних абзаца не обрезаны; наложений нет.",
+      "evidence": "trim-qa-end.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 29,
+      "sha256": "27e36aaadd78910b17f4213a528d76ed32fa4022bc8022c058e020852608d290",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Блоки K1–K3 читаются; заголовки удержаны с текстом. Обрезания, наложений и одиноких строк нет.",
+      "evidence": "working-qa-middle.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 30,
+      "sha256": "bb380f178a6621e898658e7391fc37331d4809bec0fc0218ed7db06e04df7b8f",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Продолжение KPI, K4–K6 и нижние пояснения читаются; формулы и длинные идентификаторы помещаются, обрезки и наложений нет.",
+      "evidence": "trim-qa-end.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 31,
+      "sha256": "eb15723d6b35f6c364edf7b0ad344385acc7004b4d614c2dc31aaa4867727979",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Матрица E01–E08 читается; строки таблицы не разорваны. Примечание под таблицей полностью помещается и не задевает номер страницы.",
+      "evidence": "working-qa-middle.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 32,
+      "sha256": "cafa8200a74687fab1ef66e81cd7317cecf4c9dba8d3a67ccf5662260a27dec9",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Продолжение матрицы E09–E15 читается, повторён заголовок таблицы. Примечание повторяет страницу 31 (неблокирующая редакционная особенность); дефектов вёрстки нет.",
+      "evidence": "working-qa-middle.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 33,
+      "sha256": "8625b3e836c9f41550ff12c61ac5d1c9791b4e1926ec17e9fcfad37b7c319f8e",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Rechecked full-page original after removing report edition label.",
+      "evidence": "working-qa-middle.json",
+      "reviewer": "root",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 34,
+      "sha256": "05b41c3934e6778fdd0dff77185fca5de1e0b8fd7c670e8276a069ead315699b",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Раздел 6.3, таблицы 12–13 и нижний абзац целиком; строки таблиц не разорваны, заголовки не висят, наложений нет.",
+      "evidence": "trim-qa-end.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    },
+    {
+      "page": 35,
+      "sha256": "9c8df19e9a600bc50879884b6d3496233a2d9cee9c16216727341f16cdd539fd",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Раздел 4, G01–G04: текст и заголовки читаются; заголовки с последующими абзацами, висячих строк нет.",
+      "evidence": "working-qa-end.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 36,
+      "sha256": "fa1d09ed0cf45a78c294fbb67666f4b9d289b859d0650bedcb9664dc22f70ad7",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Продолжение раздела 4, G05–G08: весь текст в пределах страницы, итоговый абзац не обрезан; наложений нет.",
+      "evidence": "working-qa-end.json",
+      "carryover": "pixel-identical to previous approved render"
+    },
+    {
+      "page": 37,
+      "sha256": "06c94e9acd7328ed697a6624893c7edf51c98fff5299ba21084f57ace273b5d3",
+      "visually_inspected": true,
+      "status": "no_issue",
+      "notes": "Источники на странице 37: семь записей S1–S7, перенумерованы последовательно; прежних S1–S5 и заключительных служебных абзацев нет. Длинные URL читаются и не обрезаны. Выравнивание по ширине местами даёт широкие пробелы, в рамках общего стиля.",
+      "evidence": "trim-qa-end.json",
+      "carryover": "pixel-identical to reviewed trim-final image"
+    }
+  ],
+  "page_count": 37,
+  "unresolved_visual_issues": 0,
+  "render_directory": "/Users/lyubachuba/Projects/hse-people/outputs/stage1-v2/trim-verified",
+  "lms_changed": false
+}

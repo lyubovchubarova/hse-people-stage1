@@ -1,0 +1,791 @@
+{
+  "passed": 193,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "15 EARS",
+      "passed": true
+    },
+    {
+      "name": "5 EARS types",
+      "passed": true
+    },
+    {
+      "name": "7 principles",
+      "passed": true
+    },
+    {
+      "name": "23 FR and 12 NFR",
+      "passed": true
+    },
+    {
+      "name": "6 KPI and 5 AI",
+      "passed": true
+    },
+    {
+      "name": "EARS export exact",
+      "passed": true
+    },
+    {
+      "name": "FR export exact",
+      "passed": true
+    },
+    {
+      "name": "NFR export exact",
+      "passed": true
+    },
+    {
+      "name": "AI export exact",
+      "passed": true
+    },
+    {
+      "name": "KPI export exact",
+      "passed": true
+    },
+    {
+      "name": "Constitution exact",
+      "passed": true
+    },
+    {
+      "name": "trace all EARS",
+      "passed": true
+    },
+    {
+      "name": "E01 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E01 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E01 text in report",
+      "passed": true
+    },
+    {
+      "name": "E01 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E01 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E01 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E02 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E02 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E02 text in report",
+      "passed": true
+    },
+    {
+      "name": "E02 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E02 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E02 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E03 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E03 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E03 text in report",
+      "passed": true
+    },
+    {
+      "name": "E03 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E03 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E03 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E04 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E04 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E04 text in report",
+      "passed": true
+    },
+    {
+      "name": "E04 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E04 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E04 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E05 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E05 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E05 text in report",
+      "passed": true
+    },
+    {
+      "name": "E05 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E05 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E05 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E06 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E06 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E06 text in report",
+      "passed": true
+    },
+    {
+      "name": "E06 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E06 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E06 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E07 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E07 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E07 text in report",
+      "passed": true
+    },
+    {
+      "name": "E07 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E07 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E07 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E08 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E08 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E08 text in report",
+      "passed": true
+    },
+    {
+      "name": "E08 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E08 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E08 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E09 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E09 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E09 text in report",
+      "passed": true
+    },
+    {
+      "name": "E09 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E09 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E09 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E10 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E10 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E10 text in report",
+      "passed": true
+    },
+    {
+      "name": "E10 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E10 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E10 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E11 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E11 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E11 text in report",
+      "passed": true
+    },
+    {
+      "name": "E11 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E11 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E11 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E12 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E12 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E12 text in report",
+      "passed": true
+    },
+    {
+      "name": "E12 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E12 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E12 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E13 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E13 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E13 text in report",
+      "passed": true
+    },
+    {
+      "name": "E13 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E13 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E13 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E14 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E14 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E14 text in report",
+      "passed": true
+    },
+    {
+      "name": "E14 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E14 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E14 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "E15 >=3 acceptance criteria",
+      "passed": true
+    },
+    {
+      "name": "E15 FR refs",
+      "passed": true
+    },
+    {
+      "name": "E15 text in report",
+      "passed": true
+    },
+    {
+      "name": "E15 acceptance in report",
+      "passed": true
+    },
+    {
+      "name": "E15 exact evidence exists",
+      "passed": true
+    },
+    {
+      "name": "E15 trace status and AC exact",
+      "passed": true
+    },
+    {
+      "name": "exists spec/spec.md",
+      "passed": true
+    },
+    {
+      "name": "exists spec/plan.md",
+      "passed": true
+    },
+    {
+      "name": "exists spec/tasks.md",
+      "passed": true
+    },
+    {
+      "name": "exists constitution.md",
+      "passed": true
+    },
+    {
+      "name": "exists sdd-journal.csv",
+      "passed": true
+    },
+    {
+      "name": "exists case-audit.md",
+      "passed": true
+    },
+    {
+      "name": "exists portal-audit.md",
+      "passed": true
+    },
+    {
+      "name": "exists final-review.md",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/spec.md",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/plan.md",
+      "passed": true
+    },
+    {
+      "name": "pending gate spec/tasks.md",
+      "passed": true
+    },
+    {
+      "name": "human gates pending",
+      "passed": true
+    },
+    {
+      "name": "assignment coverage 14 rows",
+      "passed": true
+    },
+    {
+      "name": "rent example 100 kopecks",
+      "passed": true
+    },
+    {
+      "name": "rent example 1 kopeck",
+      "passed": true
+    },
+    {
+      "name": "retained application baseline: 22 tests 0 fail",
+      "passed": true
+    },
+    {
+      "name": "PDF exists",
+      "passed": true
+    },
+    {
+      "name": "DOCX exists",
+      "passed": true
+    },
+    {
+      "name": "37 pages",
+      "passed": true
+    },
+    {
+      "name": "sources page37",
+      "passed": true
+    },
+    {
+      "name": "no empty or orphan text pages",
+      "passed": true
+    },
+    {
+      "name": "DOCX package valid",
+      "passed": true
+    },
+    {
+      "name": "normative invariant FR",
+      "passed": true
+    },
+    {
+      "name": "normative invariant EARS",
+      "passed": true
+    },
+    {
+      "name": "normative invariant NFR",
+      "passed": true
+    },
+    {
+      "name": "normative invariant AI",
+      "passed": true
+    },
+    {
+      "name": "normative invariant KPI",
+      "passed": true
+    },
+    {
+      "name": "normative invariant PRINCIPLES",
+      "passed": true
+    },
+    {
+      "name": "normative invariant GAPS",
+      "passed": true
+    },
+    {
+      "name": "no application changes",
+      "passed": true
+    },
+    {
+      "name": "27 TOC entries actual pages exact",
+      "passed": true
+    },
+    {
+      "name": "TOC on separate page",
+      "passed": true
+    },
+    {
+      "name": "27 PDF contents links",
+      "passed": true
+    },
+    {
+      "name": "deleted cover block Отчёт обновлён по текущим исходникам",
+      "passed": true
+    },
+    {
+      "name": "deleted cover block Содержание: постановка",
+      "passed": true
+    },
+    {
+      "name": "deleted cover block Рецензия спецификации и последующие human-gates ожидаются",
+      "passed": true
+    },
+    {
+      "name": "deleted cover block Пакет подготовлен для рецензирования",
+      "passed": true
+    },
+    {
+      "name": "27 DOCX internal TOC links",
+      "passed": true
+    },
+    {
+      "name": "all 37 pages visually approved",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 1",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 2",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 3",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 4",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 5",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 6",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 7",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 8",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 9",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 10",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 11",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 12",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 13",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 14",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 15",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 16",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 17",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 18",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 19",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 20",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 21",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 22",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 23",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 24",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 25",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 26",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 27",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 28",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 29",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 30",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 31",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 32",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 33",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 34",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 35",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 36",
+      "passed": true
+    },
+    {
+      "name": "QA image hash 37",
+      "passed": true
+    },
+    {
+      "name": "requested removal 7 Что ИИ агент сделал плохо и почему",
+      "passed": true
+    },
+    {
+      "name": "requested removal Приложение А Проверка по заданию",
+      "passed": true
+    },
+    {
+      "name": "requested removal Матрица соответствия требованиям задания",
+      "passed": true
+    },
+    {
+      "name": "requested removal Дата обращения к публичным",
+      "passed": true
+    },
+    {
+      "name": "requested removal KTS использовался ранее",
+      "passed": true
+    },
+    {
+      "name": "requested removal Электронное приложение к отчёту включает",
+      "passed": true
+    },
+    {
+      "name": "requested removal Описание Задания_26_нов.pdf",
+      "passed": true
+    },
+    {
+      "name": "requested removal Фактический путь — Downloads",
+      "passed": true
+    },
+    {
+      "name": "requested removal Контракты People v2",
+      "passed": true
+    },
+    {
+      "name": "requested removal Код и проверки People v2",
+      "passed": true
+    },
+    {
+      "name": "requested removal Фактологические аудиты",
+      "passed": true
+    },
+    {
+      "name": "requested removal 12 декабря",
+      "passed": true
+    },
+    {
+      "name": "no cover edition label",
+      "passed": true
+    },
+    {
+      "name": "seven renumbered sources",
+      "passed": true
+    },
+    {
+      "name": "no empty source attribution",
+      "passed": true
+    }
+  ],
+  "pages": 37,
+  "source_version": "2.3",
+  "human_gates": "pending",
+  "implementation_gaps": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08"
+  ]
+}

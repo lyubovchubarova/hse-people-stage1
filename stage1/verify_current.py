@@ -43,8 +43,9 @@ check('rent example 100 kopecks',hup(Fraction(100,31)+Fraction(100,28))==7)
 check('rent example 1 kopeck',hup(Fraction(16,31)+Fraction(14,28))==1 and hup(Fraction(16,31))+hup(Fraction(14,28))==2)
 log=(B/'backend-regression.txt').read_text();check('retained application baseline: 22 tests 0 fail',bool(re.search(r'(?:#|ℹ)\s+pass 22\b',log) and re.search(r'(?:#|ℹ)\s+fail 0\b',log)))
 pdf=O/'People-Этап1.pdf';docx=O/'People-Этап1.docx';check('PDF exists',pdf.is_file());check('DOCX exists',docx.is_file())
-r=PdfReader(pdf);texts=[p.extract_text() for p in r.pages];check('40 pages',len(r.pages)==40)
-check('critique starts page37','7 Что ИИ агент сделал плохо и почему' in texts[36]);check('critique continuation page38','7 ' in texts[37]);check('appendix page39','Приложение' in texts[38]);check('sources page40','Источники' in texts[39])
+r=PdfReader(pdf);texts=[p.extract_text() for p in r.pages];check('38 pages',len(r.pages)==38)
+check('sources page38','Источники' in texts[37])
+check('approved critique on page37','7 Что ИИ-агент сделал плохо и почему' in texts[36] and 'Агент слишком быстро перешёл' in texts[36] and 'риск развивать несогласованные решения' in texts[36])
 check('no empty or orphan text pages',all(len(t)>500 or i+1 in [1,8,9,10,11,13,14] for i,t in enumerate(texts)))
 with zipfile.ZipFile(docx) as z:check('DOCX package valid',z.testzip() is None and 'word/document.xml' in z.namelist())
 
@@ -61,9 +62,9 @@ def walk(items):
    for e in entries:
     if norm(e)==norm(x.title) and e not in actual:actual[e]=r.get_destination_page_number(x)+1
 walk(r.outline)
-check('29 TOC entries actual pages exact',len(entries)==29 and actual==toc)
+check('28 TOC entries actual pages exact',len(entries)==28 and actual==toc)
 check('TOC on separate page', 'СОДЕРЖАНИЕ' in texts[1].upper())
-check('29 PDF contents links', len(r.pages[1].get('/Annots',[]))==29)
+check('28 PDF contents links', len(r.pages[1].get('/Annots',[]))==28)
 for forbidden in ['Отчёт обновлён по текущим исходникам','Содержание: постановка','Рецензия спецификации и последующие human-gates ожидаются','Пакет подготовлен для рецензирования']:
  check('deleted cover block '+forbidden,forbidden not in '\n'.join(texts))
 with zipfile.ZipFile(docx) as z:
@@ -71,12 +72,30 @@ with zipfile.ZipFile(docx) as z:
  root=etree.fromstring(z.read('word/document.xml'));ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
  anchors=root.xpath('//w:hyperlink/@w:anchor',namespaces=ns)
  names=root.xpath('//w:bookmarkStart/@w:name',namespaces=ns)
- check('29 DOCX internal TOC links',len(anchors)==29 and set(anchors)<=set(names))
-qa=json.loads((B/'no-version-qa.json').read_text())
-check('all 40 pages visually approved',len(qa['pages'])==40 and all(x['visually_inspected'] and x['status']=='no_issue' for x in qa['pages']))
+ check('28 DOCX internal TOC links',len(anchors)==28 and set(anchors)<=set(names))
+qa=json.loads((B/'current-final-qa.json').read_text())
+check('all 38 pages visually approved',len(qa['pages'])==38 and all(x['visually_inspected'] and x['status']=='no_issue' for x in qa['pages']))
 for x in qa['pages']:
  check('QA image hash '+str(x['page']),hashlib.sha256((Path(qa['render_directory'])/f"page-{x['page']}.png").read_bytes()).hexdigest()==x['sha256'])
 
+
+whole='\n'.join(texts)
+for removed in ['Приложение А Проверка по заданию','Матрица соответствия требованиям задания','Дата обращения к публичным','KTS использовался ранее','Электронное приложение к отчёту включает','Описание Задания_26_нов.pdf','Фактический путь — Downloads','Контракты People v2','Код и проверки People v2','Фактологические аудиты','12 декабря']:
+ check('requested removal '+removed,removed not in whole)
+check('no cover edition label',not re.search(r'[Вв]ерси[яи]\s+2\.3',whole))
+check('seven renumbered sources',set(re.findall(r'\[S(\d+)\]',texts[-1]))==set(str(x) for x in range(1,8)))
+check('no empty source attribution','Источник.' not in whole and '—,' not in whole)
+
+
+check('no PDF info timestamps',not any(k in r.metadata for k in ['/CreationDate','/ModDate']))
+with zipfile.ZipFile(docx) as z:
+ core=etree.fromstring(z.read('docProps/core.xml'))
+ check('no DOCX core timestamps',not any(etree.QName(x).localname in ['created','modified','lastPrinted'] for x in core))
+if '/Metadata' in r.trailer['/Root']:
+ xmp=etree.fromstring(r.trailer['/Root']['/Metadata'].get_data())
+ check('no PDF XMP timestamps',not any(etree.QName(x).localname.lower().endswith('date') for x in xmp.iter()))
+check('no statement of preparation today',not any(term in whole.lower() for term in ['сегодня','12 декабря','2026-12-12','подготовки этой версии']))
+
 result={'passed':len(checks),'failed':0,'checks':checks,'pages':len(r.pages),'source_version':c.VERSION,'human_gates':'pending','implementation_gaps':[x[0] for x in c.GAPS]}
-(B/'no-version-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+(B/'current-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='checks'},ensure_ascii=False))

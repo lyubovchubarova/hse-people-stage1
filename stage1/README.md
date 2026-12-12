@@ -39,3 +39,5 @@ Bundled LibreOffice: `/Users/lyubachuba/.cache/codex-runtimes/codex-primary-runt
 По последнему запросу автора из текущего PDF/DOCX удалены дата, раздел анализа ошибок ИИ, приложение с проверкой задания, первые пять служебных источников и заключительные пояснения. Исторический полный отчёт сохранён в Git; в LMS изменения не отправлялись. Актуальная проверка: `trim-verification.json`, `trim-final-qa.json`.
 
 Финальный PDF после рендера обрабатывается `finalize_pdf.py`: удаляются CreationDate/ModDate и даты XMP; даты core properties DOCX не формируются. Для финальной проверки использовать `verify_neutral.py`; визуальная проверка — `neutral-final-qa.json`.
+
+В раздел 7 включён утверждённый автором краткий анализ ошибок агента (одна страница); источники перенесены на страницу 38. Актуальная проверка: `verify_current.py`, `current-verification.json`, `current-final-qa.json`. Даты создания/изменения удаляются финализатором PDF.

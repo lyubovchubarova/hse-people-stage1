@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-13",
+  "git_head_at_inspection": "7723d15c42280267378e7ac32166bda9533e699b",
+  "scope": "Read-only inspection of current application and prior evidence. Existing test results are historical; not rerun by this analysis. New measurements are separate.",
+  "files": [
+    {
+      "path": "docs/operations.md",
+      "sha256": "23173b42901cce73246b7bcb11660e5f4b9d597974f617e0024f8e887683af91"
+    },
+    {
+      "path": "apps/portal/runtime/index.mjs",
+      "sha256": "8130333349a3b22a3940735b957987c0004bda6b98d4d9797d6813b94196c71a"
+    },
+    {
+      "path": "apps/portal/runtime/jobs.mjs",
+      "sha256": "d5ea16a20921850899777a2cb0c7ce043b82b41417b9f749a3197a4f620e9834"
+    },
+    {
+      "path": "apps/portal/runtime/database.mjs",
+      "sha256": "55f94f2357e896b23e7e9db31cb762342f8be04656afed4d2f7653b8e4544f35"
+    },
+    {
+      "path": "apps/portal/runtime/main.mjs",
+      "sha256": "c758b548afcf08987614559286919ff6431bfccd889130010b85b67043053f02"
+    },
+    {
+      "path": "apps/portal/runtime/seed.mjs",
+      "sha256": "ef8fb613ed1841065274fb6449b02d524b947b73b3b128147777507877736fba"
+    },
+    {
+      "path": "apps/portal/tests/runtime.test.mjs",
+      "sha256": "c075f6dc7a47c99f732e90612d6f68ddb574f88d14473819055b53f0dbb8245e"
+    },
+    {
+      "path": "apps/portal/tests/runtime-jobs.test.mjs",
+      "sha256": "403dadd6f41abe8e66c3310e4ff8d9df2b28900ac339790810fa24e7ff086472"
+    },
+    {
+      "path": "prototype/bridge.py",
+      "sha256": "d82eb5e14e7b1b635ae2b0605a7f697d5aec0437c2b3db9672e5a01ddd5cd397"
+    },
+    {
+      "path": "prototype/engine/harness.py",
+      "sha256": "676979740fa31c33f4fa3c6af3cb3ade3825f0b170592fddb58b2e4e2e0827e9"
+    },
+    {
+      "path": "prototype/engine/model.py",
+      "sha256": "ea5a757e4f78fee30749a00a68a3f64ad4a0c499edbc9507bc6e8e8ccf0b518a"
+    },
+    {
+      "path": "scripts/backup.py",
+      "sha256": "a24efe3072c72308354e56f6c11e30949b4c1198eae2150b0a2aa177c9a7d071"
+    },
+    {
+      "path": "evidence/workplace-validation.json",
+      "sha256": "829b1d06a9ed4b9e3e16da2f396583735fc785008e4dcd843e73754dcb097d99"
+    },
+    {
+      "path": "evidence/product-live-model.json",
+      "sha256": "6dbbda14149525fe6a45ee5ef35908eda6df44e4ea48416cc618b2bbbbccdcba"
+    },
+    {
+      "path": "evidence/workplace-rules-final.txt",
+      "sha256": "4c1a9f80935b43c712399f2acf8821cb001f21cf6f835be48e1dafd69b995fa5"
+    },
+    {
+      "path": "evidence/workplace-backup-final.txt",
+      "sha256": "2042654f924532a1bc8368fe6a7f738c97673b5c9af3d0c1e9303b9ee4ab7527"
+    },
+    {
+      "path": "research/workplace-review.md",
+      "sha256": "b828a3110d3ab8136e9b4a76e2a4277f7e4d859ae6980df626595baa9c3267ff"
+    }
+  ]
+}

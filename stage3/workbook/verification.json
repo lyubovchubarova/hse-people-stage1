@@ -1,0 +1,817 @@
+{
+  "engine": "@oai/artifact-tool",
+  "source": "stage3/model/results.json",
+  "tolerance_rub": 0.01,
+  "scenarios": {
+    "downside": {
+      "classic": {
+        "actual": {
+          "capex": 4336800,
+          "cash_capex": 4056000,
+          "labor_cost": 3312000,
+          "hours": 1360,
+          "weeks": 24,
+          "launch_month": 7,
+          "tco": 8210400,
+          "capacity_benefit": 1906050,
+          "cash_benefit": 0,
+          "economic_npv": -5881337.533124635,
+          "financial_npv": -6201315.914043295,
+          "economic_roi": -0.7678493130663548,
+          "financial_roi": -1,
+          "cash_tco": 6820800,
+          "pv_cost": 7349691.6579780625,
+          "pv_benefit": 1468354.1248534299,
+          "economic_bcr": 0.19978445262523864,
+          "economic_payback_months": "n.a.",
+          "discounted_payback_months": "n.a.",
+          "financial_payback_months": "n.a.",
+          "processed_requests": 1455,
+          "agent_runs": 0,
+          "saved_hours": 1236.75,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 5642.886597938144,
+          "full_resource_unit_cost": 9599.553264604812,
+          "saved_value_per_request": 1310,
+          "saved_minutes_per_request": 51,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 1236.75,
+          "first_crossing_months": "n.a."
+        },
+        "differences": {
+          "capex": 0,
+          "cash_capex": 0,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 4.656612873077393e-10,
+          "cash_benefit": 0,
+          "economic_npv": -1.862645149230957e-9,
+          "financial_npv": -9.313225746154785e-10,
+          "economic_roi": 0,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": 0,
+          "pv_benefit": 0,
+          "economic_bcr": 0,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": 0,
+          "saved_value_per_request": 2.2737367544323206e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 4336800,
+            "cash_cost": 4056000,
+            "economic_pv": -4336800
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 124320,
+            "cash_cost": 87360,
+            "economic_pv": -47828.374333082276
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 268320,
+            "cash_cost": 231360,
+            "economic_pv": -128943.04265636561
+          }
+        }
+      },
+      "ai": {
+        "actual": {
+          "capex": 4822896,
+          "cash_capex": 4448496,
+          "labor_cost": 3637920,
+          "hours": 1508,
+          "weeks": 25.5,
+          "launch_month": 7,
+          "tco": 10592271,
+          "capacity_benefit": 1906050,
+          "cash_benefit": 0,
+          "economic_npv": -7839230.803318025,
+          "financial_npv": -7964729.893216221,
+          "economic_roi": -0.8200527535596474,
+          "financial_roi": -1,
+          "cash_tco": 8978121,
+          "pv_cost": 9307584.928171456,
+          "pv_benefit": 1468354.1248534299,
+          "economic_bcr": 0.15775887474409528,
+          "economic_payback_months": "n.a.",
+          "discounted_payback_months": "n.a.",
+          "financial_payback_months": "n.a.",
+          "processed_requests": 1455,
+          "agent_runs": 727.5,
+          "saved_hours": 1236.75,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 7279.911340206186,
+          "full_resource_unit_cost": 11236.578006872853,
+          "saved_value_per_request": 1310,
+          "saved_minutes_per_request": 51,
+          "review_hours": 72.75,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 1164,
+          "first_crossing_months": "n.a."
+        },
+        "differences": {
+          "capex": 0,
+          "cash_capex": 0,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 4.656612873077393e-10,
+          "cash_benefit": 0,
+          "economic_npv": 1.862645149230957e-9,
+          "financial_npv": 2.7939677238464355e-9,
+          "economic_roi": 0,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": 0,
+          "pv_benefit": 0,
+          "economic_bcr": 0,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": 0,
+          "saved_value_per_request": 2.2737367544323206e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 4822896,
+            "cash_cost": 4448496,
+            "economic_pv": -4822896
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 185311.875,
+            "cash_cost": 143863.125,
+            "economic_pv": -97285.08450794505
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 402073.125,
+            "cash_cost": 360151.875,
+            "economic_pv": -216887.8934823704
+          }
+        }
+      },
+      "comparison": {
+        "delta_economic_npv_ai": -1957893.2701933896,
+        "extra_minutes_per_agent_run_to_break_even": 139.73959771914616
+      }
+    },
+    "base": {
+      "classic": {
+        "actual": {
+          "capex": 3197000,
+          "cash_capex": 2990000,
+          "labor_cost": 2760000,
+          "hours": 1360,
+          "weeks": 16,
+          "launch_month": 5,
+          "tco": 6632200,
+          "capacity_benefit": 8378541.666666666,
+          "cash_benefit": 0,
+          "economic_npv": 620357.3713878153,
+          "financial_npv": -4914331.244733242,
+          "economic_roi": 0.26331257601801306,
+          "financial_roi": -1,
+          "cash_tco": 5439600,
+          "pv_cost": 5902089.793396916,
+          "pv_benefit": 6522447.164784732,
+          "economic_bcr": 1.1051080876610608,
+          "economic_payback_months": 26.54014012745579,
+          "discounted_payback_months": 30.743458749725672,
+          "financial_payback_months": "n.a.",
+          "processed_requests": 3837.5,
+          "agent_runs": 0,
+          "saved_hours": 5436.458333333333,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 1728.2605863192182,
+          "full_resource_unit_cost": 4811.593919652551,
+          "saved_value_per_request": 2183.3333333333335,
+          "saved_minutes_per_request": 85,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 5436.458333333333,
+          "first_crossing_months": 26.54014012745579
+        },
+        "differences": {
+          "capex": 4.656612873077393e-10,
+          "cash_capex": 0,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 9.313225746154785e-10,
+          "cash_benefit": 0,
+          "economic_npv": 5.820766091346741e-10,
+          "financial_npv": 1.862645149230957e-9,
+          "economic_roi": 1.6653345369377348e-16,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": 0,
+          "pv_benefit": 1.862645149230957e-9,
+          "economic_bcr": 2.220446049250313e-16,
+          "economic_payback_months": 3.552713678800501e-15,
+          "discounted_payback_months": -3.552713678800501e-15,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": -9.094947017729282e-13,
+          "saved_value_per_request": 4.547473508864641e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0,
+          "first_crossing_months": 3.552713678800501e-15
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 3197000,
+            "cash_cost": 2990000,
+            "economic_pv": -3197000
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 103600,
+            "cash_cost": 72800,
+            "economic_pv": 136741.1874105219
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 223600,
+            "cash_cost": 192800,
+            "economic_pv": 50819.840552313646
+          }
+        }
+      },
+      "ai": {
+        "actual": {
+          "capex": 3555340,
+          "cash_capex": 3279340,
+          "labor_cost": 3031600,
+          "hours": 1508,
+          "weeks": 17,
+          "launch_month": 5,
+          "tco": 8896671.25,
+          "capacity_benefit": 8378541.666666666,
+          "cash_benefit": 0,
+          "economic_npv": -1234225.7915522284,
+          "financial_npv": -6475860.879111978,
+          "economic_roi": -0.05823858933006364,
+          "financial_roi": -1,
+          "cash_tco": 7347258.75,
+          "pv_cost": 7756672.956336958,
+          "pv_benefit": 6522447.164784732,
+          "economic_bcr": 0.84088206393388,
+          "economic_payback_months": "n.a.",
+          "discounted_payback_months": "n.a.",
+          "financial_payback_months": "n.a.",
+          "processed_requests": 3837.5,
+          "agent_runs": 1918.75,
+          "saved_hours": 5436.458333333333,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 2318.3508143322474,
+          "full_resource_unit_cost": 5401.684147665581,
+          "saved_value_per_request": 2183.3333333333335,
+          "saved_minutes_per_request": 85,
+          "review_hours": 191.875,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 5244.583333333333,
+          "first_crossing_months": "n.a."
+        },
+        "differences": {
+          "capex": 4.656612873077393e-10,
+          "cash_capex": 4.656612873077393e-10,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 9.313225746154785e-10,
+          "cash_benefit": 0,
+          "economic_npv": 2.3283064365386963e-10,
+          "financial_npv": 1.862645149230957e-9,
+          "economic_roi": 1.0408340855860843e-16,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": -9.313225746154785e-10,
+          "pv_benefit": 1.862645149230957e-9,
+          "economic_bcr": 3.3306690738754696e-16,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": 0,
+          "saved_value_per_request": 4.547473508864641e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 3555340,
+            "cash_cost": 3279340,
+            "economic_pv": -3555340
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 161803.90625,
+            "cash_cost": 121652.34375,
+            "economic_pv": 89545.1679005276
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 343214.84375,
+            "cash_cost": 302078.90625,
+            "economic_pv": -27828.860853127317
+          }
+        }
+      },
+      "comparison": {
+        "delta_economic_npv_ai": -1854583.1629400437,
+        "extra_minutes_per_agent_run_to_break_even": 49.66446656337954
+      }
+    },
+    "upside": {
+      "classic": {
+        "actual": {
+          "capex": 2752200,
+          "cash_capex": 2574000,
+          "labor_cost": 2484000,
+          "hours": 1360,
+          "weeks": 13.6,
+          "launch_month": 5,
+          "tco": 5843880,
+          "capacity_benefit": 16086800,
+          "cash_benefit": 0,
+          "economic_npv": 7336317.742329461,
+          "financial_npv": -4305898.12025992,
+          "economic_roi": 1.7527601525014203,
+          "financial_roi": -1,
+          "cash_tco": 4778640,
+          "pv_cost": 5186780.8140572235,
+          "pv_benefit": 12523098.556386685,
+          "economic_bcr": 2.414426019786022,
+          "economic_payback_months": 13.434672255210153,
+          "discounted_payback_months": 14.264297689271414,
+          "financial_payback_months": "n.a.",
+          "processed_requests": 6140,
+          "agent_runs": 0,
+          "saved_hours": 10438,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 951.771986970684,
+          "full_resource_unit_cost": 3598.438653637351,
+          "saved_value_per_request": 2620,
+          "saved_minutes_per_request": 102,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 10438,
+          "first_crossing_months": 13.434672255210153
+        },
+        "differences": {
+          "capex": 0,
+          "cash_capex": 0,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 3.725290298461914e-9,
+          "cash_benefit": 0,
+          "economic_npv": 2.7939677238464355e-9,
+          "financial_npv": 0,
+          "economic_roi": 6.661338147750939e-16,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": -9.313225746154785e-10,
+          "pv_benefit": 1.862645149230957e-9,
+          "economic_bcr": 8.881784197001252e-16,
+          "economic_payback_months": 0,
+          "discounted_payback_months": -1.7763568394002505e-15,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": -4.547473508864641e-13,
+          "saved_value_per_request": 4.547473508864641e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0,
+          "first_crossing_months": 0
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 2752200,
+            "cash_cost": 2574000,
+            "economic_pv": -2752200
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 93240,
+            "cash_cost": 65520,
+            "economic_pv": 348229.73034678504
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 201240,
+            "cash_cost": 173520,
+            "economic_pv": 247535.13602367064
+          }
+        }
+      },
+      "ai": {
+        "actual": {
+          "capex": 3060684,
+          "cash_capex": 2823084,
+          "labor_cost": 2728440,
+          "hours": 1508,
+          "weeks": 14.45,
+          "launch_month": 5,
+          "tco": 8064554,
+          "capacity_benefit": 16086800,
+          "cash_benefit": 0,
+          "economic_npv": 5528111.6511665275,
+          "financial_npv": -5732067.130294572,
+          "economic_roi": 0.9947538326360019,
+          "financial_roi": -1,
+          "cash_tco": 6525464,
+          "pv_cost": 6994986.905220157,
+          "pv_benefit": 12523098.556386685,
+          "economic_bcr": 1.7902962115684675,
+          "economic_payback_months": 15.639062389349196,
+          "discounted_payback_months": 16.88570801296743,
+          "financial_payback_months": "n.a.",
+          "processed_requests": 6140,
+          "agent_runs": 3070,
+          "saved_hours": 10438,
+          "asis_unit_cost": 5266.666666666667,
+          "it_unit_cost": 1313.445276872964,
+          "full_resource_unit_cost": 3960.1119435396313,
+          "saved_value_per_request": 2620,
+          "saved_minutes_per_request": 102,
+          "review_hours": 307,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 10131,
+          "first_crossing_months": 15.639062389349196
+        },
+        "differences": {
+          "capex": -4.656612873077393e-10,
+          "cash_capex": 0,
+          "labor_cost": 0,
+          "hours": 0,
+          "weeks": 0,
+          "launch_month": 0,
+          "tco": 0,
+          "capacity_benefit": 3.725290298461914e-9,
+          "cash_benefit": 0,
+          "economic_npv": 2.7939677238464355e-9,
+          "financial_npv": -1.862645149230957e-9,
+          "economic_roi": 4.440892098500626e-16,
+          "financial_roi": 0,
+          "cash_tco": 0,
+          "pv_cost": -9.313225746154785e-10,
+          "pv_benefit": 1.862645149230957e-9,
+          "economic_bcr": 4.440892098500626e-16,
+          "economic_payback_months": -3.552713678800501e-15,
+          "discounted_payback_months": -3.552713678800501e-15,
+          "processed_requests": 0,
+          "agent_runs": 0,
+          "saved_hours": 0,
+          "asis_unit_cost": 0,
+          "it_unit_cost": 0,
+          "full_resource_unit_cost": 0,
+          "saved_value_per_request": 4.547473508864641e-13,
+          "saved_minutes_per_request": 0,
+          "review_hours": 0,
+          "extra_agent_saved_hours": 0,
+          "net_hours_before_fixed_support": 0,
+          "first_crossing_months": -3.552713678800501e-15
+        },
+        "monthly": {
+          "0": {
+            "month": 0,
+            "adoption": 0,
+            "cost": 3060684,
+            "cash_cost": 2823084,
+            "economic_pv": -3060684
+          },
+          "18": {
+            "month": 18,
+            "adoption": 0.95,
+            "cost": 152013.75,
+            "cash_cost": 110827.5,
+            "economic_pv": 300571.6395004249
+          },
+          "36": {
+            "month": 36,
+            "adoption": 1,
+            "cost": 315956.25,
+            "cash_cost": 273352.5,
+            "economic_pv": 172107.33952494457
+          }
+        }
+      },
+      "comparison": {
+        "delta_economic_npv_ai": -1808206.091162933,
+        "extra_minutes_per_agent_run_to_break_even": 30.26407522078181
+      }
+    }
+  },
+  "tests": [
+    {
+      "test": "year3_adoption_edit",
+      "base": -1234225.7915522284,
+      "changed": -1475071.8912272055,
+      "passed": true
+    },
+    {
+      "test": "development_hours_edit",
+      "delta": 2070,
+      "expected": 2070,
+      "passed": true
+    },
+    {
+      "test": "cash_realization_50pct",
+      "cash": 4189270.833333333,
+      "expected": 4189270.833333333,
+      "passed": true
+    },
+    {
+      "test": "blank_unselected_case",
+      "got": 620357.3713878153,
+      "expected": 620357.3713878148,
+      "passed": true
+    },
+    {
+      "test": "blank_selected_case_exposed",
+      "active": "#N/A",
+      "passed": true
+    },
+    {
+      "test": "zero_volume_unit_cost_unavailable",
+      "it": "n.a.",
+      "full": "n.a.",
+      "threshold": 1357.3332932299138,
+      "passed": true
+    },
+    {
+      "test": "exit_cost_prevents_sustained_payback_at_1593",
+      "first_crossing": 34.99774417850351,
+      "sustained": "n.a.",
+      "ending_cumulative": -24236.93749999843,
+      "passed": true
+    },
+    {
+      "test": "extra_agent_saving_10min",
+      "npv_delta": 373422.547602181,
+      "expected_npv_delta": 373422.5476021792,
+      "unit_delta": -125,
+      "expected_unit_delta": -125,
+      "net_hours_delta": 319.79166666666697,
+      "expected_net_hours_delta": 319.7916666666667,
+      "passed": true
+    }
+  ],
+  "renders": [
+    {
+      "sheetName": "Итоги",
+      "range": "C2:E42",
+      "file": "stage3/workbook/preview-01.png"
+    },
+    {
+      "sheetName": "Допущения",
+      "range": "C2:H37",
+      "file": "stage3/workbook/preview-02.png"
+    },
+    {
+      "sheetName": "Допущения",
+      "range": "C40:H61",
+      "file": "stage3/workbook/preview-03.png"
+    },
+    {
+      "sheetName": "Допущения",
+      "range": "C63:H89",
+      "file": "stage3/workbook/preview-04.png"
+    },
+    {
+      "sheetName": "Процесс",
+      "range": "C2:J25",
+      "file": "stage3/workbook/preview-05.png"
+    },
+    {
+      "sheetName": "Ресурсы",
+      "range": "C2:J44",
+      "file": "stage3/workbook/preview-06.png"
+    },
+    {
+      "sheetName": "График",
+      "range": "C2:M23",
+      "file": "stage3/workbook/preview-07.png"
+    },
+    {
+      "sheetName": "Классика",
+      "range": "C2:K28",
+      "file": "stage3/workbook/preview-08.png"
+    },
+    {
+      "sheetName": "AI-native",
+      "range": "C2:K28",
+      "file": "stage3/workbook/preview-09.png"
+    },
+    {
+      "sheetName": "Классика",
+      "range": "C30:G72",
+      "file": "stage3/workbook/preview-10.png"
+    },
+    {
+      "sheetName": "AI-native",
+      "range": "C30:G72",
+      "file": "stage3/workbook/preview-11.png"
+    },
+    {
+      "sheetName": "Классика",
+      "range": "AD5:AN28",
+      "file": "stage3/workbook/preview-12.png"
+    },
+    {
+      "sheetName": "AI-native",
+      "range": "AD5:AN28",
+      "file": "stage3/workbook/preview-13.png"
+    },
+    {
+      "sheetName": "Классика",
+      "range": "C73:G94",
+      "file": "stage3/workbook/preview-14.png"
+    },
+    {
+      "sheetName": "AI-native",
+      "range": "C73:G94",
+      "file": "stage3/workbook/preview-15.png"
+    },
+    {
+      "sheetName": "График",
+      "range": "C27:K47",
+      "file": "stage3/workbook/preview-16.png"
+    },
+    {
+      "sheetName": "График",
+      "range": "C50:K70",
+      "file": "stage3/workbook/preview-17.png"
+    },
+    {
+      "sheetName": "График",
+      "range": "C73:K105",
+      "file": "stage3/workbook/preview-18.png"
+    }
+  ],
+  "resource_allocation_checks": {
+    "classic_hours": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ai_hours": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classic_peak_fte": [
+      [
+        1,
+        1,
+        1,
+        2.333333333333333,
+        0.8333333333333334,
+        0.33333333333333337,
+        0.5,
+        0.25
+      ]
+    ],
+    "ai_peak_fte": [
+      [
+        1,
+        1,
+        1,
+        2.9899999999999998,
+        0.6,
+        0.25,
+        0.5,
+        0.25
+      ]
+    ],
+    "classic_excess_fte": [
+      [
+        0,
+        0,
+        0,
+        -0.666666666666667,
+        -0.16666666666666663,
+        -0.16666666666666663,
+        0,
+        -0.25
+      ]
+    ],
+    "ai_excess_fte": [
+      [
+        0,
+        0,
+        0,
+        -0.010000000000000231,
+        -0.4,
+        -0.25,
+        0,
+        -0.25
+      ]
+    ]
+  },
+  "mismatches": [],
+  "base_restored": true,
+  "coverage": {
+    "architectures": 2,
+    "scenarios": 3,
+    "months_per_model": 37,
+    "monthly_fields_compared": 20,
+    "scalar_fields_compared": 32
+  },
+  "error_scan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+  "export": {
+    "path": "report/People-Этап3-расчёты.xlsx",
+    "bytes": 80799
+  },
+  "visual_review": {
+    "sheets": [
+      "Итоги",
+      "Допущения",
+      "Классика",
+      "AI-native",
+      "Процесс",
+      "Ресурсы",
+      "График"
+    ],
+    "reviewed_ranges": 18,
+    "status": "Every sheet and each material populated region was rendered and visually inspected. No clipped key labels, values, or formula errors observed.",
+    "application_limit": "Recalculation verified in Artifact Tool; Microsoft Excel application not automated."
+  }
+}

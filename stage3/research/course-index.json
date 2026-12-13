@@ -1,0 +1,166 @@
+{
+  "course_url": "https://edu.hse.ru/course/view.php?id=284652",
+  "originals_policy": "PDF остаются в приватном Downloads; в репозиторий не копируются. Сохраняются только идентификаторы, хеши и наша карта применения.",
+  "documents": [
+    {
+      "id": "COURSE-01",
+      "title": "Лекция 1_5. Экономика ИТ-проекта: ТЭО, TCO, ROI",
+      "private_filename": "Лекция 1_5. Экономика ИТ-проекта_ ТЭО, TCO, ROI.pdf",
+      "sha256": "ba1266dea5d7b43bdf53c91ada84cad44b829f70c24facdcb92073d8d22cfcee",
+      "pages": 29,
+      "lms_resource_id": 2408921,
+      "lms_resource_url": "https://edu.hse.ru/mod/resource/view.php?id=2408921",
+      "lms_resource_note": null,
+      "local_text_reference": ".build/course-stage3/lecture-1.txt",
+      "duplicate_comparison": {
+        "filename": "Лекция 1_5. Экономика ИТ-проекта_ ТЭО, TCO, ROI (1).pdf",
+        "sha256": "ba1266dea5d7b43bdf53c91ada84cad44b829f70c24facdcb92073d8d22cfcee",
+        "same_content": true
+      },
+      "page_mapping": [
+        {
+          "pages": "6–10",
+          "topic": "Рамка ТЭО, полный TCO, типы эффекта, ROI/NPV/payback",
+          "people_application": "Единый горизонт 36 месяцев, BAU и два варианта; resource и cash потоки раздельно.",
+          "artifacts": "stage3/model/assumptions.json; stage3/model/results.json"
+        },
+        {
+          "pages": "11–12",
+          "topic": "Unit-экономика; build/buy/AI-API",
+          "people_application": "Различаются IT-стоимость заявки и полная ресурсная стоимость. Внешний SaaS не объявлен оценённой ценой без предложения поставщика.",
+          "artifacts": "stage3/model/results.json"
+        },
+        {
+          "pages": "15; 26",
+          "topic": "Экономика AI, человеческая эскалация и цена ошибки",
+          "people_application": "Включены model-run budget, human review, harness, eval, обновления, ожидаемый остаточный ущерб; дополнительный AI-эффект по умолчанию нулевой.",
+          "artifacts": "stage3/model/assumptions.json"
+        },
+        {
+          "pages": "18; 21–24; 28",
+          "topic": "ДЗ №5, структура ТЭО, финансовые формулы, TCO checklist, риск-коррекция",
+          "people_application": "Таблицы потоков, ресурсная оценка и три сценария; цифры без фактического источника отмечены допущениями. Неприменимые категории обоснованы нулём.",
+          "artifacts": "stage3/model/assumptions.json; stage3/model/cashflow-base-classic.csv"
+        },
+        {
+          "pages": "25",
+          "topic": "FinOps и наблюдение стоимости единицы",
+          "people_application": "Стоимость вызова и операции входит в план эксплуатации и измерений.",
+          "artifacts": "stage3/operations/operations-plan.md; stage3/operations/sli-catalog.json"
+        },
+        {
+          "pages": "13–14; 17; 27",
+          "topic": "Отельные кейсы, упражнение и отраслевой справочник",
+          "people_application": "Использована логика сравнения и чувствительности; цены отелей, выручка и проценты отраслевых исследований в People не переносятся.",
+          "artifacts": "stage3/research/course-materials.md"
+        }
+      ]
+    },
+    {
+      "id": "COURSE-02",
+      "title": "Лекция 1_5. Примеры выполнения заданий (практика и ДЗ №5)",
+      "private_filename": "Лекция 1_5. Примеры выполнения заданий (практика и ДЗ №5).pdf",
+      "sha256": "3091a9f21e44e0758228216860bd10c8533f398050172c45e3b4e0c57d715cc6",
+      "pages": 15,
+      "lms_resource_id": 2408924,
+      "lms_resource_url": "https://edu.hse.ru/mod/resource/view.php?id=2408924",
+      "lms_resource_note": null,
+      "local_text_reference": ".build/course-stage3/lecture-2.txt",
+      "duplicate_comparison": {
+        "filename": "Лекция 1_5. Примеры выполнения заданий (практика и ДЗ №5) (1).pdf",
+        "sha256": "3091a9f21e44e0758228216860bd10c8533f398050172c45e3b4e0c57d715cc6",
+        "same_content": true
+      },
+      "page_mapping": [
+        {
+          "pages": "2; 4–9",
+          "topic": "Правила чтения примера; baseline, дополнительные затраты и ловушки",
+          "people_application": "Улучшение сравнивается с одним BAU; новая стоимость не теряется за валовой экономией. Отельные данные не становятся данными компании.",
+          "artifacts": "stage3/model/calculate.py; stage3/research/public-sources.md"
+        },
+        {
+          "pages": "11–12",
+          "topic": "Границы, вариант ничего не делать, TCO по категориям",
+          "people_application": "BAU, классический портал и AI-native сравниваются в одинаковых границах. Добавлен выход; нулевые лицензии/обучение собственной модели объяснены.",
+          "artifacts": "stage3/model/assumptions.json"
+        },
+        {
+          "pages": "13",
+          "topic": "Владелец эффекта; запуск в течение года; поток и payback",
+          "people_application": "Эффект начинается после запуска и нарастает с adoption. Положительная ресурсная оценка не подменяет cash-результат.",
+          "artifacts": "stage3/model/cashflow-base-classic.csv; stage3/model/results.json"
+        },
+        {
+          "pages": "14–15",
+          "topic": "Риск-сценарий, unit-экономика, go/no-go, самопроверка",
+          "people_application": "Риск уменьшения эффекта и роста сопровождения проверяется сценариями; решение по AI отложено до независимого пилота и измерения добавочного эффекта.",
+          "artifacts": "stage3/model/results.json; stage3/operations/operations-plan.md"
+        }
+      ]
+    },
+    {
+      "id": "COURSE-03",
+      "title": "Пример отчёта о выполнении. Вариант 1: автоматизация складского комплекса",
+      "private_filename": "Пример отчета о выполнении Вариант1.pdf",
+      "sha256": "d0784d5d43f98687e6f8ae273badb272af83d2cb326a0802c489f8de97e7dcdf",
+      "pages": 15,
+      "lms_resource_id": 2340769,
+      "lms_resource_url": "https://edu.hse.ru/mod/resource/view.php?id=2340769",
+      "lms_resource_note": null,
+      "local_text_reference": ".build/course-stage3/course-example.txt",
+      "duplicate_comparison": null,
+      "page_mapping": [
+        {
+          "pages": "1–4",
+          "topic": "Состав артефактов и исходная предметная область склада",
+          "people_application": "Пример оформления и полноты; ни склад, ни его роли и объёмы не заменяют кейс 11.",
+          "artifacts": "stage1/report.md; stage1/case-audit.md"
+        },
+        {
+          "pages": "5–11",
+          "topic": "AS-IS, DFD, требования, use case, ER и отчётность",
+          "people_application": "Поддерживает трассировку исходного процесса к требованиям и источникам отчётности; сам по себе не даёт ТЭО People.",
+          "artifacts": "stage1/report.md; stage1/spec/spec.md"
+        },
+        {
+          "pages": "12–15",
+          "topic": "Мостик между классическими и agile-артефактами; критерии и трассируемость",
+          "people_application": "Сохраняются одна предметная область и проверяемые требования в двух представлениях. Это процессный образец, не готовое ТЭО и не финмодель.",
+          "artifacts": "stage1/spec/spec.md; stage3/research/course-materials.md"
+        }
+      ]
+    },
+    {
+      "id": "COURSE-04",
+      "title": "Описание задания: этапы 1–3 и сквозные требования",
+      "private_filename": "Описание Задания_26_нов.pdf",
+      "sha256": "603316a3ac2e21260682f0f7528031c3f72cec3927b45d0fe7f6c3322df773f0",
+      "pages": 3,
+      "lms_resource_id": null,
+      "lms_resource_url": null,
+      "lms_resource_note": "Точный resource ID не предоставлен; источник привязан к курсу, URL ресурса не выдумывается.",
+      "local_text_reference": null,
+      "duplicate_comparison": null,
+      "page_mapping": [
+        {
+          "pages": "1–2",
+          "topic": "Этапы 1/2 и последовательные human-gates",
+          "people_application": "Связь процесса, требований, архитектуры и агента; наличие материалов не объявляется прохождением преподавательского gate.",
+          "artifacts": "stage1/spec/spec.md; stage3/defense.md"
+        },
+        {
+          "pages": "2–3",
+          "topic": "Этап 3: метод, метрики, ресурсы, сроки; AI TCO, DORA, SLI/SLO, эксплуатация, NIST",
+          "people_application": "Помесячная финмодель, ресурсный план и график; SLI-каталог, сопровождение и карта рисков.",
+          "artifacts": "stage3/model/results.json; stage3/operations/sli-catalog.json; stage3/operations/risk-register.csv"
+        },
+        {
+          "pages": "3",
+          "topic": "Версионирование, журнал, ошибки AI, неизменность предметной области",
+          "people_application": "В защите открыто названы ограничения, непроверенные предпосылки и незавершённые gates; пять строк калькуляции не отменяют восемь ролей процесса.",
+          "artifacts": "stage3/defense.md; stage1/case-audit.md"
+        }
+      ]
+    }
+  ]
+}

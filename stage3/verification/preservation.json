@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "7723d15c42280267378e7ac32166bda9533e699b",
+  "tracked_blobs_checked": 280,
+  "changed_existing_blobs": [],
+  "allowed_navigation_changes": [
+    "README.md",
+    ".gitignore"
+  ],
+  "application_and_stage1_stage2_unchanged": true
+}

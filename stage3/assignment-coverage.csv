@@ -1,0 +1,15 @@
+id,requirement,source,artifact,status
+C01,Метод эффективности,К1 с.2–3; К2 с.6–10,"Отчёт§3–6,11; model/assumptions.json; model/calculate.py",Подготовлено; Ресурсная оценка и финансовая отдельно; baseline не измерен
+C02,Метрики внедрения,К1 с.2–3,"Отчёт§6,12,15–16; operations/sli-catalog.json",Подготовлено; K1–K6 прежние определения; SLO и качество плановые
+C03,Оценка ресурсов,К1 с.3,"Отчёт§7,9–10; model/assumptions.json; workbook/build.mjs",Подготовлено; Внешняя условная команда; часы не факт студенческой работы
+C04,Расчёт сроков,К1 с.3,Отчёт§8; model/calculate.py; лист График,Подготовлено; CPM16/17недель; upside требует доп.мощности
+M01,Расширенный TCO,К1 с.3 п.1,Отчёт§9–10; model/results.json,"Подготовлено; Calls,harness,sandbox,logging,review,monitoring,update,exit; own training0с причиной"
+M02,Classic vs AI-native и DORA,К1 с.3 п.2,"Отчёт§2,7–8,13–14; model/cashflow-*.csv; research/public-sources.json",Подготовлено; Активность≠результат; AI не объявлен всегда дешевле
+M03,"SLI/SLO, AI quality и cost/op",К1 с.3 п.3,"Отчёт§12,15–16; operations/lab-measurement.json; sli-catalog.json",Подготовлено; Лабораторный rules тест не семантический benchmark
+M04,"Эксплуатация, drift, fallback, SDD",К1 с.3 п.4,Отчёт§17; operations/operations-plan.md; spec/spec.md,Подготовлено; Текущие пробелы не объявлены реализованными
+M05,NIST GOVERN MAP MEASURE MANAGE,К1 с.3 п.5,Отчёт§19; operations/risk-register.csv,Подготовлено; 12рисков; владельцы и acceptance pending
+G03,Итоговая защита,К1 с.3 результат,Отчёт§20; defense.md; sdd-journal.csv,Подготовлено; Ожидается; пользователь/тесты не заменяют преподавателя
+X01,Артефакты и SDD в репозитории,К1 с.3 сквозное1,"Отчёт§20,22; spec/; traceability.csv; manifest.json",Подготовлено; Один репозиторий с этапами1–2
+X02,Журнал влияющих действий агента,К1 с.3 сквозное2,Отчёт§20; sdd-journal.csv,Подготовлено; Крупные действия с evidence и human-gate; pending явно
+X03,Анализ ошибок ИИ1–2страницы,К1 с.3 сквозное3,Отчёт§21; verification/math-review.md; content-review.md,Подготовлено; Конкретные дефекты и исправления;1страница
+X04,Предметная область сохранена,К1 с.3 сквозное4,"Отчёт§2,5,18; ../stage1/case-audit.md; model/optional-workplace.json",Подготовлено; Дополнительные правила прототипа помечены; HRсервисы отдельно

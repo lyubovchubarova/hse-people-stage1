@@ -1,0 +1,209 @@
+{
+  "purpose": "Публичные первичные источники для ТЭО People, кейс 11: методы оценки, ограничения AI-эффекта, эксплуатационные метрики и примеры структуры реальных университетских работ.",
+  "scope": "Синтетический учебный стенд: релокация и проверка документов с подтверждением человека; дополнительные сервисы сотрудника. Нет эмпирических данных о реальной компании, стоимости труда, потоке заявок и денежном эффекте.",
+  "sources": [
+    {
+      "id": "PUB-01",
+      "title": "The Green Book (2026)",
+      "publisher": "HM Treasury",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "kind": "official_appraisal_methodology",
+      "read_sections": "Rationale and objectives; Business as usual; Appraising shortlisted options; Risk and uncertainty; Optimism bias",
+      "access": "Полный HTML открыт и прочитан в релевантных разделах.",
+      "takeaway": "Оценивать изменение относительно BAU, сравнивать альтернативы, проверять чувствительность и оптимистичные предпосылки.",
+      "applicability": "Задать единый горизонт и объём для вариантов: текущий процесс, детерминированный портал, портал с AI. Показать сценарии и пороги устойчивости решения.",
+      "caveat": "Это оценка общественных инвестиций Великобритании. Социальная ставка дисконтирования не является стоимостью капитала российской компании; численные нормативы не переносить."
+    },
+    {
+      "id": "PUB-02",
+      "title": "Guidance on developing business cases for projects and programmes",
+      "publisher": "HM Treasury",
+      "url": "https://www.gov.uk/government/publications/guidance-on-developing-business-cases/guidance-on-developing-business-cases-for-projects-and-programmes",
+      "kind": "official_business_case_methodology",
+      "read_sections": "The Five Case Model; The economic case; The financial case; The management case; Benefits register",
+      "access": "Полный HTML открыт; изучены структура и релевантные разделы.",
+      "takeaway": "Стратегическая необходимость, экономический выбор, закупки, бюджетная доступность и управляемость реализации — разные взаимосвязанные стороны обоснования.",
+      "applicability": "Включить в ТЭО альтернативы, полные затраты жизненного цикла, план внедрения и реестр выгод с владельцем и способом измерения.",
+      "caveat": "Масштабировать метод к учебному проекту; не объявлять его обязательным стандартом курса ВШЭ."
+    },
+    {
+      "id": "PUB-03",
+      "title": "Measuring the benefits of your service",
+      "publisher": "GOV.UK Service Manual / Product and service community",
+      "url": "https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits",
+      "kind": "official_digital_service_methodology",
+      "read_sections": "Discovery baseline; Alpha; Cashable benefits; Non-cashable benefits; Create an economic model; Beta and live",
+      "access": "Полный HTML открыт и прочитан.",
+      "takeaway": "Исходный уровень нужен до оценки улучшения; ранние предположения допустимы, если затем проверяются. Денежные и иные выгоды нужно разделять.",
+      "applicability": "Разделить реальное сокращение расходов, потенциально высвобождаемую ёмкость HR и удобство сотрудника. У каждой гипотезы указать будущий замер.",
+      "caveat": "Часовая оценка высвобождённого времени сама по себе не доказывает уменьшения фонда оплаты труда."
+    },
+    {
+      "id": "PUB-04",
+      "title": "Digital and Data Benefits framework",
+      "publisher": "Government Digital Service / GOV.UK",
+      "url": "https://www.gov.uk/government/publications/digital-and-data-benefits-framework/digital-and-data-benefits-framework",
+      "kind": "official_digital_benefits_methodology",
+      "read_sections": "1.1 How to use this guidance; 3.3 Benefits quantification; Table 3 channel shift; Table 4 failure demand and user journey time",
+      "access": "Полный HTML открыт; прочитаны формулы и границы расчётов.",
+      "takeaway": "Эффект перехода между каналами считают через число переведённых транзакций и разность стоимости; отдельно учитывают повторные обращения и время пользователя.",
+      "applicability": "Для HR-заявок учитывать adoption, стоимость обработки через портал и ручной канал, повторы и неполные комплекты. Не считать все заявки автоматически переведёнными онлайн.",
+      "caveat": "Британские объёмы, зарплаты, проценты adoption и денежные эффекты примеров не подходят для People; рамка посвящена выгодам, а не всему бизнес-кейсу."
+    },
+    {
+      "id": "PUB-05",
+      "title": "Project Financial Evaluation — MIT 1.040 Project Management, Lecture 14",
+      "publisher": "MIT OpenCourseWare; Massood Samii",
+      "url": "https://ocw.mit.edu/courses/1-040-project-management-spring-2009/e777bd468526f955b7067ab77bfaeae6_MIT1_040s09_lec14.pdf",
+      "kind": "university_financial_methodology",
+      "read_sections": "PDF pp. 6, 12–17: time value of money, cash-flow analysis, NPV, IRR, payback, cost structure",
+      "access": "Полный PDF, 32 страницы, открыт; релевантные слайды прочитаны.",
+      "takeaway": "NPV сопоставляет приведённые денежные потоки и начальные инвестиции; payback показывает срок покрытия инвестиции, IRR — ставку нулевой NPV.",
+      "applicability": "Главным критерием выбрать NPV инкрементальных потоков; ROI и простой/дисконтированный payback использовать как дополнительные показатели.",
+      "caveat": "Старый учебный курс с примерами вне HR; не брать ставки и налоговые допущения примеров. Нельзя смешивать амортизацию и повторный денежный расход на уже купленный актив."
+    },
+    {
+      "id": "PUB-06",
+      "title": "Making the case for digital: A guide for local authorities",
+      "publisher": "Local Government Association",
+      "url": "https://lb2.local.gov.uk/publications/making-case-digital-guide-local-authorities",
+      "kind": "primary_digital_business_case_guide",
+      "read_sections": "A digital business case blueprint; Making the financial case; Cost Benefit Analysis equation",
+      "access": "Полный HTML открыт; прочитаны финансовая часть и определение ROI.",
+      "takeaway": "В руководстве явно определён Cost Benefit ROI = (benefits − costs) / costs; цифровое инвестирование включает постоянные расходы и навыки людей.",
+      "applicability": "Явно назвать формулу, горизонт и границы ROI. Стоимость разработки дополнить хостингом, поддержкой, обучением, оценкой качества и управлением.",
+      "caveat": "Не путать процент ROI с B/C: 5:1 benefits/costs соответствует 400% net ROI, если границы и дисконтирование совпадают."
+    },
+    {
+      "id": "PUB-07",
+      "title": "Impact of Generative AI in Software Development",
+      "publisher": "DORA / Google Cloud",
+      "url": "https://dora.dev/ai/gen-ai-report/report/",
+      "kind": "primary_research_summary",
+      "read_sections": "Key findings: individual productivity, valuable work paradox, software delivery performance; Actionable strategies",
+      "access": "Официальная HTML-страница с результатами открыта и прочитана. Прямой PDF отчёта 2024 при отдельном открытии инструментом недоступен.",
+      "takeaway": "Индивидуальная продуктивность и скорость генерации не гарантируют улучшения delivery; ассоциации в данных 2024 отражали ухудшение throughput и stability при росте AI adoption.",
+      "applicability": "Обосновать контроль полного цикла: выпуск, ревью, исправления, инциденты. В модели People учитывать проверку человеком и переработку результата.",
+      "caveat": "Наблюдательные данные разработчиков, а не причинный замер HR. Проценты DORA не использовать как прогноз эффекта People; читать вместе с PUB-08."
+    },
+    {
+      "id": "PUB-08",
+      "title": "DORA Research: State of AI-assisted Software Development 2025; DORA 2025: Year in review",
+      "publisher": "DORA / Google Cloud; Nathen Harvey",
+      "url": "https://dora.dev/research/2025/dora-report/",
+      "supporting_url": "https://dora.dev/insights/dora-2025-year-in-review/",
+      "kind": "primary_research_summary",
+      "read_sections": "Report landing page findings; Year in review — DORA research",
+      "access": "Обе официальные HTML-страницы открыты; прочитаны выводы. Полный PDF 2025 не использован как прочитанный источник.",
+      "takeaway": "В результатах 2025 AI описывается как усилитель существующей организации; рост throughput может сопровождаться потерей стабильности.",
+      "applicability": "Обосновать investment в тестирование, понятные процессы, обратную связь и эксплуатацию вместе с AI, а не выводить выгоду только из скорости генерации.",
+      "caveat": "Не представлять отрицательную ассоциацию 2024 как универсальный неизменный закон. Данные разных лет не являются экспериментом People."
+    },
+    {
+      "id": "PUB-09",
+      "title": "Generative AI at Work",
+      "publisher": "Erik Brynjolfsson, Danielle Li, Lindsey Raymond; The Quarterly Journal of Economics 140(2), 889–942",
+      "url": "https://academic.oup.com/qje/article/140/2/889/7990658?login=false",
+      "doi": "10.1093/qje/qjae044",
+      "kind": "primary_peer_reviewed_field_study",
+      "read_sections": "Abstract; I Introduction; setting, staggered deployment and limitations",
+      "access": "Открытый полный HTML статьи доступен через перенаправление издателя; прочитаны abstract, introduction и ограничения.",
+      "takeaway": "В исследовании одной компании на 5 172 сотрудниках поддержки AI увеличил число решённых обращений в час в среднем на 15%; эффект неоднороден по опыту и квалификации.",
+      "applicability": "Основание проверить гипотезу AI-assisted обработки обращений и стратифицировать пилот по опыту, типу и сложности случая; измерять скорость вместе с качеством.",
+      "caveat": "Это не People и не основание назначить ему 15% экономии. Ранняя рабочая версия NBER содержит другую выборку и 14%; не смешивать версии."
+    },
+    {
+      "id": "PUB-10",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "doi": "10.6028/NIST.AI.100-1",
+      "kind": "official_risk_framework_fixed_edition",
+      "read_sections": "Printed pp. 20–33: Govern, Map, Measure, Manage; Measure 1.3, 2.1–2.6; Manage 1.1–1.4",
+      "access": "Фиксированный PDF, 48 страниц, открыт; прочитаны Core и таблицы Measure/Manage.",
+      "takeaway": "Управление AI-риском должно сопровождать жизненный цикл; четыре функции взаимосвязаны, GOVERN сквозная. Измерения требуют документированных тестовых наборов и условий применения.",
+      "applicability": "Связать владельцев, рискованные сценарии, независимую оценку и решение о допуске/отключении агента. Отдельно бюджетировать TEVV, review, наблюдаемость и реакцию на ошибки.",
+      "caveat": "Добровольная рамка версии 1.0, а не сертификат и не подтверждение соответствия People. Четыре функции не выдавать за линейный одноразовый checklist."
+    },
+    {
+      "id": "PUB-11",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, NIST AI 600-1",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "doi": "10.6028/NIST.AI.600-1",
+      "kind": "official_genai_risk_profile",
+      "read_sections": "Section 2 risks; Section 3 suggested actions; pre-deployment evaluation and information integrity",
+      "access": "Полный PDF, 64 страницы, открыт; прочитаны структура рисков и релевантные рекомендации.",
+      "takeaway": "Генеративный AI добавляет или усиливает риски confabulation, приватности, целостности информации и конфигурации взаимодействия человека с AI.",
+      "applicability": "Оценивать неверное замечание, пропуск противоречия и раскрытие чужих кадровых данных. Human-confirm, источники и rules fallback входят в стоимость и ограничения варианта AI.",
+      "caveat": "Наличие кнопки подтверждения не доказывает корректность проверки человеком; рекомендации требуют адаптации к реальному использованию и отдельной валидации."
+    },
+    {
+      "id": "PUB-12",
+      "title": "The Site Reliability Workbook — Implementing SLOs",
+      "publisher": "Google SRE; Steven Thurgood, David Ferguson et al.",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "kind": "primary_engineering_methodology",
+      "read_sections": "Getting started; SLI specification/implementation; Decision making; Modeling user journeys",
+      "access": "Полный HTML главы открыт и прочитан в релевантных разделах.",
+      "takeaway": "SLI должен отражать пользовательское событие, SLO задаёт целевой уровень; важен полный критический путь, а не только состояние компонента.",
+      "applicability": "Мерить успешность подачи заявки, доступность скачивания документа, latency и завершение проверки с очередью. Health endpoint и backup-скрипт не заменяют измерений journey/RPO/RTO.",
+      "caveat": "Цели SLO в People должны быть проектными до пилота; проценты Google не переносить и не представлять как достигнутую надёжность стенда."
+    },
+    {
+      "id": "PUB-13",
+      "title": "Agent Development Kit — Evaluation Criteria",
+      "publisher": "Google, ADK documentation",
+      "url": "https://adk.dev/evaluate/criteria/",
+      "kind": "official_agent_evaluation_documentation",
+      "read_sections": "Evaluation criteria table; tool trajectories; hallucinations_v1; efficiency criteria",
+      "access": "Полный HTML открыт после перенаправления с google.github.io/adk-docs/evaluate/criteria/; релевантные определения прочитаны.",
+      "takeaway": "Оценка поведения включает траекторию инструментов, качество ответа и groundedness; стоимость и длительность обращения измеряются отдельно.",
+      "applicability": "Для агентной проверки различать schema/source validity, корректность замечания, полноту выявленных проблем, запрещённые действия, latency и расход токенов. Сравнить с rules baseline.",
+      "caveat": "People не использует ADK: заимствуется схема метрик, а не заявляется интеграция. LLM-as-judge — вспомогательная оценка, а не независимая истина."
+    },
+    {
+      "id": "EX-01",
+      "title": "Примак С. В. Разработка информационной системы управления трудовыми ресурсами бюджетной общеобразовательной организации (на примере МБУ СШ №3, д/с №7 «Ягодка»)",
+      "publisher": "Тольяттинский государственный университет, бакалаврская работа, 2021",
+      "url": "https://dspace.tltsu.ru/jspui/bitstream/123456789/22311/1/%D0%9F%D1%80%D0%B8%D0%BC%D0%B0%D0%BA%20%D0%A1.%D0%92._%D0%9F%D0%98%D0%B1%D0%B4-1602%D0%B0.pdf",
+      "kind": "real_university_thesis_full_text",
+      "read_sections": "Оглавление; гл. 1 AS-IS/TO-BE и альтернативы; §3.5, печатные с. 59–62 (PDF 59–62)",
+      "access": "Полный PDF, 71 страница, открыт; изучены структура и экономический раздел.",
+      "takeaway": "Близкий HR-пример: анализ процесса, альтернативы, проект, реализация, расчёт времени по операциям до/после и финансовое обоснование.",
+      "applicability": "Взять форму таблицы операций: частота, время до, время после, источник оценки. Связать экономику с конкретными действиями пользователей People.",
+      "caveat": "Ожидаемое время после внедрения в работе основано на экспертных оценках. Зарплата, проценты, сроки и вывод о бюджетной экономии не являются измерениями People и не переносятся."
+    },
+    {
+      "id": "EX-02",
+      "title": "Аслугужиева. Разработка информационной системы газового предприятия АО Intergaz",
+      "publisher": "Алматинский университет энергетики и связи, дипломный проект, 2019; файл Asluguzhieva_AUES.pdf",
+      "url": "https://info.aues.kz/diploms/2019/fait/ite/Asluguzhieva_AUES.pdf",
+      "kind": "real_university_thesis_full_text",
+      "read_sections": "Оглавление; гл. 4, §4.1–4.4; PDF с. 57–64: трудоёмкость, смета разработки, цена, социально-экономические результаты",
+      "access": "Полный PDF, 75 страниц, открыт; экономический раздел прочитан. Автоматическое извлечение местами искажает кириллицу; идентификация дополнена индексированным текстом.",
+      "takeaway": "Структура строит смету через этапы и человеко-часы, затем виды затрат и результат использования системы.",
+      "applicability": "Использовать WBS для оценки production-доработки People: анализ, разработка, тестирование, интеграции, ввод, обучение; показать стоимость каждого этапа.",
+      "caveat": "Старая ИС другой отрасли и другой страны. Налоги, цены, часы и окупаемость не переносить; смета коммерческой цены не заменяет TCO внедрения."
+    },
+    {
+      "id": "EX-03",
+      "title": "Базлова М. Г. Технико-экономическое обоснование разработки информационной системы «Автоматизированная система управления городскими финансами»",
+      "publisher": "НИУ ВШЭ, Бизнес-информатика, ВКР, 2016",
+      "url": "https://www.hse.ru/edu/vkr/182948979",
+      "kind": "real_university_thesis_public_abstract_only",
+      "read_sections": "Публичная аннотация и метаданные; полный текст за ссылкой LMS не изучался",
+      "access": "Официальная карточка ВШЭ с аннотацией открыта. Полный текст не использован как доступный/прочитанный.",
+      "takeaway": "Реальный пример ВШЭ связывает методические основы, бизнес-архитектуру, технологический/организационный планы и итоговое ТЭО в приложении.",
+      "applicability": "Поддерживает связь Stage 1/2 с Stage 3 и идею самостоятельного итогового приложения с расчётом, а не отдельной несвязанной экономической главы.",
+      "caveat": "Из аннотации нельзя установить формулы, качество расчётов или требования нынешнего курса. Пример структуры, а не обязательный образец и не источник чисел."
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "title": "Технико-экономическое обоснование стоимости программных систем: методические указания",
+      "url": "https://edu.study.tusur.ru/publications/969",
+      "reason": "Найдена официальная индексированная карточка ТУСУР, но прямое открытие инструментом вернуло ошибку. Не использована как прочитанный методический источник."
+    }
+  ]
+}

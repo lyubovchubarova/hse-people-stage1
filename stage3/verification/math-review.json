@@ -1,0 +1,592 @@
+{
+  "method": "Independent Python implementation; did not import calculate.py; compared every monthly flow field, summary metrics and sensitivity values",
+  "inputs_sha256": {
+    "assumptions.json": "702db82963ca36304ad7a55c6ad632b5e14e47dbd607087d9c3b0a4eed8c6253",
+    "results.json": "e874c08e28033d9dcfe5e4d02c19f95a831d8903c2c84d3366dc67d380687879",
+    "optional-workplace.json": "e0b50a7eb2f18b66c81c1a78be080073079b308df82f9157b9949a639d99aa94",
+    "calculate.py": "71f003cdb6a40627269dfde631c5c87b11ad38735b54e8d9414b36d1bb2efeca",
+    "test_model.py": "8f2470f3d80491372ab9f1bedee1a388e6c88258d798300bf31a0359c021db03"
+  },
+  "check_count": 3480,
+  "maximum_absolute_difference": 3.725290298461914e-09,
+  "monthly_discount_equivalent": 0.01171491691985338,
+  "scenarios": {
+    "downside": {
+      "classic": {
+        "totals": {
+          "benefit": 1906050.0,
+          "cost": 8210400.0,
+          "requests": 1455.0,
+          "runs": 0,
+          "review": 0.0,
+          "model": 0,
+          "risk": 0.0,
+          "fixed": 3729600.0,
+          "exit": 144000.0,
+          "cf": -6304350.0,
+          "pv": -5881337.533124632,
+          "financial_cf": -6820800.0,
+          "cash_cost": 6820800.0,
+          "financial_pv": -6201315.914043294,
+          "cash_capex": 4056000.0,
+          "cash_fixed_monthly": 87360.0,
+          "labor": 3312000.0,
+          "capex": 4336800.0,
+          "weeks": 24.0,
+          "launch": 7,
+          "roi": -0.7678493130663548,
+          "full_unit": 9599.553264604812,
+          "cf_first_payback": null,
+          "cf_sustained_payback": null,
+          "pv_first_payback": null,
+          "pv_sustained_payback": null
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Архитектор",
+            "hours": 100,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Разработчики",
+            "hours": 560,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 1.5555555555555556,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 180,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.5555555555555556,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.22222222222222224,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 120,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.33333333333333337,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.16666666666666669,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      },
+      "ai": {
+        "totals": {
+          "benefit": 1906050.0,
+          "cost": 10592271.0,
+          "requests": 1455.0,
+          "runs": 727.5,
+          "review": 130950.0,
+          "model": 36375.0,
+          "risk": 43650.0,
+          "fixed": 5342400.0,
+          "exit": 216000.0,
+          "cf": -8686221.0,
+          "pv": -7839230.803318026,
+          "financial_cf": -8978121.0,
+          "cash_cost": 8978121.0,
+          "financial_pv": -7964729.893216223,
+          "cash_capex": 4448496.0,
+          "cash_fixed_monthly": 141120.0,
+          "labor": 3637920.0,
+          "capex": 4822896.0,
+          "weeks": 25.5,
+          "launch": 7,
+          "roi": -0.8200527535596474,
+          "full_unit": 11236.578006872853,
+          "cf_first_payback": null,
+          "cf_sustained_payback": null,
+          "pv_first_payback": null,
+          "pv_sustained_payback": null
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Архитектор",
+            "hours": 110,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6666666666666667,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Разработчики",
+            "hours": 568,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 1.9933333333333334,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 240,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.4,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 100,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.16666666666666669,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 160,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.33333333333333337,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 90,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.16666666666666669,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      }
+    },
+    "base": {
+      "classic": {
+        "totals": {
+          "benefit": 8378541.666666667,
+          "cost": 6632200.0,
+          "requests": 3837.5,
+          "runs": 0,
+          "review": 0.0,
+          "model": 0,
+          "risk": 0.0,
+          "fixed": 3315200,
+          "exit": 120000,
+          "cf": 1746341.6666666672,
+          "pv": 620357.3713878162,
+          "financial_cf": -5439600.0,
+          "cash_cost": 5439600.0,
+          "financial_pv": -4914331.244733244,
+          "cash_capex": 2990000.0,
+          "cash_fixed_monthly": 72800,
+          "labor": 2760000,
+          "capex": 3196999.9999999995,
+          "weeks": 16,
+          "launch": 5,
+          "roi": 0.2633125760180132,
+          "full_unit": 4811.593919652551,
+          "cf_first_payback": 26.540140127455786,
+          "cf_sustained_payback": 26.540140127455786,
+          "pv_first_payback": 30.74345874972567,
+          "pv_sustained_payback": 30.74345874972567
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Архитектор",
+            "hours": 100,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Разработчики",
+            "hours": 560,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 2.333333333333333,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 180,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.8333333333333334,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.33333333333333337,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 120,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.5,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.25,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      },
+      "ai": {
+        "totals": {
+          "benefit": 8378541.666666667,
+          "cost": 8896671.25,
+          "requests": 3837.5,
+          "runs": 1918.75,
+          "review": 287812.5,
+          "model": 28781.25,
+          "risk": 95937.5,
+          "fixed": 4748800,
+          "exit": 180000,
+          "cf": -518129.5833333328,
+          "pv": -1234225.7915522272,
+          "financial_cf": -7347258.75,
+          "cash_cost": 7347258.75,
+          "financial_pv": -6475860.87911198,
+          "cash_capex": 3279339.9999999995,
+          "cash_fixed_monthly": 117600,
+          "labor": 3031600,
+          "capex": 3555339.9999999995,
+          "weeks": 17,
+          "launch": 5,
+          "roi": -0.05823858933006351,
+          "full_unit": 5401.684147665581,
+          "cf_first_payback": null,
+          "cf_sustained_payback": null,
+          "pv_first_payback": null,
+          "pv_sustained_payback": null
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Архитектор",
+            "hours": 110,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.0,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Разработчики",
+            "hours": 568,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 2.9899999999999998,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 240,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.6,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 100,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.25,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 160,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.5,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 90,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.25,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      }
+    },
+    "upside": {
+      "classic": {
+        "totals": {
+          "benefit": 16086800.0,
+          "cost": 5843880.0,
+          "requests": 6140.0,
+          "runs": 0,
+          "review": 0.0,
+          "model": 0,
+          "risk": 0.0,
+          "fixed": 2983680.0,
+          "exit": 108000.0,
+          "cf": 10242920.0,
+          "pv": 7336317.742329461,
+          "financial_cf": -4778640.0,
+          "cash_cost": 4778640.0,
+          "financial_pv": -4305898.12025992,
+          "cash_capex": 2574000.0,
+          "cash_fixed_monthly": 65520.0,
+          "labor": 2484000.0,
+          "capex": 2752200.0,
+          "weeks": 13.6,
+          "launch": 5,
+          "roi": 1.7527601525014203,
+          "full_unit": 3598.438653637351,
+          "cf_first_payback": 13.434672255210153,
+          "cf_sustained_payback": 13.434672255210153,
+          "pv_first_payback": 14.264297689271414,
+          "pv_sustained_payback": 14.264297689271414
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Архитектор",
+            "hours": 100,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Разработчики",
+            "hours": 560,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 2.7450980392156863,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 180,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.9803921568627448,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.3921568627450979,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 120,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.5882352941176473,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 80,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.29411764705882365,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      },
+      "ai": {
+        "totals": {
+          "benefit": 16086800.0,
+          "cost": 8064554.0,
+          "requests": 6140.0,
+          "runs": 3070.0,
+          "review": 414450.0,
+          "model": 15350.0,
+          "risk": 138150.0,
+          "fixed": 4273920.0,
+          "exit": 162000.0,
+          "cf": 8022246.0,
+          "pv": 5528111.6511665275,
+          "financial_cf": -6525464.0,
+          "cash_cost": 6525464.0,
+          "financial_pv": -5732067.13029457,
+          "cash_capex": 2823084.0,
+          "cash_fixed_monthly": 105840.0,
+          "labor": 2728440.0,
+          "capex": 3060684.0000000005,
+          "weeks": 14.45,
+          "launch": 5,
+          "roi": 0.9947538326360019,
+          "full_unit": 3960.1119435396313,
+          "cf_first_payback": 15.639062389349197,
+          "cf_sustained_payback": 15.639062389349197,
+          "pv_first_payback": 16.885708012967434,
+          "pv_sustained_payback": 16.885708012967434
+        },
+        "resource_peaks": [
+          {
+            "role": "Аналитик",
+            "hours": 160,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Архитектор",
+            "hours": 110,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "UX",
+            "hours": 80,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 1.1764705882352942,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Разработчики",
+            "hours": 568,
+            "declared_capacity_fte": 3,
+            "required_peak_fte": 3.5176470588235293,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "QA и оценка качества",
+            "hours": 240,
+            "declared_capacity_fte": 1,
+            "required_peak_fte": 0.7058823529411764,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "DevOps",
+            "hours": 100,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.29411764705882365,
+            "feasible_at_declared_capacity": true
+          },
+          {
+            "role": "HR и ключевые пользователи",
+            "hours": 160,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.5882352941176473,
+            "feasible_at_declared_capacity": false
+          },
+          {
+            "role": "Руководитель проекта",
+            "hours": 90,
+            "declared_capacity_fte": 0.5,
+            "required_peak_fte": 0.29411764705882365,
+            "feasible_at_declared_capacity": true
+          }
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "classic": {
+      "annual_requests": 1357.3332932299306,
+      "npv_at_threshold": 7.380731403827667e-08
+    },
+    "ai": {
+      "annual_requests": 1798.5402352220053,
+      "npv_at_threshold": -6.614036465180106e-07
+    }
+  },
+  "payback_recross_examples": [
+    {
+      "option": "ai",
+      "annual_requests": 1593,
+      "kind": "cf",
+      "first_payback": 34.99774417850351,
+      "cumulative_before_exit_month": 350.5828125020489,
+      "cumulative_end": -24236.937499997963
+    }
+  ],
+  "candidate_payback_edge_test": {
+    "annual_requests": 1593,
+    "scenario": "base",
+    "option": "ai",
+    "economic_payback_months": null,
+    "tested_edge_first_crossing": 34.997744178503524,
+    "passed": true
+  },
+  "extra_agent_effect_10minute_test": {
+    "extra_minutes_per_run": 10,
+    "expected_extra_hours": 319.7916666666667,
+    "expected_unit_cost_reduction": 125.0,
+    "passed": true
+  },
+  "boundary_accounting_tests": {
+    "path": "/Users/lyubachuba/Projects/hse-people-stage1/stage3/verification/test_model.py",
+    "tests_run": 8,
+    "passed": 8
+  },
+  "optional_workplace_metadata_update": {
+    "change": "metadata-only: added explicit separate horizon; numerical fields unchanged",
+    "arithmetic_recheck": "passed: 691200 / 794880 / 19600 / 627200 / 1422080 RUB"
+  }
+}

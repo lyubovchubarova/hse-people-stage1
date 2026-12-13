@@ -1,0 +1,18 @@
+{
+  "artifact": "report/People-Этап3-расчёты.xlsx",
+  "sha256": "915dc5ca6aca4e7d0064cc1eb9cd189271ccf21d2a135e7c97edc30737b42e9a",
+  "bytes": 80799,
+  "sheets": [
+    "Итоги",
+    "Допущения",
+    "Классика",
+    "AI-native",
+    "Процесс",
+    "Ресурсы",
+    "График"
+  ],
+  "formula_count": 2917,
+  "formulas_missing_cached_value": [],
+  "cached_errors": [],
+  "passed": true
+}

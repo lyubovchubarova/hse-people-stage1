@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-13T16:42:07.308Z",
+  "finished_at": "2026-12-13T16:42:07.721Z",
+  "scope": "isolated synthetic loopback lab; not production SLO or capacity certification",
+  "conditions": {
+    "host": "127.0.0.1",
+    "port": "ephemeral assigned by OS (port=0)",
+    "data": "fresh synthetic seed in OS temp directory, removed after run",
+    "node": "v26.3.0",
+    "os": "darwin",
+    "os_release": "23.4.0",
+    "arch": "arm64",
+    "logical_cpus": 12,
+    "http_concurrency_max": 5,
+    "request_budget": 90,
+    "actual_requests": 73,
+    "warmup_requests": 4,
+    "rules_python": "/usr/bin/python3",
+    "model_calls": 0,
+    "external_network_tests": 0,
+    "tls_proxy_container_measured": false,
+    "retention_or_stress_test": false
+  },
+  "script_sha256": "94e320062c773fe65b8acdd84441b1961bdf08cda500672d82acfb83faefa577",
+  "batch": {
+    "requests": 60,
+    "elapsed_ms": 65.684,
+    "observed_batch_requests_per_second": 913.469,
+    "interpretation": "short batch completion rate, not sustainable throughput or capacity"
+  },
+  "state": {
+    "requests": 50,
+    "successful": 50,
+    "p50_ms": 5.646,
+    "p95_ms": 11.336,
+    "p99_ms": 15.425,
+    "max_ms": 15.425,
+    "latency_definition": "client monotonic fetch through complete JSON body; nearest-rank percentiles"
+  },
+  "ready": {
+    "requests": 10,
+    "successful": 10,
+    "p50_ms": 0.943,
+    "p95_ms": 2.012,
+    "p99_ms": 2.012,
+    "max_ms": 2.012,
+    "latency_definition": "client monotonic fetch through complete JSON body; nearest-rank percentiles"
+  },
+  "rules_enqueue": {
+    "requests": 3,
+    "successful": 3,
+    "p50_ms": 1.823,
+    "p95_ms": 4.196,
+    "p99_ms": 4.196,
+    "max_ms": 4.196,
+    "latency_definition": "client monotonic fetch through complete JSON body; nearest-rank percentiles"
+  },
+  "rules_jobs": [
+    {
+      "duration_to_observed_proposal_ms": 107.943,
+      "mode": "rules",
+      "status": "proposed",
+      "semantic_quality_measured": false
+    },
+    {
+      "duration_to_observed_proposal_ms": 53.371,
+      "mode": "rules",
+      "status": "proposed",
+      "semantic_quality_measured": false
+    },
+    {
+      "duration_to_observed_proposal_ms": 54.198,
+      "mode": "rules",
+      "status": "proposed",
+      "semantic_quality_measured": false
+    }
+  ],
+  "samples": [
+    {
+      "group": "setup",
+      "path": "/api/auth/session",
+      "status": 200,
+      "duration_ms": 14.823
+    },
+    {
+      "group": "setup",
+      "path": "/api/auth/login",
+      "status": 200,
+      "duration_ms": 29.112
+    },
+    {
+      "group": "warmup",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 4.907
+    },
+    {
+      "group": "warmup",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1.994
+    },
+    {
+      "group": "warmup",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2.759
+    },
+    {
+      "group": "warmup",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 3.446
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 3.139
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2.698
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.954
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 8.663
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 4.508
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 10.976
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.583
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 15.425
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.999
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 7.022
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 13.719
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.546
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.248
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.347
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.29
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.076
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.239
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.091
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.066
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 10.207
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.419
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.444
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.395
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.746
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.345
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.961
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.97
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.568
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 11.336
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.439
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.575
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.584
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.672
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.9
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.646
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.402
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.378
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.297
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.042
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.374
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.814
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.826
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.136
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 6.138
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.865
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.542
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.54
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.218
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 5.211
+    },
+    {
+      "group": "state",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 3.686
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 2.012
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 1.951
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 1.108
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 1.059
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.954
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.943
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.897
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.852
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.802
+    },
+    {
+      "group": "ready",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0.622
+    },
+    {
+      "group": "rules_enqueue",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 4.196
+    },
+    {
+      "group": "rules_poll",
+      "path": "/api/agent-reviews/JOB-f9b4bbd8-b8cf-4009-bf1b-894608e4cb53",
+      "status": 200,
+      "duration_ms": 0.744
+    },
+    {
+      "group": "rules_poll",
+      "path": "/api/agent-reviews/JOB-f9b4bbd8-b8cf-4009-bf1b-894608e4cb53",
+      "status": 200,
+      "duration_ms": 0.602
+    },
+    {
+      "group": "rules_enqueue",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 1.543
+    },
+    {
+      "group": "rules_poll",
+      "path": "/api/agent-reviews/JOB-d5510347-94ec-465e-9eed-4cf2982255f0",
+      "status": 200,
+      "duration_ms": 1.154
+    },
+    {
+      "group": "rules_enqueue",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 1.823
+    },
+    {
+      "group": "rules_poll",
+      "path": "/api/agent-reviews/JOB-5eca6e1e-7490-4055-9faa-93eb60176ec4",
+      "status": 200,
+      "duration_ms": 0.89
+    }
+  ],
+  "server_http_events": [
+    {
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "duration_ms": 25
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-reviews/JOB-f9b4bbd8-b8cf-4009-bf1b-894608e4cb53",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-reviews/JOB-f9b4bbd8-b8cf-4009-bf1b-894608e4cb53",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-reviews/JOB-d5510347-94ec-465e-9eed-4cf2982255f0",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests/REL-1002/agent-reviews",
+      "status": 202,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-reviews/JOB-5eca6e1e-7490-4055-9faa-93eb60176ec4",
+      "status": 200,
+      "duration_ms": 0
+    }
+  ],
+  "limitations": [
+    "Single tiny synthetic dataset, short run, shared developer workstation, only one session.",
+    "No internet/model, binary/OCR, backup, destructive failure, long-term availability, tenant volume or human accuracy measurement.",
+    "Closed-loop concurrency is bounded; no production traffic mix or waiting-time distribution.",
+    "Nearest-rank p99 for n=50 is the maximum; it does not estimate a production tail."
+  ]
+}

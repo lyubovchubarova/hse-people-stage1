@@ -1,0 +1,313 @@
+{
+  "scope": "Третий этап People; отдельное приложение к единому репозиторию",
+  "repository": "https://github.com/lyubovchubarova/hse-people-stage1",
+  "human_gate": "Итоговая защита ожидается; Stage3 не отправлен в LMS",
+  "hash_scope": "Все перечисленные файлы; manifest и ZIP исключены из самохеширования",
+  "artifacts": [
+    {
+      "path": "report/People-Этап3-расчёты.xlsx",
+      "sha256": "915dc5ca6aca4e7d0064cc1eb9cd189271ccf21d2a135e7c97edc30737b42e9a",
+      "bytes": 80799
+    },
+    {
+      "path": "report/People-Этап3.docx",
+      "sha256": "73fd31a2a4984c2605411e25c9bac83e0e54962e012568739fce91f940599e50",
+      "bytes": 223309
+    },
+    {
+      "path": "report/People-Этап3.pdf",
+      "sha256": "201c55c2fc22d8fd302ef2cee34a65475c0861265f588d7dec04631b78174187",
+      "bytes": 616120
+    },
+    {
+      "path": "requirements-build.txt",
+      "sha256": "8cd1695a3c8071a996b033131a2cd70ac1248cbb478f086762fb799fa498d885",
+      "bytes": 60
+    },
+    {
+      "path": "stage3/README.md",
+      "sha256": "fdad2fb7f993cddd3e773b11429a7aba5f3b35da48efbe3e6545d468f541e58a",
+      "bytes": 3456
+    },
+    {
+      "path": "stage3/assignment-coverage.csv",
+      "sha256": "7931898ca89ed04fbabf0228589259d01d0e0eee85389ab851a185795de787b1",
+      "bytes": 3307
+    },
+    {
+      "path": "stage3/build_package.py",
+      "sha256": "8c5efc21f71eccf9cbd8051f228429d5edebafeeabb6559a443d3eebd0278a17",
+      "bytes": 2501
+    },
+    {
+      "path": "stage3/defense.md",
+      "sha256": "67cdb083e4bb47d6e4203bdcc9ca78047b4154dcf6bbb9cf89e377c719a98749",
+      "bytes": 21785
+    },
+    {
+      "path": "stage3/model/assumption-register.csv",
+      "sha256": "97c9cd2879ab4c3b41ddce8c5194f9ee9f91dce7877fec8dec974c9c9e7b23a0",
+      "bytes": 2406
+    },
+    {
+      "path": "stage3/model/assumptions.json",
+      "sha256": "702db82963ca36304ad7a55c6ad632b5e14e47dbd607087d9c3b0a4eed8c6253",
+      "bytes": 10273
+    },
+    {
+      "path": "stage3/model/calculate.py",
+      "sha256": "71f003cdb6a40627269dfde631c5c87b11ad38735b54e8d9414b36d1bb2efeca",
+      "bytes": 12256
+    },
+    {
+      "path": "stage3/model/cashflow-base-ai.csv",
+      "sha256": "9ef72087688109f43fbd56cbbce24145ebc9c1064827dde482ace5be1365f53c",
+      "bytes": 7739
+    },
+    {
+      "path": "stage3/model/cashflow-base-classic.csv",
+      "sha256": "e2c77b64d0e6cb19c0a006f6d399fdedf6ebbe42dadcf4aae040ae9bd5e0fd0e",
+      "bytes": 6542
+    },
+    {
+      "path": "stage3/model/cashflow-downside-ai.csv",
+      "sha256": "f69cdf45417269e28c0c59834196e2ac797321b14be54f3f3a1c4ac09e133399",
+      "bytes": 7137
+    },
+    {
+      "path": "stage3/model/cashflow-downside-classic.csv",
+      "sha256": "0c361ab9b54fb47acd09da04137c3554bfbd621db74005ec6e1f0964db9299f7",
+      "bytes": 6282
+    },
+    {
+      "path": "stage3/model/cashflow-upside-ai.csv",
+      "sha256": "c0cf29aa06eccf02c645bf35339f5d0e9d263fd8c75d2a0c48cd0d690d45591f",
+      "bytes": 7169
+    },
+    {
+      "path": "stage3/model/cashflow-upside-classic.csv",
+      "sha256": "63ad554c1ba07be29c2ac202ea153b9a2349558b9666cd4c7f7441576fdae305",
+      "bytes": 6389
+    },
+    {
+      "path": "stage3/model/optional-workplace.json",
+      "sha256": "e0b50a7eb2f18b66c81c1a78be080073079b308df82f9157b9949a639d99aa94",
+      "bytes": 630
+    },
+    {
+      "path": "stage3/model/results.json",
+      "sha256": "e874c08e28033d9dcfe5e4d02c19f95a831d8903c2c84d3366dc67d380687879",
+      "bytes": 239200
+    },
+    {
+      "path": "stage3/operations/code-evidence.json",
+      "sha256": "c5b5d8f5636bd6256f677eebc91a253f1ce975afde30f5a87b7191224c36d89b",
+      "bytes": 2740
+    },
+    {
+      "path": "stage3/operations/lab-measurement.json",
+      "sha256": "7ee843b2399a598e288ee0eb661ca950f87620e5d4bdec219e0fb8f3f339f2d0",
+      "bytes": 19629
+    },
+    {
+      "path": "stage3/operations/measure-loopback.mjs",
+      "sha256": "94e320062c773fe65b8acdd84441b1961bdf08cda500672d82acfb83faefa577",
+      "bytes": 5763
+    },
+    {
+      "path": "stage3/operations/operations-plan.md",
+      "sha256": "8b593e02e38560f61a6ff060df819d3bccbe6bd87047de281a374d7609e5c25e",
+      "bytes": 38102
+    },
+    {
+      "path": "stage3/operations/risk-register.csv",
+      "sha256": "f7368eb45e9a27477138862087e2f5a173c080109c3c65c797bfd7482c1bf12e",
+      "bytes": 12913
+    },
+    {
+      "path": "stage3/operations/sli-catalog.json",
+      "sha256": "efb28d2fd5daf0620bb82bff25f0d8b5743c6c62402ed9dd370e1f4238c540b1",
+      "bytes": 7129
+    },
+    {
+      "path": "stage3/operations/verification.json",
+      "sha256": "5816dfd031fd9ad11de4709fa32e7ef3afff899725c7248be09cae4b1f1d27ce",
+      "bytes": 775
+    },
+    {
+      "path": "stage3/report/build_report.py",
+      "sha256": "04d87c1f8a99dc629e72264ec56ece5924996b963b34a8c3f3c4551b9e417b33",
+      "bytes": 11413
+    },
+    {
+      "path": "stage3/report/charts.py",
+      "sha256": "7ee3f6e33d54e8b2669a8f6291891799e7e8d85c3f431e898c4fc7317dbd397f",
+      "bytes": 2815
+    },
+    {
+      "path": "stage3/report/figures/cashflow.png",
+      "sha256": "e589c21568c8a1b1071b722e8e1dc1254675fc3cbdfc9b2795c46762743e86ed",
+      "bytes": 68683
+    },
+    {
+      "path": "stage3/report/figures/sensitivity.png",
+      "sha256": "78f9908c6af3cca3f837460f01b6e88192c87c86a4d13264ed506df3c63effe0",
+      "bytes": 96719
+    },
+    {
+      "path": "stage3/report/prepare.py",
+      "sha256": "41ce905802168f222c3e887baceffcd52a09bd149ec51df7a3bed529c0b25105",
+      "bytes": 74707
+    },
+    {
+      "path": "stage3/report/sections.json",
+      "sha256": "b1b85c7c88266fdb00227f12d9e038f8d62816566c65f2f74112d4960e01bb7f",
+      "bytes": 79802
+    },
+    {
+      "path": "stage3/report/toc-pages.json",
+      "sha256": "81c0b4656c1327584701e4f8a44cd015b01ca8af0f03384d08a90f0ef5a5789e",
+      "bytes": 262
+    },
+    {
+      "path": "stage3/report/values.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3
+    },
+    {
+      "path": "stage3/research/course-index.json",
+      "sha256": "af571131b175051e5e7c29dda6fe1b47f9062bc8d5b2c25a91632b6068515dc8",
+      "bytes": 11379
+    },
+    {
+      "path": "stage3/research/course-materials.md",
+      "sha256": "7a20147e333016010c2ca66487b7d560a9d45b0f2785dff93f620e56bbf9b94f",
+      "bytes": 10253
+    },
+    {
+      "path": "stage3/research/defense-method.md",
+      "sha256": "90b449cfdf716cef545c4f55c2ed683abf1008332ab23ed01ce108b01d565207",
+      "bytes": 2135
+    },
+    {
+      "path": "stage3/research/operations-sources.md",
+      "sha256": "4c37086f6460a9339de4fed607ba3a30fb3e3d1e452ec382106a7391590cc7ac",
+      "bytes": 5377
+    },
+    {
+      "path": "stage3/research/public-sources.json",
+      "sha256": "5e9a76e5bcb8b9aa0331335520d17845a690e96020d2384316417d205d795538",
+      "bytes": 25621
+    },
+    {
+      "path": "stage3/research/public-sources.md",
+      "sha256": "53246e975cd55ce7937c1efa556d4a2917a86479a113a787df53158a0e19a125",
+      "bytes": 35969
+    },
+    {
+      "path": "stage3/sdd-journal.csv",
+      "sha256": "981428a24f557d92fdc2a11742a956dce765ffc461d0b87b7b09f3a68e449415",
+      "bytes": 2438
+    },
+    {
+      "path": "stage3/spec/plan.md",
+      "sha256": "e832ba96c396e5cb7983c753cdb1098c5ef1bc87ad5e8edf33430ba703b10e19",
+      "bytes": 1939
+    },
+    {
+      "path": "stage3/spec/spec.md",
+      "sha256": "1a418bd20bc4cd69c46aa306c9ad7027995e0288676a1996ebb7e4fa9e5e5974",
+      "bytes": 7343
+    },
+    {
+      "path": "stage3/spec/tasks.md",
+      "sha256": "2d9c42c8d6463a69eee17ea2d6166d1f0af21a6c47e870194894e48ff5ea165f",
+      "bytes": 1319
+    },
+    {
+      "path": "stage3/traceability.csv",
+      "sha256": "2328adfbf40bc0a47bf69ba15545fef6bc20df6c56389a72ab07d256599ea979",
+      "bytes": 3064
+    },
+    {
+      "path": "stage3/verification/content-review.json",
+      "sha256": "afac68f757459d94fda2bf71278cd4ae4be58d007da858790f7ab3dfab27b811",
+      "bytes": 10052
+    },
+    {
+      "path": "stage3/verification/content-review.md",
+      "sha256": "dd8bd7c0245d59fcf98f474622282998ee7ebd51b11458e079f92c5084e82cd9",
+      "bytes": 11572
+    },
+    {
+      "path": "stage3/verification/math-review.json",
+      "sha256": "2ddd1e9ce086d5161ec6065b9b50b4b2856c72f6831754acc3d247d7e8869225",
+      "bytes": 19483
+    },
+    {
+      "path": "stage3/verification/math-review.md",
+      "sha256": "9044a4c9bd4ff7a999772efca8671177fa4b81709de61803b64e47867194fd76",
+      "bytes": 25681
+    },
+    {
+      "path": "stage3/verification/preservation.json",
+      "sha256": "ed2c9c3f520a838a316aa84e5aef4013205d3b588d887f84fd86038b81a8bdfd",
+      "bytes": 256
+    },
+    {
+      "path": "stage3/verification/test_model.py",
+      "sha256": "d7a2ed2cddea8d38a9cc57c2a06c0b0d6356f968accdf093ab21709922b5b62b",
+      "bytes": 3602
+    },
+    {
+      "path": "stage3/verification/visual-review.json",
+      "sha256": "6b6c4b51bc9298bc7ae85e928dd0a507ce5da3bed9105bc3ddbad7a9d40d1a43",
+      "bytes": 4402
+    },
+    {
+      "path": "stage3/verification/visual-review.md",
+      "sha256": "1de09b0d42d21b423565e45389a9b326bdb21886aa471dfb7900c60f6a829ed7",
+      "bytes": 4228
+    },
+    {
+      "path": "stage3/workbook/.gitignore",
+      "sha256": "312232ffe33178ae7e3a05b867389cab02f1d651f79529c47a8f77d83f3f9bbb",
+      "bytes": 45
+    },
+    {
+      "path": "stage3/workbook/PLAN.md",
+      "sha256": "5cf991dc6a0aa0cbd21506406c422bb8ea2eceb4bc5de5aff7c226bf46218197",
+      "bytes": 1678
+    },
+    {
+      "path": "stage3/workbook/build.mjs",
+      "sha256": "837276d3f9919bdbddf6c53584bdad1cf728ed6c9b7a940cdd0f3f186f2c76ca",
+      "bytes": 47505
+    },
+    {
+      "path": "stage3/workbook/file-verification.json",
+      "sha256": "f42abda6eb150c07c6ef011314ad5b24e1f45e75668ddbf03aa7949b0f556c9b",
+      "bytes": 434
+    },
+    {
+      "path": "stage3/workbook/verification.json",
+      "sha256": "107cd40e2255a6ca4a560c27c49858ed38a6799fe2286a6148cdfd90109df8fe",
+      "bytes": 24365
+    },
+    {
+      "path": "stage3/workbook/verify_xlsx.py",
+      "sha256": "b988d7c69cef2eb7bee0421c20ac16cef0af6249b98dd2f2c54df44815a047d9",
+      "bytes": 1776
+    },
+    {
+      "path": "tools/build_stage2_report.py",
+      "sha256": "04bdb8e48a76908ffdebb2f8f6a0c8b2c5c32e9077a958afaa6251440fb01b8b",
+      "bytes": 11265
+    },
+    {
+      "path": "tools/finalize_stage2_pdf.py",
+      "sha256": "e437d62b3749b1d5b0786c0af9528f4440b72e15f016ce7dd79b59ce52e79d3b",
+      "bytes": 1418
+    }
+  ]
+}

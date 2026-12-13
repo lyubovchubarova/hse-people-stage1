@@ -1,0 +1,462 @@
+{
+  "scope": "Плановая оценка пилота релокации одного подразделения; не учёт фактически затраченного времени",
+  "currency": "RUB",
+  "horizon_months": 36,
+  "discount_annual": 0.15,
+  "cash_realization": 0,
+  "volume_growth_annual": 0.05,
+  "agent_coverage": 0.5,
+  "review_minutes_per_run": 6,
+  "extra_minutes_saved_per_agent_run": 0,
+  "review_rate": 1500,
+  "residual_error_probability": 0.005,
+  "residual_error_loss": 10000,
+  "scenarios": {
+    "downside": {
+      "name": "Осторожный",
+      "annual_requests": 600,
+      "saving_multiplier": 0.6,
+      "cost_multiplier": 1.2,
+      "schedule_multiplier": 1.5,
+      "contingency": 0.3,
+      "model_run_budget": 50
+    },
+    "base": {
+      "name": "Базовый",
+      "annual_requests": 1500,
+      "saving_multiplier": 1,
+      "cost_multiplier": 1,
+      "schedule_multiplier": 1,
+      "contingency": 0.15,
+      "model_run_budget": 15
+    },
+    "upside": {
+      "name": "Высокая загрузка",
+      "annual_requests": 2400,
+      "saving_multiplier": 1.2,
+      "cost_multiplier": 0.9,
+      "schedule_multiplier": 0.85,
+      "contingency": 0.1,
+      "model_run_budget": 5
+    }
+  },
+  "process": [
+    {
+      "role": "Сотрудник",
+      "as_is_minutes": 35,
+      "to_be_minutes": 20,
+      "rate": 1200
+    },
+    {
+      "role": "Координатор",
+      "as_is_minutes": 60,
+      "to_be_minutes": 30,
+      "rate": 1500
+    },
+    {
+      "role": "HR",
+      "as_is_minutes": 45,
+      "to_be_minutes": 25,
+      "rate": 1600
+    },
+    {
+      "role": "Руководитель",
+      "as_is_minutes": 35,
+      "to_be_minutes": 25,
+      "rate": 2200
+    },
+    {
+      "role": "Бухгалтерия",
+      "as_is_minutes": 25,
+      "to_be_minutes": 15,
+      "rate": 1400
+    }
+  ],
+  "resources": [
+    {
+      "role": "Аналитик",
+      "rate": 1800,
+      "classic_hours": 160,
+      "ai_hours": 160,
+      "peak_fte": 1,
+      "cash_share": 1
+    },
+    {
+      "role": "Архитектор",
+      "rate": 2500,
+      "classic_hours": 100,
+      "ai_hours": 110,
+      "peak_fte": 1,
+      "cash_share": 1
+    },
+    {
+      "role": "UX",
+      "rate": 1900,
+      "classic_hours": 80,
+      "ai_hours": 80,
+      "peak_fte": 1,
+      "cash_share": 1
+    },
+    {
+      "role": "Разработчики",
+      "rate": 2200,
+      "classic_hours": 560,
+      "ai_hours": 568,
+      "peak_fte": 3,
+      "cash_share": 1
+    },
+    {
+      "role": "QA и оценка качества",
+      "rate": 1700,
+      "classic_hours": 180,
+      "ai_hours": 240,
+      "peak_fte": 1,
+      "cash_share": 1
+    },
+    {
+      "role": "DevOps",
+      "rate": 2300,
+      "classic_hours": 80,
+      "ai_hours": 100,
+      "peak_fte": 0.5,
+      "cash_share": 1
+    },
+    {
+      "role": "HR и ключевые пользователи",
+      "rate": 1500,
+      "classic_hours": 120,
+      "ai_hours": 160,
+      "peak_fte": 0.5,
+      "cash_share": 0
+    },
+    {
+      "role": "Руководитель проекта",
+      "rate": 2100,
+      "classic_hours": 80,
+      "ai_hours": 90,
+      "peak_fte": 0.5,
+      "cash_share": 1
+    }
+  ],
+  "development_tools": {
+    "classic": 20000,
+    "ai": 60000
+  },
+  "exit_cost": {
+    "classic": 120000,
+    "ai": 180000
+  },
+  "opex_monthly": [
+    {
+      "category": "Хостинг и тестовый контур",
+      "classic": 12000,
+      "ai": 12000,
+      "reason": "Плановый бюджет, не коммерческое предложение",
+      "cash_share": 1
+    },
+    {
+      "category": "Резервные копии и хранение",
+      "classic": 3000,
+      "ai": 3000,
+      "reason": "Плановый бюджет отдельного хранилища и восстановления",
+      "cash_share": 1
+    },
+    {
+      "category": "Администрирование",
+      "classic": 18400,
+      "ai": 18400,
+      "reason": "8 ч × 2300 руб/ч",
+      "cash_share": 0
+    },
+    {
+      "category": "Поддержка приложения",
+      "classic": 35200,
+      "ai": 35200,
+      "reason": "16 ч × 2200 руб/ч",
+      "cash_share": 1
+    },
+    {
+      "category": "Регрессионные проверки",
+      "classic": 13600,
+      "ai": 13600,
+      "reason": "8 ч × 1700 руб/ч",
+      "cash_share": 1
+    },
+    {
+      "category": "Контроль эффекта владельцем процесса",
+      "classic": 6000,
+      "ai": 6000,
+      "reason": "4 ч × 1500 руб/ч",
+      "cash_share": 0
+    },
+    {
+      "category": "Качество данных",
+      "classic": 6400,
+      "ai": 6400,
+      "reason": "4 ч × 1600 руб/ч",
+      "cash_share": 0
+    },
+    {
+      "category": "Ожидаемые общие инциденты",
+      "classic": 4000,
+      "ai": 4000,
+      "reason": "Плановый ожидаемый ущерб; труд поддержки учтён отдельно",
+      "cash_share": 1
+    },
+    {
+      "category": "Внешний аудит доступа",
+      "classic": 5000,
+      "ai": 5000,
+      "reason": "60000 руб/год, плановая оценка",
+      "cash_share": 1
+    },
+    {
+      "category": "Sandbox и агентные журналы",
+      "classic": 0,
+      "ai": 4000,
+      "reason": "В классическом варианте агентного контура нет",
+      "cash_share": 1
+    },
+    {
+      "category": "Эксплуатация harness",
+      "classic": 0,
+      "ai": 18400,
+      "reason": "8 дополнительных ч × 2300 руб/ч",
+      "cash_share": 1
+    },
+    {
+      "category": "Оценка качества агента",
+      "classic": 0,
+      "ai": 13600,
+      "reason": "8 дополнительных ч × 1700 руб/ч",
+      "cash_share": 1
+    },
+    {
+      "category": "Обновление провайдера и SDD backfill",
+      "classic": 0,
+      "ai": 8800,
+      "reason": "4 дополнительных ч × 2200 руб/ч",
+      "cash_share": 1
+    },
+    {
+      "category": "Лицензия бизнес ядра",
+      "classic": 0,
+      "ai": 0,
+      "reason": "Свой код и открытый стек; не стоимость внешней HRMS",
+      "cash_share": 1
+    },
+    {
+      "category": "Обучение собственной модели",
+      "classic": 0,
+      "ai": 0,
+      "reason": "Собственная модель не обучается; обновление и оценка учтены выше",
+      "cash_share": 1
+    }
+  ],
+  "schedule": [
+    {
+      "id": "T1",
+      "name": "Базовые замеры и регламент",
+      "depends": [],
+      "classic_weeks": 2,
+      "ai_weeks": 2,
+      "classic_role_hours": [
+        80,
+        20,
+        0,
+        0,
+        0,
+        0,
+        20,
+        10
+      ],
+      "ai_role_hours": [
+        80,
+        20,
+        0,
+        0,
+        0,
+        0,
+        20,
+        10
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Данные и проектирование",
+      "depends": [
+        "T1"
+      ],
+      "classic_weeks": 2,
+      "ai_weeks": 2,
+      "classic_role_hours": [
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        20,
+        10
+      ],
+      "ai_role_hours": [
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        20,
+        10
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Бизнес ядро и интеграция CSV",
+      "depends": [
+        "T2"
+      ],
+      "classic_weeks": 6,
+      "ai_weeks": 5,
+      "classic_role_hours": [
+        0,
+        0,
+        0,
+        560,
+        60,
+        20,
+        20,
+        20
+      ],
+      "ai_role_hours": [
+        0,
+        0,
+        0,
+        448,
+        50,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Harness MCP и оценочный набор",
+      "depends": [
+        "T2"
+      ],
+      "classic_weeks": 0,
+      "ai_weeks": 4,
+      "classic_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ai_role_hours": [
+        0,
+        10,
+        0,
+        120,
+        40,
+        20,
+        40,
+        10
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "Интеграционные проверки и безопасность",
+      "depends": [
+        "T3",
+        "T4"
+      ],
+      "classic_weeks": 3,
+      "ai_weeks": 5,
+      "classic_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        100,
+        40,
+        20,
+        20
+      ],
+      "ai_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        120,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "Пилот и обучение участников",
+      "depends": [
+        "T5"
+      ],
+      "classic_weeks": 2,
+      "ai_weeks": 2,
+      "classic_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        20,
+        20,
+        40,
+        10
+      ],
+      "ai_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        20,
+        40,
+        10
+      ]
+    },
+    {
+      "id": "T7",
+      "name": "Решение по результатам пилота",
+      "depends": [
+        "T6"
+      ],
+      "classic_weeks": 1,
+      "ai_weeks": 1,
+      "classic_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "ai_role_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ]
+    }
+  ],
+  "review_cash_share": 0,
+  "cash_cost_basis": "Условная закупка внешней проектной команды; HR и ключевые пользователи, внутреннее администрирование и обзор агента — существующее рабочее время. Доли денежных затрат требуют проверки владельцем бюджета."
+}

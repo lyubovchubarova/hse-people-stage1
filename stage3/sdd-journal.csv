@@ -1,0 +1,12 @@
+action_id,agent_action,evidence,human_gate,approval_status,limit
+A01,Изучение задания и материалов курса,research/course-index.json; course-materials.md,G3a/G3,pending,Файлы курса не опубликованы; только ссылки и парафраз
+A02,Анализ первичных методов и реальных ВКР,research/public-sources.json; public-sources.md,G3,pending,Цифры других кейсов не перенесены
+A03,Выбор границ A0/A1/A2 и допущений,model/assumptions.json; spec/spec.md,G3a,pending,Нет подтверждённых бизнес-чисел
+A04,Построение WBS/CPM/TCO и потоков,model/calculate.py; results.json; cashflow CSV,G3a/G3c,pending,Ресурсный эффект отдельно от денег
+A05,Независимый пересчёт и исправление cash/payback,verification/math-review.json; test_model.py,G3,automated_only_human_pending,3480 независимых сравнений;8 граничных тестов
+A06,Проверка кода и изолированное локальное измерение,operations/code-evidence.json; lab-measurement.json,G3b,automated_only_human_pending,Синтетика;0 вызовов модели;не production SLO
+A07,Разработка SLI/quality/ops/NIST карты,operations/sli-catalog.json; risk-register.csv; operations-plan.md,G3b,pending,"Предложения допуска, не реализованные улучшения"
+A08,Создание формульной книги и what-if проверок,workbook/verification.json; file-verification.json,G3,automated_only_human_pending,2917формул;все3сценария;8 input тестов
+A09,"Подготовка отчёта, графиков и защиты",report/sections.json; figures/; defense.md,G3,pending,DOCX/PDF и редактируемая таблица
+A10,Содержательная рецензия и согласование NFR,verification/content-review.json; spec/spec.md,G3,automated_only_human_pending,Сохранены baselineNFR; новые цели требуютgate
+A11,Визуальная и комплектная проверка,verification/visual-review.md; manifest.json,G3,automated_only_human_pending,Не заменяет итоговую защиту; LMS не изменяется

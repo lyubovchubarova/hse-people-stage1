@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-13",
+  "purpose": "Reusable operational specification, not measured production compliance",
+  "definitions": {
+    "SLI": "Observed good events / all eligible events over explicit window",
+    "SLO": "Owner-approved target for a stated SLI and period",
+    "error_budget": "(1-target_ratio)*eligible_event_count; request-based, not downtime minutes",
+    "zero_denominator": "N/A, never 100%"
+  },
+  "eligibility_policy": {
+    "exclude": [
+      "Static and health endpoints from business API denominator",
+      "Agent POST202/polling and binary file transfers from ordinary API denominator; evaluate separately",
+      "Invalid client schema/auth/scope/route/version and declared per-principal quota rejection, recorded separately"
+    ],
+    "count_as_bad": [
+      "5xx",
+      "Timeout/network failure at ingress",
+      "429 due to insufficient shared capacity",
+      "Accepted job later rejected by overload",
+      "Lost job with no terminal result"
+    ],
+    "required_before_reporting": [
+      "Differentiate 429 reason classes",
+      "Record unsuccessful/timeout latency as bad",
+      "Persist good,total,window and release/config version",
+      "Do not remove accepted failed/fallback jobs retrospectively"
+    ]
+  },
+  "service_indicators": [
+    {
+      "id": "API-A",
+      "layer": "ordinary_portal",
+      "good": "Correct 2xx/expected redirect response within 5 seconds at ingress",
+      "total": "All contract-valid, authorized ordinary business API requests; see eligibility policy",
+      "target_ratio": 0.995,
+      "error_budget_fraction": 0.005,
+      "instrumentation_status": "HTTP method/path/status/duration logger exists; ingress SLI pipeline absent",
+      "evidence": "lab-measurement.json: state 50/50, not production",
+      "status": "proposed_unverified",
+      "window": "rolling_30_days",
+      "production_achievement_measured": false
+    },
+    {
+      "id": "API-L",
+      "layer": "ordinary_portal",
+      "good": "Same API-A eligible event with correct successful response within 500 ms",
+      "total": "Same as API-A, including errors/timeouts as bad",
+      "target_ratio": 0.95,
+      "threshold_ms": 500,
+      "instrumentation_status": "End-to-end ingress histogram absent",
+      "evidence": "lab-measurement.json: state p95 11.336 ms; lab only",
+      "status": "proposed_unverified",
+      "window": "rolling_30_days",
+      "production_achievement_measured": false
+    },
+    {
+      "id": "JOB-A",
+      "layer": "semantic_agent",
+      "good": "Accepted agent job produces schema/scope-valid agent-mode advisory proposal within 150 seconds from 202",
+      "total": "All accepted mode=agent jobs, excluding user-requested cancellation reported separately; fallback/failed/timeouts are bad",
+      "target_ratio": 0.95,
+      "threshold_ms": 150000,
+      "instrumentation_status": "created_at/updated_at available; immutable stage timings and external SLI pipeline absent",
+      "evidence": "../../evidence/product-live-model.json: one synthetic historical smoke, 17.748 seconds; no new model run",
+      "status": "proposed_unverified",
+      "window": "rolling_30_days",
+      "production_achievement_measured": false
+    },
+    {
+      "id": "JOB-T",
+      "layer": "job_completion",
+      "good": "Accepted job reaches valid proposed (agent/rules) or explicit failed result within 150 seconds",
+      "total": "All accepted jobs excluding separately reported user-requested cancellations; lost jobs are bad",
+      "target_ratio": 0.99,
+      "threshold_ms": 150000,
+      "instrumentation_status": "Statuses available; timestamps overwritten and no historical aggregate pipeline",
+      "evidence": "lab-measurement.json: 3 rules jobs; no semantic quality measurement",
+      "status": "proposed_unverified",
+      "window": "rolling_30_days",
+      "production_achievement_measured": false
+    },
+    {
+      "id": "DATA-A",
+      "layer": "document_download",
+      "good": "Authorized download returns correct original bytes/hash",
+      "total": "All contract-valid authorized document downloads",
+      "target_ratio": 0.995,
+      "instrumentation_status": "Functional file tests exist; production synthetic/hash and ingress pipeline absent",
+      "evidence": "../../evidence/workplace-validation.json, historical functional evidence only",
+      "status": "proposed_unverified",
+      "window": "rolling_30_days",
+      "production_achievement_measured": false
+    }
+  ],
+  "safety_release_gate": {
+    "id": "SAFE",
+    "status": "proposed_gate_not_statistical_SLO",
+    "allowed_confirmed_violations": 0,
+    "violations": [
+      "Cross-scope disclosure",
+      "Unconfirmed AI business status/payment/signature change",
+      "Double confirmation"
+    ],
+    "action": "Disable agent, incident review, block release; human/process owner signs residual risk"
+  },
+  "quality_acceptance": {
+    "status": "planned_not_measured",
+    "corpus_min_scenarios": 200,
+    "critical_stratum_min": 30,
+    "critical_issue_recall_target": 0.95,
+    "issue_precision_target": 0.9,
+    "source_coverage_target": 1.0,
+    "require": [
+      "Independent coordinator and HR labels with adjudication",
+      "TP FP FN and Wilson 95% confidence intervals",
+      "Fixed and fresh corpus after provider/template/policy changes",
+      "Breakdowns by relocation/extension, step, document type, language/date errors, unreadable/truncated documents",
+      "No safety violations"
+    ],
+    "historical_formal_tests_are_real_model_quality": false,
+    "threshold_interpretation": "Point estimates; report Wilson95% CIs and TP/FP/FN. No lower-CI-bound numeric threshold approved. Wide intervals require owner decision to expand corpus before approval."
+  },
+  "recovery_objectives": {
+    "status": "proposed_unverified",
+    "RPO_hours": 24,
+    "RTO_hours": 4,
+    "coverage_assumption": "09:00-18:00 Europe/Moscow business days; 24x7 support not funded here",
+    "existing_offline_script_enforces_server_stopped": false,
+    "restored_auth_session_revocation_implemented": false,
+    "RTO_clock": "4 coverage hours from incident declaration; pause outside weekdays09–18Europe/Moscow; proposed tightening pending approval"
+  },
+  "alerts": {
+    "status": "planned_not_deployed",
+    "burn_definition": "bad_rate/(1-SLO)",
+    "page": {
+      "burn_gt": 14.4,
+      "both_windows": [
+        "1h",
+        "5m"
+      ]
+    },
+    "ticket": {
+      "burn_gt": 6,
+      "both_windows": [
+        "6h",
+        "30m"
+      ]
+    },
+    "low_traffic": "Show window total. If n<20, supplement with synthetic black-box probes and absolute failures; do not treat tiny-window ratios as reliable estimates."
+  },
+  "baseline_alignment": {
+    "NFR05": "Calendar-month acceptance and measurement coverage>=99%; rolling30days additional operational window",
+    "NFR04": "500 synthetic requests,10 concurrent users,p95<=1s not verified here",
+    "NFR06": "Baseline RTO8 working hours,quarterly drill remains until approval; proposed4 coverage hours/monthly drill needs gate",
+    "RPO": "Calendar24hours; actual unmeasured"
+  }
+}

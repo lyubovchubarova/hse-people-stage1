@@ -86,3 +86,7 @@ cd apps/portal && npm run format:check
 Текущее расширение проверено: 85 Node-тестов, 46 Python-тестов, 3 проверки backup и 20 сценариев формальных правил; TypeScript, форматирование и сборка проходят. Проверены кабинеты сотрудника, руководителя и HR, календарь, сохранение обучения и скачивание PDF. [Протокол](evidence/workplace-validation.json) · [Браузерная проверка](evidence/workplace-browser-validation.json) · [Ревью](research/workplace-review.md).
 
 [GitHub Actions](https://github.com/lyubovchubarova/hse-people-stage1/actions/workflows/ci.yml) повторяет тесты и запускает реальный контейнерный smoke с авторизацией, каталогом сервисов, записью на курс и Python bridge. [Протокол исходной сборки второго этапа](evidence/ci-validation.json) сохранён отдельно. До реальных кадровых данных отдельно проверяются внешний хостинг, TLS, провайдер модели, восстановление и нагрузочные требования.
+
+## Третий этап
+
+[Технико-экономическое обоснование](stage3/README.md): [отчёт PDF](report/People-Этап3.pdf), [Word](report/People-Этап3.docx), [формульная книга](report/People-Этап3-расчёты.xlsx), [сценарий защиты](stage3/defense.md). Основной процесс и дополнительный workplace оценены отдельно. Числа плановые, human-gates ожидаются; Stage3 в LMS не отправлен.

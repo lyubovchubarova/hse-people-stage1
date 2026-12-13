@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "render_directory": ".build/stage3-final4",
+  "page_count": 25,
+  "final_pdf": "report/People-Этап3.pdf",
+  "final_pdf_sha256": "201c55c2fc22d8fd302ef2cee34a65475c0861265f588d7dec04631b78174187",
+  "render_pdf_sha256": "34ac5093d3d8d2e0f48fc0ace1969ec39b3f0c865bc4306d9682fc265b89aee9",
+  "viewing_method": "view_image(detail=original), each assigned page, no contact sheet substitution",
+  "reviewers": {
+    "root": "pages1–10 delivery; changed9–10 final4, confirmed by root message",
+    "stage3_final_review": "pages11–25 delivery; changed13/25 final3 and20 final4"
+  },
+  "unchanged_page_verification": {
+    "delivery_to_final3_changed_pages": [
+      9,
+      10,
+      13,
+      20,
+      25
+    ],
+    "final3_to_final4_changed_pages": [
+      20
+    ],
+    "verified_by": "root SHA256 comparison; subagent independently repeated11–25 preservation and final3→final4 comparison"
+  },
+  "findings_open": 0,
+  "page11_25_checks": [
+    {
+      "page": 11,
+      "status": "pass",
+      "note": "OPEX table and budget paragraphs fit",
+      "final_png_sha256": "49f7bc9ed472e38fc52ebe2d442d969cebf46e9c209c85b81be61c804ebc64e7"
+    },
+    {
+      "page": 12,
+      "status": "pass",
+      "note": "TCO table and exclusions readable",
+      "final_png_sha256": "73e74a9db60460efb38f73232968a84a3cde9c4d36e4a73eac021ea48949d030"
+    },
+    {
+      "page": 13,
+      "status": "pass",
+      "note": "Flow formulas, totals and cash_share clarification readable",
+      "final_png_sha256": "9be5361ce0981637f43c44b8025ec61ffbde0c601e863c40d164d4a363276f93"
+    },
+    {
+      "page": 14,
+      "status": "pass",
+      "note": "Annual and unit-cost tables complete",
+      "final_png_sha256": "ec21419b273baeb6327d2ad26c2540d7887d7f29b3455c715e30bf9e1a59b389"
+    },
+    {
+      "page": 15,
+      "status": "pass",
+      "note": "Scenarios and thresholds complete",
+      "final_png_sha256": "7dc2eff57947e370e645e407d358e26ed8a5bbe097b85d1a4534b025df63ebef"
+    },
+    {
+      "page": 16,
+      "status": "pass",
+      "note": "Both plots, legends, axes and heatmap values readable",
+      "final_png_sha256": "b19fc6aa189261647fd8a6fefd8f41c4ec4586569a4a885a9dc652d5db98f93c"
+    },
+    {
+      "page": 17,
+      "status": "pass",
+      "note": "AI delta and DORA text complete",
+      "final_png_sha256": "0627c01d9cbbccb006599d22ddb719343f0b5778e0bda11448ac2769f4c6c7ab"
+    },
+    {
+      "page": 18,
+      "status": "pass",
+      "note": "SLI table and NFR clarification complete",
+      "final_png_sha256": "130e27158c540414ae527c03ad209e7e3869b24e1279cdcf8c5ff730155ac593"
+    },
+    {
+      "page": 19,
+      "status": "pass",
+      "note": "Quality thresholds/CI/corpus definitions complete",
+      "final_png_sha256": "96af4206db48b4264461decdb5b2e9274903b6896029cbfe443a14ba659da925"
+    },
+    {
+      "page": 20,
+      "status": "pass",
+      "note": "Operations table: SDD arrow chain wraps at spaces; no split words",
+      "final_png_sha256": "21fafc86e4fd4ac08145f0734cd752637d3642a57d324aee89ae27978103e720"
+    },
+    {
+      "page": 21,
+      "status": "pass",
+      "note": "Optional8-service scope and own horizon complete",
+      "final_png_sha256": "b82a9b76cebd7a4f0eb6361ac8de97baf736e46166d5c907bb02096a6dae299f"
+    },
+    {
+      "page": 22,
+      "status": "pass",
+      "note": "NIST risk mapping, controls and residual limits complete",
+      "final_png_sha256": "3febe411eaa7f0f846b05a7758c9daa0e7b01d04751887b0721d92c1fc6ef3af"
+    },
+    {
+      "page": 23,
+      "status": "pass",
+      "note": "All human gates and investment conditions fit",
+      "final_png_sha256": "1728420a6b40fa68dbe87fe0e8b05db23ef1f4b11e4f3b0edd1f648860e6991b"
+    },
+    {
+      "page": 24,
+      "status": "pass",
+      "note": "AI errors section exactly one page",
+      "final_png_sha256": "0e89bd6321df4a50847b485a3591a56d5069207622e5c15bf7afc15bd631b325"
+    },
+    {
+      "page": 25,
+      "status": "pass",
+      "note": "Bibliography left aligned, no stretched reference IDs; appendix paragraph complete",
+      "final_png_sha256": "33cae9902bfc7d255cabaeb78ba98d42a99e4d56263215db9b7be5defc085446"
+    }
+  ],
+  "final_pdf_normalization": "Root confirmed timestamp removal preserved equal page streams/text",
+  "ai_errors_pages": [
+    24
+  ],
+  "workbook": "Separate agent; no workbook claims in this visual review"
+}

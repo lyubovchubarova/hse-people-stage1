@@ -1,30 +1,19 @@
 digraph G {
- graph [rankdir=TB, bgcolor="white", fontname="Arial", fontsize=14, pad="0.16", nodesep="0.26", ranksep="0.38", splines=polyline, outputorder=edgesfirst, dpi=160, size="6.3,9.0", ratio=compress];
- node [shape=box, style="rounded,filled", color="#1D4D54", fillcolor="#EFF7F7", fontname="Arial", fontsize=12, margin="0.13,0.10", penwidth=1.3];
- edge [fontname="Arial", fontsize=10, color="#53696E", arrowsize=0.65, penwidth=1.15];
-
- graph [ranksep=0.30];
- label="A04. Фактическое хранение People\nРовно три физические таблицы D1";labelloc=t;
- subgraph cluster_d1 {
-  label="D1 · SQLite · внешних ключей нет";color="#91A9AB";fontname="Arial";fontsize=13;style=rounded;
-  members [label="people_members\nPK id\nUNIQUE subject / email\nUNIQUE invitation_hash\nmanager_id — текст"];
-  audit [label="people_audit\nPK id\nactor (имя) · action\ntarget · timestamp"];
-  records [label="people_records\nPK id\nkind · owner_id · department\nversion · data (JSON)",fillcolor="#D9ECEC"];
-  {rank=same;members;audit;}
-  members -> records [style=invis];audit -> records [style=invis];
+ graph [rankdir=TB,bgcolor="white",fontname="Arial",fontsize=17,pad="0.16",nodesep="0.28",ranksep="0.4",splines=polyline,dpi=160,label="A04. Хранение исполняемого People",labelloc=t];
+ node [shape=box,style="rounded,filled",color="#60766a",fillcolor="#f2f6f2",fontname="Arial",fontsize=14,margin="0.15,0.12"];
+ edge [fontname="Arial",fontsize=11,color="#60766a",arrowsize=0.65];
+ subgraph cluster_sql {
+  label="SQLite WAL · десять физических таблиц";fontname="Arial";fontsize=15;color="#aabbb0";style=rounded;
+  identity [label="Участники и доступ\npeople_members\nruntime_accounts\nruntime_sessions"];
+  domain [label="Домен и файловые намерения\npeople_records\npeople_audit\npeople_file_intents",fillcolor="#dfece2"];
+  jobs [label="Агентный контур\nruntime_jobs\nruntime_agent_audit"];
+  meta [label="Настройка и миграции\nruntime_settings\nruntime_migrations"];
+  {rank=same;identity;domain;}
+  {rank=same;jobs;meta;}
+  identity -> jobs [style=invis];domain -> meta [style=invis];
  }
- subgraph cluster_json {
-  label="Внутри data · это не SQL-таблицы";color="#C5CFCE";fontname="Arial";fontsize=12;style=rounded;
-  req [label="kind=request\nЗаявка · участники · поля\nstatus · parent_id"];
-  others [label="Другие kind\nticket\nnotification · onboarding"];
-  nested [label="Массивы внутри заявки\ndocuments[] · approvals[] · history[]\nВерсии и метаданные файлов"];
-  {rank=same;req;others;}
-  req -> nested;
- }
- r2 [label="R2 · исходные байты\nPDF / PNG / JPEG / TXT\nstorage_key → объект\nsha256 и MIME — в JSON",fillcolor="#F2F1FA",color="#70618C"];
- records -> req [label="Содержимое JSON"];
- records -> others [label="Содержимое JSON"];
- nested -> r2 [label="storage_key"];
- r2 -> legend [style=invis];
- legend [shape=note,style=filled,fillcolor="#F7F7F3",color="#A8B1AE",fontsize=10,label="Сплошное — подтверждено кодом исходного People.\nСтрелки показывают хранение, не физические FK.\nАудит записывается отдельной операцией. ID проверяет код.\nD1, R2 и аудит не образуют единую транзакцию."];
+ files [shape=folder,label="Закрытый каталог files\nБайты документов · SHA256\nВыдача через API",fillcolor="#f2f1fa"];
+ domain -> files [label="Намерение записи и восстановление"];
+ legend [shape=note,fillcolor="white",fontsize=11,label="В people_records хранятся JSON-агрегаты домена и дополнения.\nВерсия и аудит изменяются одной SQL-транзакцией.\nФайловая система не входит в эту транзакцию;\nдля неё используется журнал намерений.\nБлоки группируют таблицы по ответственности, не изображают FK."];
+ files -> legend [style=invis];
 }

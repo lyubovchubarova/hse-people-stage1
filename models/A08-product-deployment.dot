@@ -6,7 +6,7 @@ digraph G {
  subgraph cluster_app {
   label="Один экземпляр приложения · Docker / localhost";fontname="Arial";fontsize=15;color="#aabbb0";
   http [label="Node 24 HTTP\nСтатика · API · вход\nOrigin / Host / session / RBAC"];
-  domain [label="Бизнес-ядро\nWorkflow · документы · подписи\nрасходы · импорт · отчёты"];
+  domain [label="Бизнес-ядро\nWorkflow · документы · подписи\nрасходы · импорт · отчёты\nСервисы сотрудника · календарь · курсы"];
   queue [label="Постоянная очередь проверок\n≤2 workers · ≤1 на пользователя\n202 / polling / отмена"];
   worker [label="Дочерний Python-процесс\nHarness · schema · budgets\nproposal без записи состояния"];
   mcp [label="3 MCP stdio-сервера\nrequests / documents / policy\n4 read-only инструмента"];

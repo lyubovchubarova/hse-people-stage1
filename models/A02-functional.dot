@@ -9,7 +9,7 @@ digraph G {
  workflow [label="Процесс P1–P6\nПереходы и возвраты\nВерсия заявки · история"];
  documents [label="Документы и версии\nДва шаблона ДС\nЗагрузка и скачивание"];
  reports [label="Отчёты R1–R3\nЗаявки и согласованный CSV\nДетерминированный резерв"];
- shell [label="Оболочка H1–H3\nПриглашения · профиль\nАдаптация · обращения"];
+ shell [label="Сервисы портала\nПрофиль · приглашения · HR\nУчебные заявки · календарь · курсы"];
  rules [label="Проверка по правилам\nНаличие видов документов\nЧерновик без переходов"];
  signatures [label="Матрица внешних подписей\nПо документу и версии\nРеестр оригиналов и копий", style="rounded,filled", fillcolor="#FCF4E9", color="#A97731"];
  excel [label="Табличный источник\nЗагрузка → проверка → сверка\nРешение владельца данных", style="rounded,filled", fillcolor="#FCF4E9", color="#A97731"];
@@ -23,7 +23,7 @@ digraph G {
  {rank=same; human; audit;}
  ui -> access;
  access -> workflow; access -> documents;
- workflow -> reports; documents -> shell [style=invis];
+ workflow -> reports; access -> shell [label="Отдельные маршруты"]; documents -> shell [style=invis];
  documents -> signatures [style=solid]; reports -> excel [style=solid];
  workflow -> rules;
  documents -> agent [style=solid]; excel -> agent [style=invis];

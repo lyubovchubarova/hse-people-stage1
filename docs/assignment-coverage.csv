@@ -1,22 +1,24 @@
-id,requirement,artifact,status
-S2-01,Информационная архитектура,models/A03-logical-er; docs/report-sections.json,подготовлено; см. фактические протоколы evidence
-S2-02,Функциональная архитектура,models/A02-functional,подготовлено; см. фактические протоколы evidence
-S2-03,Программно-техническая архитектура,models/A08-product-deployment,подготовлено; см. фактические протоколы evidence
-S2-04,Обоснование эффективности/варианты,docs/adr; docs/prior-art.md; report sections5/10,подготовлено; см. фактические протоколы evidence
-S2-05,Примеры UI,apps/portal/app; ui/,подготовлено; см. фактические протоколы evidence
-S2-06,MCP серверы/контракты,prototype/mcp_server.py; contracts/mcp-manifest.json,подготовлено; см. фактические протоколы evidence
-S2-07,N×M→N+M,models/A06-mcp-topology,подготовлено; см. фактические протоколы evidence
-S2-08,Работающий агентный фрагмент,prototype/bridge.py; apps/portal/runtime/jobs.mjs,подготовлено; см. фактические протоколы evidence
-S2-09,Контроль формата/allow-list,prototype/engine/schema.py; harness.py,подготовлено; см. фактические протоколы evidence
-S2-10,Sandbox/budgets,prototype/engine/model.py; Dockerfile; compose.yaml,подготовлено; см. фактические протоколы evidence
-S2-11,Human-confirm UI,apps/portal/app/AgentPanel.tsx; ui/human-confirm.png,подготовлено; см. фактические протоколы evidence
-S2-12,Логи вызовов,evidence/live-*.json; runtime_agent_audit,подготовлено; см. фактические протоколы evidence
-S2-13,Классическое vs агент,report sections10/10.1; evidence/live-*.json,подготовлено; см. фактические протоколы evidence
-S2-14,Threat model,docs/threat-model.csv; research/security-review.md,подготовлено; см. фактические протоколы evidence
-S2-15,Zero trust agent/tool/data,scoped snapshots; MCP schemas; server auth,подготовлено; см. фактические протоколы evidence
-S2-16,Журнал реализации,docs/sdd-journal.csv,подготовлено; см. фактические протоколы evidence
-S2-17,Демо/защита,docs/demo.md,подготовлено; см. фактические протоколы evidence
-X-01,Git/SSOT/трассируемость,baseline/; docs/traceability.csv; single Git repo,подготовлено; см. фактические протоколы evidence
-X-02,Анализ ошибок ИИ,report section13,подготовлено; см. фактические протоколы evidence
-X-03,Сохранение кейса11,domain-correctness tests; baseline/stage1-requirements.json,подготовлено; см. фактические протоколы evidence
-G2,Демо и защита преподавателю,docs/demo.md,pending: решение преподавателя не получено
+id,requirement,report_section,artifact,verification,status,limitation
+S2-01,Информационная архитектура,3–3.4,models/A03-logical-er; models/A04-current-physical; models/A09-workplace-data,A03 logical ER; A04 ten-table runtime; A09 supplemental JSON aggregates,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-02,Функциональная архитектура,2–2.3,models/A02-functional,A02; docs/employee-services.md; ADR-08,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-03,Программно-техническая архитектура,4–4.1; 11,models/A08-product-deployment,A08; Dockerfile; compose.yaml; runtime/index.mjs,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-04,Обоснование эффективности/варианты,5; 10–10.1,docs/adr; docs/prior-art.md; report sections5/10; docs/adr/ADR-08.md,ADR-01; ADR-07; ADR-08; docs/prior-art.md; criteria and limitations,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-05,Примеры UI,8–8.5,apps/portal/app; ui/,ui/; evidence/workplace-browser-validation.json,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-06,MCP серверы/контракты,6–6.1,prototype/mcp_server.py; contracts/mcp-manifest.json,contracts/mcp-manifest.json: 3 servers / 4 tools; actual live trace,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-07,N×M→N+M,6,models/A06-mcp-topology,Illustrative 3x3=9 vs 3+3=6; actual 1x3 has no arithmetic saving,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-08,Работающий агентный фрагмент,7; 10.1,prototype/bridge.py; apps/portal/runtime/jobs.mjs,evidence/product-live-model.json: mode=agent and 4 calls,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-09,Контроль формата/allow-list,6.1; 7.1,prototype/engine/schema.py; prototype/engine/harness.py,schema and scope negative tests in prototype/tests,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-10,Sandbox/budgets,7.1; 11,prototype/engine/model.py; Dockerfile; compose.yaml,model adapter read-only flags; budgets; process/container limits,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-11,Human-confirm UI,8.1,apps/portal/app/AgentPanel.tsx; ui/human-confirm.png,ui/human-confirm.png; product live confirmation tests,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-12,Логи вызовов,8.2,evidence/live-*.json; runtime_agent_audit,runtime_agent_audit; ui/decision-audit.png; actual tool calls,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-13,Классическое vs агент,10–10.1,report sections10/10.1; evidence/live-*.json,P5/P6 rules vs real agent runs; no claimed measured labor saving,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-14,Threat model,9–9.1,docs/threat-model.csv; research/security-review.md,docs/threat-model.csv T01–T17; negative tests and residual risks,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-15,Zero trust agent/tool/data,6.1; 7.1; 9,prototype/engine/fixtures.py; prototype/mcp_server.py; apps/portal/runtime/auth.mjs,Explicit agent-tool and agent-data zero trust paragraph; server ACL/snapshots,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-16,Журнал реализации,12,docs/sdd-journal.csv,"docs/sdd-journal.csv explicit gate/status per row, including supplement/report",Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+S2-17,Демо/защита,8; 12,docs/demo.md,docs/demo.md; working UI and recorded runs; teacher defense pending,Подготовлено и проверено для учебного прототипа,Решение преподавателя не получено
+X-01,Git/SSOT/трассируемость,12–12.1,baseline/; docs/traceability.csv; single Git repo,Unified Git repository; frozen stage1 requirements; docs/traceability.csv,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+X-02,Анализ ошибок ИИ,13,report section13,One-page engineering analysis of errors and compromises in report,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+X-03,Сохранение кейса11,1; 2; 12.1,apps/portal/tests/domain-correctness.test.mjs; baseline/stage1-requirements.json,P1–P6 and E01–E15 preserved; supplement is separately identified,Подготовлено и проверено для учебного прототипа,Не является промышленной или преподавательской приёмкой
+G2,Демо и защита преподавателю,12,docs/demo.md,No teacher decision is recorded; technical checks do not replace defense,pending,Решение преподавателя не получено
+X-04,Журнал действий ИИ и фактические human-gates,12,docs/sdd-journal.csv,Пользовательское разрешение отделено от G1/G2; статусы преподавательской приёмки pending,Подготовлено,Преподавательские gates не пройдены
+SUP-01,Дополнение для полноты личного кабинета,2.3; 3.4; 8.4–8.5; 9.1,docs/employee-services.md; contracts/employee-services-api.md; ADR-08,Восемь учебных сервисов без 1:1; 16 дополнительных Node-тестов,Реализовано в учебном приложении,Не заменяет предметную область кейса 11 и агентный фрагмент

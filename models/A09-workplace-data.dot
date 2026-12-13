@@ -1,0 +1,19 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",fontname="Arial",fontsize=16,pad="0.18",nodesep="0.32",ranksep="0.48",splines=polyline,dpi=160,label="A09. Данные дополнительных сервисов",labelloc=t];
+ node [shape=box,style="rounded,filled",color="#60766a",fillcolor="#f2f6f2",fontname="Arial",fontsize=12,margin="0.15,0.12"];
+ edge [fontname="Arial",fontsize=10,color="#60766a",arrowsize=0.65];
+ member [label="Участник people_members\nАвтор · руководитель · HR\nПодразделение"];
+ request [label="employee_service\nТип · статус · версия\nАвтор · согласующие · история",fillcolor="#dfece2"];
+ asset [label="workplace_asset\nТип · статус · версия\nВладелец · основание выдачи"];
+ course [label="workplace_course\nКаталог · стоимость примера\nУроки · дата занятия"];
+ enrollment [label="workplace_enrollment\nСотрудник · курс · версия\nУроки · прогресс"];
+ {rank=same;request;asset;}
+ {rank=same;course;enrollment;}
+ member -> request [label="1:N"];
+ member -> enrollment [label="1:N"];
+ request -> asset [label="Выдача / возврат"];
+ request -> course [label="Заявка на обучение"];
+ course -> enrollment [label="1:N"];
+ legend [shape=note,fillcolor="white",fontsize=10,label="Четыре kind в существующей people_records.\nСвязи и версии проверяет сервер, это не физические FK.\nКалендарь и учебный баланс вычисляются из записей.\nИзменение, аудит и уведомления входят в одну транзакцию."];
+ course -> legend [style=invis];enrollment -> legend [style=invis];
+}

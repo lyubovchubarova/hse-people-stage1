@@ -1,13 +1,15 @@
-step,action,artifact,evidence_or_gate
-01,"Сверка задания, кейса и исходного People",research/requirements-audit.md,первичные PDF и код
-02,Проектирование архитектуры/MCP,models/; docs/adr/,G2 pending
-03,Изолированный agent harness,prototype/,RED→GREEN logs; реальные live experiments
-04,Независимая проверка защит,research/security-review.md,SR01–05 исправлены; относится к isolated harness
-05,Расширение до исполняемого приложения,apps/portal/,спека product-demo-design; пользователь запросил код и обвязку
-06,Аутентификация/хранение/очередь,apps/portal/runtime/,runtime test logs
-07,Уточнение доменных требований,apps/portal/server/,domain tests; baseline неизменен
-08,Браузерные проверки,ui/,вход/роли/confirm/history/mobile
-09,Контейнер/backup/CI,Dockerfile; scripts/; .github/,проверки сохраняются в evidence
-G1,Рецензия спецификации,stage1/ в общем репозитории,pending
-G2,Демо прототипа и защита архитектуры,docs/demo.md,pending
-10,Публикация общего репозитория и проверка CI,apps/portal + stage1 + report,evidence/ci-validation.json: tests/build/container/auth/bridge success; первый этап сохранён
+step,action,artifact,evidence,human_gate,gate_status,authorization
+01,"Сверка задания, кейса и исходного People",research/requirements-audit.md,первичные PDF и код,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+02,Проектирование архитектуры/MCP,models/; docs/adr/,G2 pending,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+03,Изолированный agent harness,prototype/,RED→GREEN logs; реальные live experiments,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+04,Независимая проверка защит,research/security-review.md,SR01–05 исправлены; относится к isolated harness,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+05,Расширение до исполняемого приложения,apps/portal/,спека product-demo-design; пользователь запросил код и обвязку,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+06,Аутентификация/хранение/очередь,apps/portal/runtime/,runtime test logs,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+07,Уточнение доменных требований,apps/portal/server/,domain tests; baseline неизменен,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+08,Браузерные проверки,ui/,вход/роли/confirm/history/mobile,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+09,Контейнер/backup/CI,Dockerfile; scripts/; .github/,проверки сохраняются в evidence,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+G1,Рецензия спецификации,stage1/ в общем репозитории,pending,G1,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+G2,Демо прототипа и защита архитектуры,docs/demo.md,pending,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+10,Публикация общего репозитория и проверка CI,apps/portal + stage1 + report,evidence/ci-validation.json: tests/build/container/auth/bridge success; первый этап сохранён,G2,pending,Запрошено пользователем; преподавательская приёмка не подтверждена
+11,Реализация восьми дополнительных учебных сервисов без 1:1,apps/portal/app/workplace; server/employee-services.mjs; docs/employee-services.md,evidence/workplace-validation.json; research/workplace-review.md,G2,pending,Состав дополнения утверждён пользователем; преподавательская приёмка не подтверждена
+12,"Обновление отчёта, схем, реестра угроз и проверки покрытия",docs/report-sections.json; models; report; docs/assignment-coverage.csv,research/stage2-report-audit.md; evidence/report-refresh-validation.json,G2,pending,Обновление запрошено пользователем; просмотр итогового отчёта и решение преподавателя не подменяются проверками

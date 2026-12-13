@@ -1,0 +1,392 @@
+{
+  "status": "pass",
+  "required_files": 32,
+  "ears": 15,
+  "mcp_servers": 3,
+  "mcp_tools": 4,
+  "node_tests": 85,
+  "python_tests": 46,
+  "backup_tests": 3,
+  "formal_eval_cases": 20,
+  "product_live_calls": 4,
+  "report_pages": 35,
+  "report_sections": 33,
+  "coverage_rows": 23,
+  "threats": 17,
+  "reports_without_preparation_dates": [
+    "People-Этап1.pdf",
+    "People-Этап2.pdf",
+    "People-Этап1.docx",
+    "People-Этап2.docx"
+  ],
+  "scope": "Stage2 report and architecture artifacts refreshed to unchanged application code; eight services are supplemental",
+  "application_commit": "61123bf539bf52f8a1e61c7e0bee22c1120956dc",
+  "application_ci": "https://github.com/lyubovchubarova/hse-people-stage1/actions/runs/49125460574",
+  "application_code_changed": false,
+  "visual_review": {
+    "all_pages_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "root_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "independent_reviewer_pages": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "last_changed_pages_rechecked": [
+      7,
+      29
+    ],
+    "unresolved_layout_issues": [],
+    "page_images": [
+      {
+        "page": 1,
+        "sha256": "cf187bdf9957cf248b950c7272bd2f96a27ddd057aa29ea68f9738b9931c666a",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 2,
+        "sha256": "120839e5becb8ea58ed07e5d38638d5f88e53ef2ab4118f0b45aaa886a0fcdb7",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 3,
+        "sha256": "c517ecc97cb4502f25e12442b5bcb828e1e7520de246805aacdeb74b7c9c5561",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 4,
+        "sha256": "ad4f0a065bd589511cbba38b9654fa3be7e62c08358b0b52c17b384cdbd9299c",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 5,
+        "sha256": "02ac3935e664f770e3970636c4f7ba0229a15dcccda2fd1e25266ebcf15ac01e",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 6,
+        "sha256": "86ba68f6026a17ab82da7dd4952754763e5ff5484f21af38f4936a7106431a27",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 7,
+        "sha256": "ebc85b1cefd93778b78a9e69ee2bfd317f21f4c0958accc1fb92afe522017bd1",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 8,
+        "sha256": "b4f05d7e20ff03039b8683edd052f60379b3b3bd148b229363960488e52383da",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 9,
+        "sha256": "30cadda7459a2168121b2e732ecce7c2e7ea4487221ddb17bd53fe6d923ae08b",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 10,
+        "sha256": "aacefd0f8d66a6221ee033047a0045c03fd4f015c3e44fce3dd143bc582a8608",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 11,
+        "sha256": "6ba716527849975e53aeeb9353957733d5fc81ee908d7af83e8d409a6e18c840",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 12,
+        "sha256": "47006e41b40d7789ab5de40d1210aa1b494af20a38b7fa6c95ef1720876d8ae2",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 13,
+        "sha256": "b78220f22c2309e10273ce7e0767b2fc8b597580eed50317104d1a0ffcb34de8",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 14,
+        "sha256": "6eb8d23b9ec3814074d7f651ab2e568fb9502591537ca4469b2d3bcf45faf1e0",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 15,
+        "sha256": "a521d590fc6b432ba9e0a4b087599174d052f961b2f062ab4abe1f1589c10b9a",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 16,
+        "sha256": "649e779091055841ee7b786d391a5e0762e459934e5a5891aa4dd6b0a86ebf6d",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 17,
+        "sha256": "d8154d1109f9be9e079100588a978ac7d813d72421fcafb091750e70b24ee37c",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 18,
+        "sha256": "582e7311d63ba8c588bfa74cbcf662158888981d718df5464c0239d3068866b8",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 19,
+        "sha256": "b12ca8509d986e1e4d90d5b6162b3bdbf7b43e9789d0fc4eec3d7ff1b579b2cb",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 20,
+        "sha256": "d6df743457677dc09d949acd6f0abc7b3efa2e33569576b4b76880409d8a0e70",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 21,
+        "sha256": "a97e3ef1f7142744eed851a4cce736399eb42647f93109ddd4309eb26e02276d",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 22,
+        "sha256": "024501afb4434df8309da1c1ac79c9334433a981be487ac1022bc6a9d8056b48",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 23,
+        "sha256": "10c5ad0587992ebe949d08526dc63f2f79d6bdf2ae5a39138ea729458346121a",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 24,
+        "sha256": "ee0f154f0e97501c21ca501c66984eaef41a5de26648ec6ce9c296940ed0b4d2",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 25,
+        "sha256": "19f16796ab280142c5d6234c35bc886ff6f6f85b9ec287d651a37d21e3824372",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 26,
+        "sha256": "b0b4f63b72d625b777a88827a32ce4a728dde19eda5f30a0dfdf50b37a5b14c9",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 27,
+        "sha256": "52b4c3379c04cc2e9dea7f133aeb9c3aa51bb147c193392c6d2746b3b4ee611e",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 28,
+        "sha256": "87e0831223cdaddf5b44fbc5f5836f3f0a8bb36f84874c4f61779859435b0a10",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 29,
+        "sha256": "5f419b6aca6dc5f7c87263f2e569f7140483a11dd4ac5906bc995126f8a556b0",
+        "status": "pass",
+        "reviewed_by": "root"
+      },
+      {
+        "page": 30,
+        "sha256": "17cd48e7152aeca3a2e81f60fa7720be0d071ef1e7233d4fb647f3ad9c491645",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 31,
+        "sha256": "afcc6c8c8ba64bc6d3dda8a035a29a45872934dabde531b6b2dd6c109175cb57",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 32,
+        "sha256": "b261b6ddcb9afea03092cb50ed0be32cc7c3079ca70a1a8acf4582240e8924de",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 33,
+        "sha256": "97a4737ef15a1060d1f0816934f9ea8460a468650e53ca0c203f02340bdccb2e",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 34,
+        "sha256": "b59d93641e913843e12799c7445bf6f3146604ce5103140c0d149571ef95394a",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      },
+      {
+        "page": 35,
+        "sha256": "502329a19058febcfa37d8b411d164f043f79222a55b0b5fb3b1bb957d35d1e4",
+        "status": "pass",
+        "reviewed_by": "independent_reviewer"
+      }
+    ]
+  },
+  "protected_stage1_baseline_files_unchanged": 55,
+  "teacher_gates": {
+    "G1": "pending",
+    "G2": "pending"
+  },
+  "lms_changed": false,
+  "files": {
+    "report/People-Этап2.docx": {
+      "bytes": 2052878,
+      "sha256": "0a9ba20dad010e83ebf6a6816c4bb6f0436ffa61f5cc6fc375ce8ecc32391f15"
+    },
+    "report/People-Этап1.docx": {
+      "bytes": 271027,
+      "sha256": "913e60bee1ab7f98c18ed2d32863e456379fd0dac4b9390dbfaec3e23726e8d7"
+    },
+    "report/People-Этап2.pdf": {
+      "bytes": 2281935,
+      "sha256": "1c09c2f3c9172e1d817a0b9047bb55efa330b41dc45e09d230f10586c9c2b770"
+    },
+    "report/People-Этап1.pdf": {
+      "bytes": 772282,
+      "sha256": "466058199213c70ff879d87a69182c13c5d6fda3eca7a7e21cf09e78a698c48d"
+    }
+  },
+  "model_renders": {
+    "A01-context": {
+      "width_px": 1009,
+      "height_px": 1319,
+      "sha256": "a8527c9258f3a2d08f305a6aef51c52a9592fa3359e52a59f9a83ca913b71f80"
+    },
+    "A02-functional": {
+      "width_px": 1009,
+      "height_px": 1282,
+      "sha256": "f4f9ac05ac21104ebead9ef189faddff63683b0256c7e4e55125f691f911ae2f"
+    },
+    "A03-logical-er": {
+      "width_px": 1009,
+      "height_px": 1196,
+      "sha256": "6d7f089ff791a1dbfc4a832d0d8a309df5f6053249aa067bada7681a3addcf84"
+    },
+    "A04-current-physical": {
+      "width_px": 1607,
+      "height_px": 884,
+      "sha256": "fbc2d928298028b14269beb664bce683a2432bce85e941aa20fc649bec2e4c36"
+    },
+    "A05-target-deployment": {
+      "width_px": 913,
+      "height_px": 1440,
+      "sha256": "11b86caece200c8ac7aa735e070413180e95727779d83abb67c65c1668af362a"
+    },
+    "A06-mcp-topology": {
+      "width_px": 830,
+      "height_px": 1295,
+      "sha256": "bd3d93f82ac1bb0cf5dd7c45a1a95adfe6c3c5213cf2db3eb9e3de8b43bdb76a"
+    },
+    "A07-agent-flow": {
+      "width_px": 1008,
+      "height_px": 1440,
+      "sha256": "fa5d0c8bb585f92c6074d18b45acedab9aa703cb91fe2e70b9e4d98d11d0194f"
+    },
+    "A08-product-deployment": {
+      "width_px": 1324,
+      "height_px": 873,
+      "sha256": "49000e7953696d5a917af3c3aa9a5c4da5177a9285fabeefbbf9f9b70c833aa0"
+    },
+    "A09-workplace-data": {
+      "width_px": 1300,
+      "height_px": 958,
+      "sha256": "1e5c97f2957c187f529aa96f40903f27f682cbcf60dd96dec4bc823b11781c69"
+    }
+  }
+}

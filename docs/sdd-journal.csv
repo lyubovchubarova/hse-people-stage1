@@ -10,3 +10,4 @@ step,action,artifact,evidence_or_gate
 09,Контейнер/backup/CI,Dockerfile; scripts/; .github/,проверки сохраняются в evidence
 G1,Рецензия спецификации,stage1/ в общем репозитории,pending
 G2,Демо прототипа и защита архитектуры,docs/demo.md,pending
+10,Публикация общего репозитория и проверка CI,apps/portal + stage1 + report,evidence/ci-validation.json: tests/build/container/auth/bridge success; первый этап сохранён

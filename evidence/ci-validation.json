@@ -1,0 +1,80 @@
+{
+  "source_commit": "08a13ac203a1eee682aeb664fef6daa274711cf3",
+  "url": "https://github.com/lyubovchubarova/hse-people-stage1/actions/runs/49109966470",
+  "conclusion": "success",
+  "verification": "GitHub public REST workflow run and job steps",
+  "jobs": [
+    {
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run format:check && npm test && npm run typecheck && npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run PYTHONPATH=prototype python -m unittest discover -s prototype/tests -v",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python prototype/eval/run_rules.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose config --quiet && docker compose up --build -d",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/container_smoke.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose logs --no-color && docker compose down",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "container_verified_on": "GitHub Actions ubuntu-latest; not local Docker"
+}

@@ -2,5 +2,6 @@
   "status": "not_completed",
   "reason": "Official public Node/Python image pulls stalled for more than22minutes; task-owned pull clients stopped. No local container build claimed. CI performs separate real build/start/auth/bridge smoke.",
   "user_docker_config_modified": false,
-  "compose_config": "validated with standalone docker-compose; Docker CLI compose plugin is not configured on this machine"
+  "compose_config": "validated with standalone docker-compose; Docker CLI compose plugin is not configured on this machine",
+  "remote_container_validation": "GitHub Actions success; see ci-validation.json"
 }

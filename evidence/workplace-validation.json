@@ -1,0 +1,32 @@
+{
+  "scope": "eight synthetic employee services; 1:1 excluded",
+  "node": {
+    "passed": 85,
+    "failed": 0,
+    "log": "workplace-node-final.txt"
+  },
+  "python": {
+    "passed": 46,
+    "failed": 0,
+    "log": "workplace-python-final.txt"
+  },
+  "backup": {
+    "passed": 3,
+    "failed": 0,
+    "log": "workplace-backup-final.txt"
+  },
+  "formal_rules": {
+    "passed": 20,
+    "total": 20,
+    "real_model_quality_measured": false,
+    "log": "workplace-rules-final.txt"
+  },
+  "format_check": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "browser": "workplace-browser-validation.json",
+  "preserved_artifacts": "workplace-preservation.json",
+  "review": "../research/workplace-review.md",
+  "ci_workflow": "https://github.com/lyubovchubarova/hse-people-stage1/actions/workflows/ci.yml",
+  "lms_submission": "not performed"
+}

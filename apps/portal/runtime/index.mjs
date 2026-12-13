@@ -9,6 +9,8 @@ import { authService, RuntimeError, need } from "./auth.mjs";
 import { JobQueue } from "./jobs.mjs";
 import { handleApi } from "../server/portal.mjs";
 import { reconcileFileIntents } from "../server/files.mjs";
+import { employeeServices } from "../server/employee-services.mjs";
+import { seedWorkplace } from "../server/workplace-seed.mjs";
 export { seedDemo, initAdmin, DEMO_PASSWORD } from "./seed.mjs";
 export { openDatabase } from "./database.mjs";
 const MIME = {
@@ -53,6 +55,8 @@ export async function startServer({
   );
   const db = openDatabase(dataDir),
     bucket = fileBucket(dataDir);
+  seedWorkplace(db);
+  const workplace = employeeServices(db);
   let recovery;
   try {
     recovery = await reconcileFileIntents(db, bucket);
@@ -236,6 +240,27 @@ export async function startServer({
           403,
           "В standalone режиме используйте вход в собственную учётную запись",
         );
+      if (path === "/api/workplace" || path.startsWith("/api/workplace/")) {
+        const result = workplace.handle(
+          actor,
+          path,
+          req.method,
+          body,
+          parsed.searchParams,
+        );
+        if (result.bytes) {
+          res.writeHead(200, {
+            "Content-Type": "application/pdf",
+            "Content-Length": result.bytes.length,
+            "Content-Disposition":
+              'attachment; filename="' + result.filename + '"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+          });
+          return res.end(result.bytes);
+        }
+        return json(result.status || 200, result.data);
+      }
       let match = path.match(/^\/api\/requests\/([^/]+)\/agent-reviews$/);
       if (match) {
         const id = decodeURIComponent(match[1]);
@@ -296,10 +321,23 @@ export async function startServer({
         ...(mutation ? { body: raw } : {}),
       });
       const result = await handleApi(request, db, bucket);
-      const bytes = Buffer.from(await result.arrayBuffer());
+      let bytes;
+      if (path === "/api/state" && result.ok) {
+        const state = await result.json();
+        state.workplace_tasks = workplace.tasks(actor).map((r) => ({
+          id: r.id,
+          request_id: r.id,
+          title: r.employee_name + " · " + r.kind_label,
+          status_label: r.status_label,
+          action_label: r.actions[0].label,
+          href: "/workplace/" + r.id,
+        }));
+        bytes = Buffer.from(JSON.stringify(state));
+      } else bytes = Buffer.from(await result.arrayBuffer());
       const outgoing = {};
       for (const [key, value] of result.headers)
         if (key !== "set-cookie") outgoing[key] = value;
+      outgoing["Content-Length"] = bytes.length;
       outgoing["X-Content-Type-Options"] = "nosniff";
       outgoing["Cache-Control"] = "no-store";
       res.writeHead(result.status, outgoing);

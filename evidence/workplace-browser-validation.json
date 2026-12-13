@@ -1,0 +1,66 @@
+{
+  "environment": "local synthetic demo at http://127.0.0.1:8790",
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "vacation": {
+    "request_id": "WS-41f85f40-47f2-4947-a1ca-5b871e2d0a8c",
+    "start": "2026-12-21",
+    "end": "2026-12-22",
+    "flow": [
+      "employee creates",
+      "assigned manager approves",
+      "assigned HR approves"
+    ],
+    "final_status": "approved",
+    "version": 3,
+    "available_days": 26,
+    "used_days": 2,
+    "reserved_days": 0,
+    "calendar_event_visible": true
+  },
+  "calendar": {
+    "personal_month_checked": true,
+    "team_week_checked": true,
+    "mobile_root_width": 390,
+    "mobile_viewport_width": 390
+  },
+  "learning": {
+    "course_id": "COURSE-SECURITY",
+    "self_enrolled": true,
+    "completed_lessons": 2,
+    "total_lessons": 2,
+    "completed_after_server_restart": true
+  },
+  "certificate": {
+    "request_id": "WS-07457552-a819-444c-ba5c-b2ac1e9b19d0",
+    "flow": [
+      "employee orders",
+      "HR starts preparation",
+      "HR marks ready"
+    ],
+    "browser_downloaded": true,
+    "pdf_pages": 1,
+    "pypdf_text_checked": true,
+    "rendered_actual_and_long_input_visually_checked": true,
+    "marked_demo": true
+  },
+  "mobile_services": {
+    "root_width": 390,
+    "body_width": 390,
+    "viewport_width": 390,
+    "fix": "positioned scroll container contains visually hidden table labels"
+  },
+  "screenshots": [
+    "ui/workplace-services.png",
+    "ui/workplace-calendar.png",
+    "ui/workplace-mobile.png"
+  ],
+  "reports_changed": false,
+  "lms_changed": false
+}

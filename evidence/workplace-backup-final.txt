@@ -1,0 +1,8 @@
+test_backup_and_restored_data_remain_private_under_permissive_umask (test_backup.BackupTests.test_backup_and_restored_data_remain_private_under_permissive_umask) ... ok
+test_backup_captures_wal_and_binary_and_restores_without_overwrite (test_backup.BackupTests.test_backup_captures_wal_and_binary_and_restores_without_overwrite) ... ok
+test_corruption_and_path_traversal_rejected_without_writing_destination (test_backup.BackupTests.test_corruption_and_path_traversal_rejected_without_writing_destination) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+OK

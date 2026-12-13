@@ -1,0 +1,1 @@
+{"dataset": "people-synthetic-author-v1", "kind": "formal-rules-and-scope-only", "passed": 20, "total": 20, "duration_seconds": 0.419, "human_review": "pending", "real_model_quality_measured": false}

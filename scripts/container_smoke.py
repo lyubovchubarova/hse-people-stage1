@@ -41,6 +41,17 @@ status, login = request(
 status, state = request("/api/state")
 assert status == 200 and state.get("user"), state
 print("authenticated_state", status, state["user"]["role"])
+status, workplace = request("/api/workplace")
+assert status == 200 and workplace["environment"] == "synthetic-demo"
+assert len(workplace["kinds"]) == 8 and len(workplace["courses"]) == 3
+_, employee_session = request("/api/auth/session")
+status, enrolled = request(
+    "/api/workplace/courses/COURSE-SECURITY/enroll",
+    {},
+    employee_session["csrf_token"],
+)
+assert status in [200, 201] and enrolled["enrollment"]["employee_id"] == "emp-1"
+print("container_workplace", "eight_kinds", "three_courses", "enrollment_saved")
 # Verify the container's actual Python/MCP bridge and honest no-provider fallback.
 status, current = request("/api/auth/session")
 request("/api/auth/logout", {}, current["csrf_token"])

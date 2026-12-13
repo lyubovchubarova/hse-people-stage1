@@ -19,6 +19,8 @@ import {
   ChevronRight,
   CircleCheck,
   ClipboardList,
+  CalendarDays,
+  GraduationCap,
   Copy,
   FileText,
   FolderOpen,
@@ -38,6 +40,7 @@ import {
 } from "lucide-react";
 import Login from "./Login";
 import AgentPanel from "./AgentPanel";
+import EmployeeServices from "./Workplace";
 // The server is the authority for membership, scoped records and available actions.
 // API records have heterogeneous, versioned domain fields. Validate writes on the server.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -623,7 +626,9 @@ export default function People() {
         ["home", "Мой кабинет", LayoutGrid],
         ["tasks", "Мои задачи", ClipboardList],
         ["relocation", "Релокация", BriefcaseBusiness],
-        ["services", "HR-сервисы", HelpCircle],
+        ["workplace", "Сервисы", HelpCircle],
+        ["calendar", "Календарь", CalendarDays],
+        ["learning", "Обучение", GraduationCap],
       ],
     },
     {
@@ -676,9 +681,15 @@ export default function People() {
                   >
                     <I size={18} />
                     <span>{label as string}</span>
-                    {id === "tasks" && state.tasks.length > 0 && (
-                      <b>{state.tasks.length}</b>
-                    )}
+                    {id === "tasks" &&
+                      state.tasks.length +
+                        (state.workplace_tasks?.length || 0) >
+                        0 && (
+                        <b>
+                          {state.tasks.length +
+                            (state.workplace_tasks?.length || 0)}
+                        </b>
+                      )}
                     {id === "notifications" && unread > 0 && (
                       <i className="nav-dot" />
                     )}
@@ -723,7 +734,8 @@ export default function People() {
             <strong>
               {(nav
                 .flatMap((g) => g.items)
-                .find((i) => i[0] === active)?.[1] as string) || "Релокация"}
+                .find((i) => i[0] === active)?.[1] as string) ||
+                (active === "services" ? "Обращения в HR" : "Релокация")}
             </strong>
           </div>
           <form
@@ -738,6 +750,8 @@ export default function People() {
                   "tasks",
                   "documents",
                   "services",
+                  "workplace",
+                  "learning",
                 ].includes(active)
               ) {
                 pendingSearch.current = query;
@@ -810,6 +824,18 @@ export default function People() {
             />
           )}
           {active === "new" && <NewRequest {...context} />}
+          {["workplace", "calendar", "learning"].includes(active) && (
+            <EmployeeServices
+              key={route}
+              mode={active as "workplace" | "calendar" | "learning"}
+              route={route}
+              api={api}
+              refresh={refresh}
+              notify={notify}
+              query={query}
+              users={state.users}
+            />
+          )}
           {active === "services" && (
             <Services {...context} selectedId={route.split("/")[1]} />
           )}
@@ -828,6 +854,9 @@ export default function People() {
             "request",
             "new",
             "services",
+            "workplace",
+            "calendar",
+            "learning",
             "employees",
             "documents",
             "profile",
@@ -842,7 +871,7 @@ export default function People() {
         </main>
         <footer className="workspace-footer">
           <span>people</span>
-          <a href="#services">Связаться с HR</a>
+          <a href="#workplace">Сервисы сотрудника</a>
         </footer>
       </div>
       {toast && (
@@ -1094,6 +1123,26 @@ function Queue({
           </a>
         )}
       </Head>
+      {page !== "relocation" && (state.workplace_tasks || []).length > 0 && (
+        <section
+          className="workplace-task-bridge"
+          aria-label="Задачи по сервисам сотрудника"
+        >
+          <h2>Сервисы сотрудника · требуют действия</h2>
+          {(state.workplace_tasks || []).map((task: Row) => (
+            <a
+              key={task.id}
+              href={localHref(task.href || "/workplace/" + task.request_id)}
+            >
+              <div>
+                <strong>{task.title}</strong>
+                <small>{task.employee_name || task.status_label}</small>
+              </div>
+              <ArrowRight size={17} />
+            </a>
+          ))}
+        </section>
+      )}
       <div className={page === "home" ? "home-grid" : ""}>
         <div className="queue-main">
           <div className="tabs" role="tablist" aria-label="Очередь заявок">
@@ -2208,8 +2257,12 @@ function Services({
   };
   return (
     <>
+      <a className="back-link" href="#workplace">
+        <ArrowLeft size={15} />
+        Сервисы сотрудника
+      </a>
       <Head
-        title="HR-сервисы"
+        title="Обращения в HR"
         description={
           canManage
             ? "Обращения сотрудников вашего подразделения"

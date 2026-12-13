@@ -241,8 +241,8 @@
     },
     {
       "path": "stage3/verification/math-review.json",
-      "sha256": "2ddd1e9ce086d5161ec6065b9b50b4b2856c72f6831754acc3d247d7e8869225",
-      "bytes": 19483
+      "sha256": "ce3d3dbfb7bc9f4aa824b7b031eb0d48ea9ccee3ee06fefecd9ac20bb9db5d25",
+      "bytes": 19806
     },
     {
       "path": "stage3/verification/math-review.md",

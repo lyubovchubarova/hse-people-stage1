@@ -5,7 +5,7 @@
     "results.json": "e874c08e28033d9dcfe5e4d02c19f95a831d8903c2c84d3366dc67d380687879",
     "optional-workplace.json": "e0b50a7eb2f18b66c81c1a78be080073079b308df82f9157b9949a639d99aa94",
     "calculate.py": "71f003cdb6a40627269dfde631c5c87b11ad38735b54e8d9414b36d1bb2efeca",
-    "test_model.py": "8f2470f3d80491372ab9f1bedee1a388e6c88258d798300bf31a0359c021db03"
+    "test_model.py": "d7a2ed2cddea8d38a9cc57c2a06c0b0d6356f968accdf093ab21709922b5b62b"
   },
   "check_count": 3480,
   "maximum_absolute_difference": 3.725290298461914e-09,
@@ -588,5 +588,10 @@
   "optional_workplace_metadata_update": {
     "change": "metadata-only: added explicit separate horizon; numerical fields unchanged",
     "arithmetic_recheck": "passed: 691200 / 794880 / 19600 / 627200 / 1422080 RUB"
+  },
+  "post_review_test_formatting": {
+    "change": "Black formatting of boundary test source; financial model and numbers unchanged",
+    "validation": "root reran all8 boundary tests successfully after formatting",
+    "scope": "independent3480-comparison result unchanged; this note updates test-script snapshot only"
   }
 }

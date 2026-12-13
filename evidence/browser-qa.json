@@ -1,0 +1,72 @@
+{
+  "origin": "http://127.0.0.1:8790",
+  "scenarios": [
+    {
+      "name": "coordinator-password-login",
+      "status": "pass"
+    },
+    {
+      "name": "rules-job-queued-to-proposal",
+      "status": "pass"
+    },
+    {
+      "name": "human-edited-comment-confirm",
+      "status": "pass"
+    },
+    {
+      "name": "published-text-in-history",
+      "status": "pass"
+    },
+    {
+      "name": "business-status-unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "employee-own-requests",
+      "status": "pass"
+    },
+    {
+      "name": "admin-no-implicit-relocation-access",
+      "status": "pass"
+    },
+    {
+      "name": "mobile-390-layout",
+      "status": "pass"
+    },
+    {
+      "name": "logout-relogin-role-separation",
+      "status": "pass"
+    },
+    {
+      "name": "session-and-comment-survive-restart",
+      "status": "pass"
+    },
+    {
+      "name": "real-model-job-in-product-4-mcp-calls",
+      "status": "pass"
+    },
+    {
+      "name": "CSV-staging-conflict-explicit-operational-accept",
+      "status": "pass"
+    },
+    {
+      "name": "report-shows-source-and-updated-reserve",
+      "status": "pass"
+    },
+    {
+      "name": "document-signature-matrix-and-originals-controls-visible",
+      "status": "pass"
+    }
+  ],
+  "images": [
+    "coordinator-review.png",
+    "human-confirm.png",
+    "decision-audit.png",
+    "employee-scope.png",
+    "admin-scope.png",
+    "mobile-employee.png",
+    "product-agent-live.png",
+    "csv-reconciliation.png"
+  ],
+  "pending": []
+}

@@ -1,0 +1,22 @@
+id,requirement,artifact,status
+S2-01,Информационная архитектура,models/A03-logical-er; docs/report-sections.json,подготовлено; см. фактические протоколы evidence
+S2-02,Функциональная архитектура,models/A02-functional,подготовлено; см. фактические протоколы evidence
+S2-03,Программно-техническая архитектура,models/A08-product-deployment,подготовлено; см. фактические протоколы evidence
+S2-04,Обоснование эффективности/варианты,docs/adr; docs/prior-art.md; report sections5/10,подготовлено; см. фактические протоколы evidence
+S2-05,Примеры UI,apps/portal/app; ui/,подготовлено; см. фактические протоколы evidence
+S2-06,MCP серверы/контракты,prototype/mcp_server.py; contracts/mcp-manifest.json,подготовлено; см. фактические протоколы evidence
+S2-07,N×M→N+M,models/A06-mcp-topology,подготовлено; см. фактические протоколы evidence
+S2-08,Работающий агентный фрагмент,prototype/bridge.py; apps/portal/runtime/jobs.mjs,подготовлено; см. фактические протоколы evidence
+S2-09,Контроль формата/allow-list,prototype/engine/schema.py; harness.py,подготовлено; см. фактические протоколы evidence
+S2-10,Sandbox/budgets,prototype/engine/model.py; Dockerfile; compose.yaml,подготовлено; см. фактические протоколы evidence
+S2-11,Human-confirm UI,apps/portal/app/AgentPanel.tsx; ui/human-confirm.png,подготовлено; см. фактические протоколы evidence
+S2-12,Логи вызовов,evidence/live-*.json; runtime_agent_audit,подготовлено; см. фактические протоколы evidence
+S2-13,Классическое vs агент,report sections10/10.1; evidence/live-*.json,подготовлено; см. фактические протоколы evidence
+S2-14,Threat model,docs/threat-model.csv; research/security-review.md,подготовлено; см. фактические протоколы evidence
+S2-15,Zero trust agent/tool/data,scoped snapshots; MCP schemas; server auth,подготовлено; см. фактические протоколы evidence
+S2-16,Журнал реализации,docs/sdd-journal.csv,подготовлено; см. фактические протоколы evidence
+S2-17,Демо/защита,docs/demo.md,подготовлено; см. фактические протоколы evidence
+X-01,Git/SSOT/трассируемость,baseline/; docs/traceability.csv; single Git repo,подготовлено; см. фактические протоколы evidence
+X-02,Анализ ошибок ИИ,report section13,подготовлено; см. фактические протоколы evidence
+X-03,Сохранение кейса11,domain-correctness tests; baseline/stage1-requirements.json,подготовлено; см. фактические протоколы evidence
+G2,Демо и защита преподавателю,docs/demo.md,pending: решение преподавателя не получено

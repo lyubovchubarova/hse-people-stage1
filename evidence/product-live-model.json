@@ -1,0 +1,352 @@
+{
+  "id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+  "request_id": "REL-1002",
+  "principal_id": "coord-1",
+  "status": "proposed",
+  "mode": "agent",
+  "created_at": 1797164446646,
+  "updated_at": 1797164464394,
+  "result": {
+    "review": {
+      "id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "request_id": "REL-1002",
+      "request_version": 2,
+      "mode": "agent",
+      "summary": "На текущем этапе coordinator_review обязательное заявление присутствует. Даты периода, имя и города в заявлении совпадают с карточкой; семантического расхождения дат не выявлено.",
+      "issues": [],
+      "draft_comment": "Рекомендательная проверка: обязательное для текущего этапа заявление представлено. Указанные в нём имя, маршрут и период 10.12.2026–09.03.2027 совпадают с карточкой заявки.",
+      "source_ids": [
+        "document:REL-1002-statement:v1",
+        "manifest:REL-1002:v2",
+        "policy:case11:v1",
+        "request:REL-1002:v2"
+      ],
+      "missing": [],
+      "advisory_only": true,
+      "created_at": "2026-12-13T12:21:04.386561+00:00",
+      "status": "proposed",
+      "fallback_reason": null
+    },
+    "tool_calls": [
+      {
+        "name": "requests.get_request",
+        "server": "requests",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "request:REL-1002:v2"
+        ]
+      },
+      {
+        "name": "documents.list_documents",
+        "server": "documents",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "manifest:REL-1002:v2"
+        ]
+      },
+      {
+        "name": "policy.get_policy",
+        "server": "policy",
+        "duration_ms": 3,
+        "status": "ok",
+        "source_ids": [
+          "policy:case11:v1"
+        ]
+      },
+      {
+        "name": "documents.read_document",
+        "server": "documents",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "document:REL-1002-statement:v1"
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "model_decision",
+        "status": "ok",
+        "detail": {
+          "round": 1,
+          "action": "tools",
+          "selected_tools": [
+            "requests.get_request",
+            "documents.list_documents",
+            "policy.get_policy"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "tool_call",
+        "tool": "requests.get_request",
+        "server": "requests",
+        "status": "ok",
+        "duration_ms": 2,
+        "detail": {
+          "source_ids": [
+            "request:REL-1002:v2"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "tool_call",
+        "tool": "documents.list_documents",
+        "server": "documents",
+        "status": "ok",
+        "duration_ms": 2,
+        "detail": {
+          "source_ids": [
+            "manifest:REL-1002:v2"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "tool_call",
+        "tool": "policy.get_policy",
+        "server": "policy",
+        "status": "ok",
+        "duration_ms": 3,
+        "detail": {
+          "source_ids": [
+            "policy:case11:v1"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "model_decision",
+        "status": "ok",
+        "detail": {
+          "round": 2,
+          "action": "tools",
+          "selected_tools": [
+            "documents.read_document"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "tool_call",
+        "tool": "documents.read_document",
+        "server": "documents",
+        "status": "ok",
+        "duration_ms": 2,
+        "detail": {
+          "source_ids": [
+            "document:REL-1002-statement:v1"
+          ]
+        }
+      },
+      {
+        "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+        "principal": "coord-1",
+        "actor": "coord-1",
+        "request_id": "REL-1002",
+        "type": "model_decision",
+        "status": "ok",
+        "detail": {
+          "round": 3,
+          "action": "final",
+          "selected_tools": []
+        }
+      }
+    ],
+    "model_event_summaries": [
+      {
+        "event_types": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 1,
+          "item:agent_message": 1,
+          "turn.completed": 1
+        },
+        "return_code": 0,
+        "unexpected_tool_event": false,
+        "nonfatal_diagnostics": 0,
+        "unrecognized_error_diagnostic": false,
+        "output_present": true
+      },
+      {
+        "event_types": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 1,
+          "item:agent_message": 1,
+          "turn.completed": 1
+        },
+        "return_code": 0,
+        "unexpected_tool_event": false,
+        "nonfatal_diagnostics": 0,
+        "unrecognized_error_diagnostic": false,
+        "output_present": true
+      },
+      {
+        "event_types": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 1,
+          "item:agent_message": 1,
+          "turn.completed": 1
+        },
+        "return_code": 0,
+        "unexpected_tool_event": false,
+        "nonfatal_diagnostics": 0,
+        "unrecognized_error_diagnostic": false,
+        "output_present": true
+      }
+    ]
+  },
+  "duration_seconds": 17.748,
+  "audit": [
+    {
+      "type": "job_queued",
+      "request_id": "REL-1002",
+      "status": "queued"
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "model_decision",
+      "status": "ok",
+      "detail": {
+        "round": 1,
+        "action": "tools",
+        "selected_tools": [
+          "requests.get_request",
+          "documents.list_documents",
+          "policy.get_policy"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "tool_call",
+      "tool": "requests.get_request",
+      "server": "requests",
+      "status": "ok",
+      "duration_ms": 2,
+      "detail": {
+        "source_ids": [
+          "request:REL-1002:v2"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "tool_call",
+      "tool": "documents.list_documents",
+      "server": "documents",
+      "status": "ok",
+      "duration_ms": 2,
+      "detail": {
+        "source_ids": [
+          "manifest:REL-1002:v2"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "tool_call",
+      "tool": "policy.get_policy",
+      "server": "policy",
+      "status": "ok",
+      "duration_ms": 3,
+      "detail": {
+        "source_ids": [
+          "policy:case11:v1"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "model_decision",
+      "status": "ok",
+      "detail": {
+        "round": 2,
+        "action": "tools",
+        "selected_tools": [
+          "documents.read_document"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "tool_call",
+      "tool": "documents.read_document",
+      "server": "documents",
+      "status": "ok",
+      "duration_ms": 2,
+      "detail": {
+        "source_ids": [
+          "document:REL-1002-statement:v1"
+        ]
+      }
+    },
+    {
+      "run_id": "JOB-015cd548-c52b-4a7c-bfe5-97e2f5da11fc",
+      "principal": "coord-1",
+      "actor": "coord-1",
+      "request_id": "REL-1002",
+      "type": "model_decision",
+      "status": "ok",
+      "detail": {
+        "round": 3,
+        "action": "final",
+        "selected_tools": []
+      }
+    },
+    {
+      "type": "job_proposed",
+      "status": "proposed",
+      "mode": "agent",
+      "source_ids": [
+        "document:REL-1002-statement:v1",
+        "manifest:REL-1002:v2",
+        "policy:case11:v1",
+        "request:REL-1002:v2"
+      ]
+    }
+  ]
+}

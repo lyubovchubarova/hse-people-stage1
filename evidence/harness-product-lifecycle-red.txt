@@ -1,0 +1,97 @@
+✔ seed --if-empty is idempotent only for synthetic demo and never overwrites (68.197ms)
+✔ post-worker snapshot change cannot become a proposal (56.419541ms)
+✔ post-worker revoked membership cannot become a proposal (53.333375ms)
+✔ two workers maximum, one in-flight principal, lease and release on cancellation (64.606834ms)
+✔ queued survives restart; interrupted running is failed without automatic replay (42.216167ms)
+✔ concurrent human confirmation is atomic and durable audit identifies principal (43.402ms)
+✔ policy and document changes invalidate confirmation even without version bump (40.923542ms)
+✔ startup reconciles pending unreferenced file intents before readiness (59.97ms)
+✔ retained job capacity rejects before worker spawn without pruning history (43.340833ms)
+✔ expired proposal and another principal cannot publish a comment (41.519208ms)
+✔ membership revocation while reading confirmation snapshot is rechecked in transaction (41.086667ms)
+✖ cancellation during post-worker snapshot cannot create a proposal audit (54.144333ms)
+✖ enqueue audit failure rolls back the job and never starts a worker (184.160584ms)
+✖ proposal audit failure cannot leave a published result without its audit (55.078375ms)
+✖ cancellation audit failure rolls back status and does not kill the worker (42.626833ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 11
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 946.706167
+
+✖ failing tests:
+
+test at apps/portal/tests/runtime-jobs.test.mjs:351:1
+✖ cancellation during post-worker snapshot cannot create a proposal audit (54.144333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:364:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:366:1
+✖ enqueue audit failure rolls back the job and never starts a worker (184.160584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:371:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:374:1
+✖ proposal audit failure cannot leave a published result without its audit (55.078375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'proposed'
+  - 'failed'
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:379:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'proposed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:382:1
+✖ cancellation audit failure rolls back status and does not kill the worker (42.626833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'cancelled'
+  - 'running'
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:388:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'cancelled',
+    expected: 'running',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

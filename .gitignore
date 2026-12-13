@@ -6,3 +6,12 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+*.sqlite*
+node_modules/
+apps/portal/dist/
+var/
+*.db
+*.db-*
+*.backup
+coverage/

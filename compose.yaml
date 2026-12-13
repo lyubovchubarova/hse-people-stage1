@@ -1,0 +1,25 @@
+name: people-stage2
+services:
+  portal:
+    build: .
+    init: true
+    command: ["sh", "-c", "node apps/portal/runtime/main.mjs seed-demo --if-empty && exec node apps/portal/runtime/main.mjs start"]
+    ports: ["127.0.0.1:8790:8790"]
+    volumes: ["people-data:/data"]
+    environment:
+      PEOPLE_HOST: 0.0.0.0
+      PEOPLE_PORT: 8790
+      PEOPLE_DATA_DIR: /data
+      PEOPLE_STATIC_DIR: /app/apps/portal/dist
+      PEOPLE_ORIGIN: http://127.0.0.1:8790
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 768m
+    cpus: 2.0
+    stop_grace_period: 15s
+    restart: unless-stopped
+volumes:
+  people-data:

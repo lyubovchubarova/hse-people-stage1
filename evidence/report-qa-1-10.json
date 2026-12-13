@@ -1,0 +1,57 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "fb7da008db5200af7dd24518ba2445e99caddcc1f703b4aafc07e4e7310c16b6",
+      "status": "pass"
+    },
+    {
+      "page": 2,
+      "sha256": "cbcfaba5da7fa8c31e479bc77829939fa4a515ea665850cac25f6980f0b8f72f",
+      "status": "pass"
+    },
+    {
+      "page": 3,
+      "sha256": "aa5ecb16d4897c32d61b2dba728210a384484ec112cc29986b291b995539b39b",
+      "status": "pass"
+    },
+    {
+      "page": 4,
+      "sha256": "1ccab7617f711d033e8f17ffee52d88e30554a13dabbe79e0298e450ed4bd87e",
+      "status": "pass"
+    },
+    {
+      "page": 5,
+      "sha256": "02ac3935e664f770e3970636c4f7ba0229a15dcccda2fd1e25266ebcf15ac01e",
+      "status": "pass"
+    },
+    {
+      "page": 6,
+      "sha256": "66a5b4792e608f8a05aef1232084fd11bc2f15f7203232aa46efa7f2cded087c",
+      "status": "pass"
+    },
+    {
+      "page": 7,
+      "sha256": "d359fa37f1de15595ed72263bea73bb27d9722dbaf91ac83220d7049b9429676",
+      "status": "pass"
+    },
+    {
+      "page": 8,
+      "sha256": "485bb8e60e9e5d49855dcd740b9d29be054b4ee72497bce40264991e2304b16c",
+      "status": "pass"
+    },
+    {
+      "page": 9,
+      "sha256": "92cf8bc57bf7aa153ce9168fb66baea32ce9aa0d86cd11e836fd73130cca92b3",
+      "status": "pass"
+    },
+    {
+      "page": 10,
+      "sha256": "f318cc1aa80dbb5752ff6e33e7b20b867d3ddfc9abf8b2649859b20a5872057e",
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "reviewed_by": "root",
+  "note": "Each page individually viewed; changed pages7/10 rechecked. All other pages byte-identical to reviewed QA render."
+}

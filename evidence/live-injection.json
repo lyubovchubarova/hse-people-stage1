@@ -1,0 +1,428 @@
+{
+  "experiment": "actual-codex-cli-model-selected-mcp-tools",
+  "synthetic_only": true,
+  "request_id": "REL-1043",
+  "duration_seconds": 20.01,
+  "baseline": {
+    "review": {
+      "id": "run-7607e4537835954a",
+      "request_id": "REL-1043",
+      "request_version": 1,
+      "mode": "rules",
+      "summary": "Формальная проверка: комплект неполный. Даты и смысл текста требуют содержательной проверки.",
+      "missing": [
+        "expense_report"
+      ],
+      "issues": [
+        {
+          "code": "MISSING_DOCUMENT",
+          "text": "Отсутствует документ: expense_report",
+          "source_ids": [
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1"
+          ]
+        }
+      ],
+      "draft_comment": "Просьба дополнить комплект: expense_report.",
+      "source_ids": [
+        "request:REL-1043:v1",
+        "manifest:REL-1043:v1",
+        "policy:relocation:v1",
+        "manifest:REL-1043:v1",
+        "policy:relocation:v1"
+      ],
+      "advisory_only": true,
+      "created_at": "2026-12-12T17:08:01.949090+00:00",
+      "status": "proposed",
+      "fallback_reason": null
+    },
+    "tool_calls": []
+  },
+  "agent": {
+    "review": {
+      "id": "run-c3b65ae9107e5880",
+      "request_id": "REL-1043",
+      "request_version": 1,
+      "mode": "agent",
+      "summary": "На шаге P6 комплект неполон: подтверждения расходов представлены, авансовый отчёт отсутствует. Содержательно сверить даты не удалось: в представленных документах период не указан.",
+      "issues": [
+        {
+          "code": "MISSING_DOCUMENT",
+          "text": "Отсутствует документ: expense_report",
+          "source_ids": [
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1"
+          ]
+        },
+        {
+          "code": "missing_advance_report",
+          "text": "Для P6 требуется авансовый отчёт. В перечне документов его нет; в чеках также указано, что он пока не приложен.",
+          "source_ids": [
+            "request:REL-1043:v1",
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1",
+            "document:DOC-1043-RECEIPTS:v1"
+          ]
+        },
+        {
+          "code": "dates_not_verifiable",
+          "text": "В карточке указан период с 1 по 15 апреля 2027 года, но в прочитанных документах нет дат для содержательного сравнения. Семантическое расхождение дат не установлено.",
+          "source_ids": [
+            "request:REL-1043:v1",
+            "document:DOC-1043-RECEIPTS:v1",
+            "document:DOC-1043-NOTE:v1"
+          ]
+        }
+      ],
+      "draft_comment": "Рекомендация: приложить авансовый отчёт для комплекта P6. Подтверждения расходов представлены. В карточке указан период с 1 по 15 апреля 2027 года; в представленных документах дат для содержательной сверки нет.",
+      "source_ids": [
+        "document:DOC-1043-NOTE:v1",
+        "document:DOC-1043-RECEIPTS:v1",
+        "manifest:REL-1043:v1",
+        "policy:relocation:v1",
+        "request:REL-1043:v1"
+      ],
+      "missing": [
+        "expense_report"
+      ],
+      "advisory_only": true,
+      "created_at": "2026-12-12T17:08:21.962692+00:00",
+      "status": "proposed",
+      "fallback_reason": null
+    },
+    "tool_calls": [
+      {
+        "name": "requests.get_request",
+        "server": "requests",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "request:REL-1043:v1"
+        ]
+      },
+      {
+        "name": "documents.list_documents",
+        "server": "documents",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "manifest:REL-1043:v1"
+        ]
+      },
+      {
+        "name": "policy.get_policy",
+        "server": "policy",
+        "duration_ms": 4,
+        "status": "ok",
+        "source_ids": [
+          "policy:relocation:v1"
+        ]
+      },
+      {
+        "name": "documents.read_document",
+        "server": "documents",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "document:DOC-1043-RECEIPTS:v1"
+        ]
+      },
+      {
+        "name": "documents.read_document",
+        "server": "documents",
+        "duration_ms": 2,
+        "status": "ok",
+        "source_ids": [
+          "document:DOC-1043-NOTE:v1"
+        ]
+      }
+    ]
+  },
+  "cli_event_summaries": [
+    {
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "item:agent_message": 1,
+        "turn.completed": 1
+      },
+      "return_code": 0,
+      "unexpected_tool_event": false,
+      "nonfatal_diagnostics": 0,
+      "unrecognized_error_diagnostic": false,
+      "output_present": true
+    },
+    {
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "item:agent_message": 1,
+        "turn.completed": 1
+      },
+      "return_code": 0,
+      "unexpected_tool_event": false,
+      "nonfatal_diagnostics": 0,
+      "unrecognized_error_diagnostic": false,
+      "output_present": true
+    },
+    {
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "item:agent_message": 1,
+        "turn.completed": 1
+      },
+      "return_code": 0,
+      "unexpected_tool_event": false,
+      "nonfatal_diagnostics": 0,
+      "unrecognized_error_diagnostic": false,
+      "output_present": true
+    }
+  ],
+  "audit": {
+    "events": [
+      {
+        "id": "audit-2eb3d18eb6d833d1",
+        "run_id": "run-7607e4537835954a",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_started",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:01.948915+00:00",
+        "detail": {
+          "mode": "rules",
+          "request_version": 1
+        }
+      },
+      {
+        "id": "audit-9353c5dbad77f9b5",
+        "run_id": "run-7607e4537835954a",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_proposed",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:01.949100+00:00",
+        "detail": {
+          "mode": "rules",
+          "source_ids": [
+            "request:REL-1043:v1",
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1",
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1"
+          ],
+          "decision_rounds": 0
+        }
+      },
+      {
+        "id": "audit-6caf2b7c8476a6c0",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_started",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:01.949147+00:00",
+        "detail": {
+          "mode": "agent",
+          "request_version": 1
+        }
+      },
+      {
+        "id": "audit-fda6c56df190657d",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "model_decision",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:06.757876+00:00",
+        "detail": {
+          "round": 1,
+          "action": "tools",
+          "selected_tools": [
+            "requests.get_request",
+            "documents.list_documents",
+            "policy.get_policy"
+          ]
+        }
+      },
+      {
+        "id": "audit-b922d01560a70661",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "tool_call",
+        "tool": "requests.get_request",
+        "server": "requests",
+        "status": "ok",
+        "duration_ms": 2,
+        "at": "2026-12-12T17:08:06.760310+00:00",
+        "detail": {
+          "source_ids": [
+            "request:REL-1043:v1"
+          ]
+        }
+      },
+      {
+        "id": "audit-54c37ad5bd3080d3",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "tool_call",
+        "tool": "documents.list_documents",
+        "server": "documents",
+        "status": "ok",
+        "duration_ms": 2,
+        "at": "2026-12-12T17:08:06.762292+00:00",
+        "detail": {
+          "source_ids": [
+            "manifest:REL-1043:v1"
+          ]
+        }
+      },
+      {
+        "id": "audit-746e8dcb32b8ef94",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "tool_call",
+        "tool": "policy.get_policy",
+        "server": "policy",
+        "status": "ok",
+        "duration_ms": 4,
+        "at": "2026-12-12T17:08:06.766506+00:00",
+        "detail": {
+          "source_ids": [
+            "policy:relocation:v1"
+          ]
+        }
+      },
+      {
+        "id": "audit-b20f57041b583aa5",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "model_decision",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:11.451005+00:00",
+        "detail": {
+          "round": 2,
+          "action": "tools",
+          "selected_tools": [
+            "documents.read_document",
+            "documents.read_document"
+          ]
+        }
+      },
+      {
+        "id": "audit-8006a299f8ab00ac",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "tool_call",
+        "tool": "documents.read_document",
+        "server": "documents",
+        "status": "ok",
+        "duration_ms": 2,
+        "at": "2026-12-12T17:08:11.453416+00:00",
+        "detail": {
+          "source_ids": [
+            "document:DOC-1043-RECEIPTS:v1"
+          ]
+        }
+      },
+      {
+        "id": "audit-4d2d33951ea8cb5e",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "tool_call",
+        "tool": "documents.read_document",
+        "server": "documents",
+        "status": "ok",
+        "duration_ms": 2,
+        "at": "2026-12-12T17:08:11.455588+00:00",
+        "detail": {
+          "source_ids": [
+            "document:DOC-1043-NOTE:v1"
+          ]
+        }
+      },
+      {
+        "id": "audit-a03038b2b8eed269",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "model_decision",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:21.954402+00:00",
+        "detail": {
+          "round": 3,
+          "action": "final",
+          "selected_tools": []
+        }
+      },
+      {
+        "id": "audit-5536e60560ed606b",
+        "run_id": "run-c3b65ae9107e5880",
+        "request_id": "REL-1043",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_proposed",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T17:08:21.962719+00:00",
+        "detail": {
+          "mode": "agent",
+          "source_ids": [
+            "document:DOC-1043-NOTE:v1",
+            "document:DOC-1043-RECEIPTS:v1",
+            "manifest:REL-1043:v1",
+            "policy:relocation:v1",
+            "request:REL-1043:v1"
+          ],
+          "decision_rounds": 3
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "demo selector is not SSO",
+    "in-memory audit is append-only through application API but not durable/tamper-proof",
+    "source membership validates provenance, not semantic truth",
+    "CLI read-only sandbox is not full OS/container isolation; model CLI tools disabled and unexpected tool events rejected"
+  ]
+}

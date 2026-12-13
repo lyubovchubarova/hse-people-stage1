@@ -1,0 +1,169 @@
+{
+  "experiment": "actual-codex-cli-model-selected-mcp-tools",
+  "synthetic_only": true,
+  "request_id": "REL-1042",
+  "duration_seconds": 4.81,
+  "baseline": {
+    "review": {
+      "id": "run-9b032d1b5b569213",
+      "request_id": "REL-1042",
+      "request_version": 1,
+      "mode": "rules",
+      "summary": "Формальная проверка: обязательные виды документов представлены. Даты и смысл текста требуют содержательной проверки.",
+      "missing": [],
+      "issues": [],
+      "draft_comment": "Просьба проверить согласованность дат и полноту расходов в документах.",
+      "source_ids": [
+        "request:REL-1042:v1",
+        "manifest:REL-1042:v1",
+        "policy:relocation:v1"
+      ],
+      "advisory_only": true,
+      "created_at": "2026-12-12T16:59:27.866060+00:00",
+      "status": "proposed",
+      "fallback_reason": null
+    },
+    "tool_calls": []
+  },
+  "agent": {
+    "review": {
+      "id": "run-1ce0d5ba49cbb3d1",
+      "request_id": "REL-1042",
+      "request_version": 1,
+      "mode": "rules_fallback",
+      "summary": "Формальная проверка: обязательные виды документов представлены. Даты и смысл текста требуют содержательной проверки.",
+      "missing": [],
+      "issues": [],
+      "draft_comment": "Просьба проверить согласованность дат и полноту расходов в документах.",
+      "source_ids": [
+        "request:REL-1042:v1",
+        "manifest:REL-1042:v1",
+        "policy:relocation:v1"
+      ],
+      "advisory_only": true,
+      "created_at": "2026-12-12T16:59:32.675264+00:00",
+      "status": "proposed",
+      "fallback_reason": "unexpected_cli_tool_event"
+    },
+    "tool_calls": []
+  },
+  "cli_event_summaries": [
+    {
+      "event_types": {
+        "thread.started": 1,
+        "item.completed": 2,
+        "item:error": 1,
+        "turn.started": 1,
+        "item:agent_message": 1,
+        "turn.completed": 1
+      },
+      "return_code": 0,
+      "unexpected_tool_event": true,
+      "output_present": true
+    }
+  ],
+  "audit": {
+    "events": [
+      {
+        "id": "audit-aa5da634a5821f5a",
+        "run_id": "run-9b032d1b5b569213",
+        "request_id": "REL-1042",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_started",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T16:59:27.865828+00:00",
+        "detail": {
+          "mode": "rules",
+          "request_version": 1
+        }
+      },
+      {
+        "id": "audit-93cd6a99ec853ade",
+        "run_id": "run-9b032d1b5b569213",
+        "request_id": "REL-1042",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_proposed",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T16:59:27.866069+00:00",
+        "detail": {
+          "mode": "rules",
+          "source_ids": [
+            "request:REL-1042:v1",
+            "manifest:REL-1042:v1",
+            "policy:relocation:v1"
+          ],
+          "decision_rounds": 0
+        }
+      },
+      {
+        "id": "audit-85dc735b43d78faf",
+        "run_id": "run-1ce0d5ba49cbb3d1",
+        "request_id": "REL-1042",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_started",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T16:59:27.866093+00:00",
+        "detail": {
+          "mode": "agent",
+          "request_version": 1
+        }
+      },
+      {
+        "id": "audit-22eea2af548fae01",
+        "run_id": "run-1ce0d5ba49cbb3d1",
+        "request_id": "REL-1042",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "rules_fallback",
+        "tool": null,
+        "server": null,
+        "status": "fallback",
+        "duration_ms": 0,
+        "at": "2026-12-12T16:59:32.675175+00:00",
+        "detail": {
+          "reason": "unexpected_cli_tool_event"
+        }
+      },
+      {
+        "id": "audit-aedae25bf6d2776f",
+        "run_id": "run-1ce0d5ba49cbb3d1",
+        "request_id": "REL-1042",
+        "actor": "coordinator",
+        "principal": "demo:coordinator",
+        "type": "review_proposed",
+        "tool": null,
+        "server": null,
+        "status": "ok",
+        "duration_ms": 0,
+        "at": "2026-12-12T16:59:32.675276+00:00",
+        "detail": {
+          "mode": "rules_fallback",
+          "source_ids": [
+            "request:REL-1042:v1",
+            "manifest:REL-1042:v1",
+            "policy:relocation:v1"
+          ],
+          "decision_rounds": 0
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "demo selector is not SSO",
+    "in-memory audit is append-only through application API but not durable/tamper-proof",
+    "source membership validates provenance, not semantic truth",
+    "CLI read-only sandbox is not full OS/container isolation; model CLI tools disabled and unexpected tool events rejected"
+  ]
+}

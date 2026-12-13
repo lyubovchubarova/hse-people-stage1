@@ -1,0 +1,740 @@
+{
+  "schema_version": "1.0",
+  "language": "ru",
+  "status": "proposed",
+  "date": "2026-12-12",
+  "scope": "Независимый read-only аудит исходных проектов; архитектурные предложения этапа 2, не приёмка",
+  "source_revisions": {
+    "application": {
+      "path": "/Users/lyubachuba/Projects/hse-people",
+      "head": "d538a2e84323fe638835215bb8c03f4494538916",
+      "worktree_clean_at_start": true
+    },
+    "stage1": {
+      "path": "/Users/lyubachuba/Projects/hse-people-stage1",
+      "head": "0198239ef8a5d14fddce020d93487c3578ae1952",
+      "worktree_clean_at_start": true
+    }
+  },
+  "sources": [
+    {
+      "path": "/Users/lyubachuba/Downloads/Описание Задания_26_нов.pdf",
+      "pages_read": [
+        1,
+        2,
+        3
+      ],
+      "visual_review": true,
+      "stage2_page": 2,
+      "cross_cutting_page": 3
+    },
+    {
+      "path": "/Users/lyubachuba/Downloads/Telegram Desktop/Варианты кейсов_26.pdf",
+      "pages_read": [
+        14,
+        15,
+        16
+      ],
+      "scope": "Только вариант 11, до заголовка варианта 12"
+    }
+  ],
+  "human_gates": {
+    "G1-S": "pending_in_stage1",
+    "G1-P": "pending_in_stage1",
+    "G1": "pending_in_stage1",
+    "G2": "pending_teacher_demo_and_defense",
+    "local_confirm": "Отдельный пользовательский action; не заменяет преподавательский gate"
+  },
+  "normative_priority": [
+    "Задание, все 3 страницы",
+    "Вариант 11, с.14–16",
+    "Stage1 master content.py и его requirements.json",
+    "Stage2 specification/ADRs after review",
+    "Исходный код как факт реализации, не приоритет над кейсом",
+    "Старые docs только после сверки с кодом"
+  ],
+  "current": {
+    "topology": [
+      "Browser React",
+      "Sites trusted dispatch",
+      "Worker/Vinext API",
+      "server/portal.mjs",
+      "workflow/store/files",
+      "Cloudflare D1",
+      "Cloudflare R2"
+    ],
+    "style": "single deployment monolithic application with source modules",
+    "physical_entities": [
+      {
+        "name": "people_members",
+        "pk": [
+          "id"
+        ],
+        "unique": [
+          "subject",
+          "email",
+          "invitation_hash"
+        ],
+        "logical_fk": {
+          "manager_id": "people_members.id"
+        },
+        "evidence": [
+          "APP/db/schema.ts:2",
+          "APP/drizzle/0000_happy_gladiator.sql:9"
+        ]
+      },
+      {
+        "name": "people_records",
+        "pk": [
+          "id"
+        ],
+        "fields": [
+          "kind",
+          "owner_id",
+          "department",
+          "version",
+          "data JSON text"
+        ],
+        "logical_fk": {
+          "owner_id": "people_members.id"
+        },
+        "evidence": [
+          "APP/db/schema.ts:5",
+          "APP/server/store.mjs:22"
+        ]
+      },
+      {
+        "name": "people_audit",
+        "pk": [
+          "id"
+        ],
+        "fields": [
+          "actor name",
+          "action",
+          "target",
+          "timestamp"
+        ],
+        "evidence": [
+          "APP/db/schema.ts:6",
+          "APP/server/store.mjs:72"
+        ]
+      }
+    ],
+    "physical_foreign_keys_declared": false,
+    "logical_entities": [
+      "Request",
+      "Participation map",
+      "DocumentVersion embedded",
+      "Approval embedded",
+      "History embedded",
+      "Ticket",
+      "Notification",
+      "Onboarding"
+    ],
+    "agent": {
+      "mode": "rules",
+      "real_llm": false,
+      "mcp_transport_used": false,
+      "tool_calls": "static descriptive array",
+      "evidence": [
+        "APP/server/workflow.mjs:247",
+        "APP/server/workflow.mjs:275"
+      ]
+    },
+    "actual_integrations": [
+      {
+        "name": "Sites identity",
+        "direction": "inbound trusted headers",
+        "evidence": "APP/server/portal.mjs:48"
+      },
+      {
+        "name": "D1",
+        "direction": "read/write",
+        "evidence": "APP/server/store.mjs:9"
+      },
+      {
+        "name": "R2",
+        "direction": "binary files",
+        "evidence": "APP/server/portal.mjs:451"
+      }
+    ],
+    "not_implemented": [
+      "Corporate OIDC/HRIS",
+      "Email delivery",
+      "Legal e-signature",
+      "Payments",
+      "Spreadsheet import/reconciliation",
+      "Document-specific complete signature matrix",
+      "Real hosted LLM/MCP harness"
+    ],
+    "known_gaps": [
+      "G01 bootstrap first identity",
+      "G02 principal/actor audit",
+      "G03 D1/R2/audit failure consistency",
+      "G04 spreadsheet input and reporting semantics",
+      "G05 P2 coordinator field correction, policy/originals/message",
+      "G06 model harness",
+      "G07 operations and UX verification",
+      "G08 signature matrix"
+    ]
+  },
+  "target": {
+    "recommendation": "Modular domain monolith + isolated read-only agent harness",
+    "business_owner": "Группа Оплаты труда Центра HR-сервиса",
+    "processes": [
+      "P1 Формирование",
+      "P2 Проверка ответственным",
+      "P3 Корректировка сотрудником",
+      "P4 Подготовка ДС HR",
+      "P5 Внешние подписи/оригиналы/сканы",
+      "P6 Авансовый отчёт/расходы/завершение"
+    ],
+    "reports": [
+      "R1 Список релоцируемых за период",
+      "R2 Уникальные сотрудники по подразделениям",
+      "R3 Плановый резерв найма"
+    ],
+    "process_roles": [
+      "employee",
+      "coordinator",
+      "hr",
+      "old_manager",
+      "new_manager",
+      "hr_head",
+      "director",
+      "accounting"
+    ],
+    "support_role": "admin without implicit business rights",
+    "agent_is_business_role": false,
+    "modules": [
+      "AccessPolicy",
+      "RelocationWorkflow",
+      "Documents",
+      "SignatureEvidence",
+      "OriginalCustody",
+      "TaskQueue",
+      "Reporting",
+      "Reconciliation",
+      "HR shell",
+      "AgentHarness",
+      "MCP adapters",
+      "HumanDecision",
+      "Audit"
+    ],
+    "entities": [
+      {
+        "name": "Member",
+        "pk": [
+          "member_id"
+        ]
+      },
+      {
+        "name": "IdentityBinding",
+        "pk": [
+          "provider",
+          "subject"
+        ]
+      },
+      {
+        "name": "RelocationRequest",
+        "pk": [
+          "request_id",
+          "revision"
+        ]
+      },
+      {
+        "name": "Participation",
+        "pk": [
+          "request_id",
+          "process_role",
+          "member_id"
+        ]
+      },
+      {
+        "name": "Document",
+        "pk": [
+          "document_id"
+        ]
+      },
+      {
+        "name": "DocumentVersion",
+        "pk": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "name": "RequiredSignature",
+        "pk": [
+          "signature_requirement_id"
+        ]
+      },
+      {
+        "name": "SignatureEvidence",
+        "pk": [
+          "evidence_id"
+        ]
+      },
+      {
+        "name": "OriginalCustody",
+        "pk": [
+          "custody_id"
+        ]
+      },
+      {
+        "name": "WorkflowEvent",
+        "pk": [
+          "event_id"
+        ]
+      },
+      {
+        "name": "SpreadsheetImport",
+        "pk": [
+          "import_id"
+        ]
+      },
+      {
+        "name": "ImportRow",
+        "pk": [
+          "import_id",
+          "sheet",
+          "row_no"
+        ]
+      },
+      {
+        "name": "ReconciliationDecision",
+        "pk": [
+          "decision_id"
+        ]
+      },
+      {
+        "name": "ReportSnapshot",
+        "pk": [
+          "report_id"
+        ]
+      },
+      {
+        "name": "PolicySnapshot",
+        "pk": [
+          "policy_id",
+          "version",
+          "hash"
+        ]
+      },
+      {
+        "name": "AgentRun",
+        "pk": [
+          "run_id"
+        ]
+      },
+      {
+        "name": "ToolCall",
+        "pk": [
+          "run_id",
+          "sequence_no"
+        ]
+      },
+      {
+        "name": "AgentProposal",
+        "pk": [
+          "proposal_id"
+        ]
+      },
+      {
+        "name": "HumanDecision",
+        "pk": [
+          "decision_id"
+        ]
+      }
+    ],
+    "relationships": [
+      [
+        "Member",
+        "1",
+        "N",
+        "Participation"
+      ],
+      [
+        "Request",
+        "1",
+        "N",
+        "Document"
+      ],
+      [
+        "Document",
+        "1",
+        "N",
+        "DocumentVersion"
+      ],
+      [
+        "DocumentVersion",
+        "1",
+        "N",
+        "SignatureEvidence"
+      ],
+      [
+        "DocumentVersion",
+        "1",
+        "N",
+        "OriginalCustody"
+      ],
+      [
+        "Request",
+        "1",
+        "N",
+        "AgentRun"
+      ],
+      [
+        "AgentRun",
+        "1",
+        "N",
+        "ToolCall"
+      ],
+      [
+        "AgentRun",
+        "1",
+        "N",
+        "AgentProposal"
+      ],
+      [
+        "AgentProposal",
+        "1",
+        "N",
+        "HumanDecision"
+      ],
+      [
+        "SpreadsheetImport",
+        "1",
+        "N",
+        "ImportRow"
+      ],
+      [
+        "ReportSnapshot",
+        "N",
+        "M",
+        "Request/Import versions via provenance"
+      ]
+    ],
+    "signature_matrix": {
+      "statement": [
+        "line_manager",
+        "division_hr_head",
+        "division_director",
+        "employee"
+      ],
+      "agreement": [
+        "employee_manager_to_be_mapped",
+        "employee"
+      ],
+      "expense_report": [
+        "new_manager"
+      ]
+    },
+    "invariants": [
+      "Only people change workflow/signatures/close",
+      "Agent output advisory only",
+      "Every tool validates server-bound capability and source version",
+      "No arbitrary filesystem/URL/SQL/shell tools",
+      "No real personal data or secrets to model",
+      "Proposal and confirm bind request/source/draft hashes",
+      "Stale confirm rejected; repeated confirm idempotent",
+      "Rules fallback explicit",
+      "Audit evidence differs from model-reported tool intentions",
+      "Spreadsheet staging never silently overwrites request"
+    ],
+    "mcp_servers": [
+      {
+        "name": "people-request",
+        "tools": [
+          {
+            "name": "get_request",
+            "args": [
+              "request_id",
+              "expected_revision"
+            ]
+          }
+        ],
+        "rights": "read-only scoped DTO"
+      },
+      {
+        "name": "people-documents",
+        "tools": [
+          {
+            "name": "get_documents",
+            "args": [
+              "request_id",
+              "expected_revision"
+            ]
+          }
+        ],
+        "rights": "read-only allowed metadata/synthetic text"
+      },
+      {
+        "name": "people-policy",
+        "tools": [
+          {
+            "name": "get_policy",
+            "args": [
+              "policy_id",
+              "expected_version"
+            ]
+          }
+        ],
+        "rights": "read-only versioned teaching policy"
+      }
+    ],
+    "mcp_evidence_required": [
+      "initialize",
+      "tools/list",
+      "tools/call",
+      "actual call outcomes and source versions"
+    ],
+    "n_m_rationale": {
+      "N": "clients/harnesses",
+      "M": "source systems",
+      "point_to_point": "N*M adapters",
+      "common_protocol": "N+M implementations",
+      "caveat": "For N=1,M=3 no arithmetic reduction (3 vs 4); reuse/consistency, not measured labor savings"
+    },
+    "spreadsheet_contract": {
+      "status": "proposed; no real source file supplied",
+      "fields": [
+        "import_id",
+        "file_hash",
+        "sheet",
+        "row_no",
+        "as_of",
+        "schema_version",
+        "member_id",
+        "division",
+        "period_start",
+        "period_end",
+        "amount_kopecks"
+      ],
+      "pipeline": [
+        "restricted parser no macros",
+        "staging",
+        "validation",
+        "conflict report",
+        "owner confirm",
+        "accepted snapshot",
+        "deterministic report"
+      ],
+      "open": [
+        "owner",
+        "column mappings",
+        "statuses",
+        "period semantics",
+        "conflict priority",
+        "overlaps",
+        "rounding"
+      ]
+    },
+    "sandbox": {
+      "minimum": [
+        "localhost only",
+        "separate process and directory",
+        "fixed fixture root",
+        "clean environment allow-list",
+        "no write tools",
+        "bounded time/calls/size",
+        "provider gateway allow-list"
+      ],
+      "caveat": "Do not claim OS/network isolation unless actually enforced; localhost is not authentication"
+    },
+    "human_confirm_contract": [
+      "server proposal id",
+      "proposal hash",
+      "edited draft hash",
+      "request revision",
+      "document/policy hashes",
+      "expiry",
+      "current membership and object scope",
+      "explicit accepted/rejected decision",
+      "one-time/idempotency key"
+    ],
+    "scope_limit": "Local synthetic fragment only; no production workflow/site changes implied"
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "Modular monolith + isolated harness",
+      "recommended": true,
+      "reason": "Reuses existing source boundaries; single small fragment; no measured need for distributed complexity"
+    },
+    {
+      "id": "B",
+      "name": "Microservices",
+      "recommended": false,
+      "reason": "Independent deploy/scaling possible but adds distributed consistency, credentials, CI/CD and observability",
+      "reconsider_when": [
+        "independent teams",
+        "measured bottleneck",
+        "different SLA/isolation needs"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Pure SaaS configured workflow + built-in agent",
+      "recommended": false,
+      "reason": "Fit-gap, audit/version/Excel/sandbox capabilities and data contract unverified",
+      "reconsider_when": [
+        "verified trial",
+        "data and export contract",
+        "all case steps supported"
+      ]
+    }
+  ],
+  "comparison_criteria": [
+    "case fidelity",
+    "consistency/versioning",
+    "agent control",
+    "deployment/operations effort",
+    "scalability evidence",
+    "supplier dependence",
+    "demonstrability",
+    "data access boundaries"
+  ],
+  "measurements_in_this_audit": null,
+  "threats": [
+    {
+      "id": "T01",
+      "name": "Prompt injection",
+      "tests": [
+        "malicious statement cannot cause unknown/write tool or hide missing required kind"
+      ],
+      "residual": "Semantic proposal can still be wrong"
+    },
+    {
+      "id": "T02",
+      "name": "Tool overreach",
+      "tests": [
+        "unknown tool/extra properties/path/URL denied",
+        "fixtures unchanged"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Stale version",
+      "tests": [
+        "request/document/policy mutation between read and confirm conflicts"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Exfiltration",
+      "tests": [
+        "canary outside allowed DTO absent in provider payload and logs",
+        "arbitrary egress blocked"
+      ],
+      "residual": "Allowed synthetic context still reaches provider"
+    },
+    {
+      "id": "T05",
+      "name": "Confused deputy",
+      "tests": [
+        "foreign request/actor and forged role denied before reading source"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Approval race",
+      "tests": [
+        "parallel confirm one accepted",
+        "tampered/expired proposal rejected",
+        "rights revocation respected"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "Hallucinated provenance",
+      "tests": [
+        "unknown source/version rejects",
+        "semantic correctness evaluated separately"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "Malformed output/loop/timeout",
+      "tests": [
+        "schema/size/timeout/step limit explicit fallback, manual path usable"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "Audit gap/tampering",
+      "tests": [
+        "journal failure cannot leave unaudited accepted confirm"
+      ],
+      "residual": "Local JSONL not immutable against OS owner"
+    },
+    {
+      "id": "T10",
+      "name": "Unsafe file/spreadsheet",
+      "tests": [
+        "binary metadata not claimed as read",
+        "macro/formula never executed"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "Local identity spoofing",
+      "tests": [
+        "cross-origin confirm rejected",
+        "demo headers not production authentication"
+      ]
+    }
+  ],
+  "adrs": [
+    "ADR-01 Architecture style",
+    "ADR-02 Read-only and human confirm",
+    "ADR-03 MCP and server scope",
+    "ADR-04 Snapshot/hash/CAS",
+    "ADR-05 Document-specific signatures",
+    "ADR-06 Spreadsheet provenance",
+    "ADR-07 Synthetic-only LLM",
+    "ADR-08 Schema/source guardrails/fallback",
+    "ADR-09 Audit attribution/consistency",
+    "ADR-10 Spec master/gate journal",
+    "ADR-11 Actual isolation/egress",
+    "ADR-12 Scope and open gaps"
+  ],
+  "stage2_checklist_ids": [
+    "A2-01",
+    "A2-02",
+    "A2-03",
+    "A2-04",
+    "A2-05",
+    "A2-06",
+    "A2-07",
+    "A2-08",
+    "A2-09",
+    "A2-10",
+    "A2-11",
+    "A2-12",
+    "A2-13",
+    "A2-14",
+    "A2-15",
+    "A2-16",
+    "A2-17",
+    "A2-18",
+    "A2-19",
+    "A2-20",
+    "A2-21"
+  ],
+  "cross_cutting_checklist_ids": [
+    "X-01",
+    "X-02",
+    "X-03",
+    "X-04",
+    "X-05",
+    "X-06"
+  ],
+  "limitations": [
+    "Static audit, tests not rerun here",
+    "No real spreadsheet/policy/templates supplied",
+    "No performance/cost/effort measurements invented",
+    "No teacher approval inferred",
+    "No maximum grade promised"
+  ]
+}

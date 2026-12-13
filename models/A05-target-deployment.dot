@@ -1,0 +1,34 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", fontname="Arial", fontsize=14, pad="0.16", nodesep="0.26", ranksep="0.38", splines=polyline, outputorder=edgesfirst, dpi=160, size="6.3,9.0", ratio=compress];
+ node [shape=box, style="rounded,filled", color="#1D4D54", fillcolor="#EFF7F7", fontname="Arial", fontsize=12, margin="0.13,0.10", penwidth=1.3];
+ edge [fontname="Arial", fontsize=10, color="#53696E", arrowsize=0.65, penwidth=1.15];
+
+ graph [ranksep=0.30];
+ label="A05. Размещение: ядро и отдельный агент";labelloc=t;
+ browser [label="Браузер участника\nReact · рабочее место"];
+ dispatch [label="Доверенный шлюз Sites\nУчётная запись → членство"];
+ {rank=same;browser;dispatch;}
+ subgraph cluster_business {
+  label="Текущее ядро · Cloudflare Worker";fontname="Arial";fontsize=13;color="#91A9AB";style=rounded;
+  core [label="Модульный API\nДоступ · P1–P6 · документы\nR1–R3 · версии",fillcolor="#D9ECEC"];
+  d1 [label="D1\nТри таблицы"];r2 [label="R2\nФайлы"];
+  {rank=same;d1;r2;}core -> d1;core -> r2;
+ }
+ subgraph cluster_agent {
+  label="Целевой сервис · отдельный контейнер";fontname="Arial";fontsize=13;color="#A97731";style="rounded,dashed";
+  harness [label="API агента + harness\nПрава · версии · подтверждение\nЛимиты · валидатор · журнал",style="rounded,filled,dashed",fillcolor="#FCF4E9",color="#A97731"];
+  mcp [label="MCP-клиент и адаптеры\nrequest / documents / policy\nЧтение с серверными ACL",style="rounded,filled,dashed",fillcolor="#FCF4E9",color="#A97731"];
+  provider [label="Модельный адаптер\nРазрешённый сетевой выход\nРезервный режим rules",style="rounded,filled,dashed",fillcolor="#FCF4E9",color="#A97731"];
+  {rank=same;mcp;provider;}
+  harness -> mcp [style=dashed];harness -> provider [style=dashed];
+ }
+ model [label="Разрешённый модельный сервис\nМинимальный контекст\nВне бизнес-ядра Worker",style="rounded,filled,dashed",fillcolor="#F2F1FA",color="#70618C"];
+ browser -> dispatch [label="HTTPS"];dispatch -> core;
+ d1 -> harness [style=invis];r2 -> harness [style=invis];
+ core -> harness [style=dashed,dir=both,label="HTTPS · чтение / комментарий",constraint=false];
+ provider -> model [style=dashed];mcp -> model [style=invis];
+ model -> local [style=invis];
+ local [shape=note,label="Локальное демо: Python HTTP + MCP stdio\nи Codex CLI как локальный модельный адаптер.\nCLI работает вне Worker. Контейнер и HTTPS\nк бизнес-ядру — целевое развёртывание.",fillcolor="#F7F7F3",color="#A8B1AE",fontsize=11];
+ local -> legend [style=invis];
+ legend [shape=note, style=filled, fillcolor="#F7F7F3", color="#A8B1AE", fontsize=10, label="Легенда: сплошное — подтверждено кодом People.\nПунктир — целевое решение; приёмка не заявлена.\nНаличие кода не означает полное соответствие кейсу."];
+}

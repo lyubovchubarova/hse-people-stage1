@@ -1,0 +1,44 @@
+test_http_backend_available (test_http.HTTPAvailability.test_http_backend_available) ... ok
+test_actor_in_body_rejected (test_http.HTTPTests.test_actor_in_body_rejected) ... ok
+test_all_nine_roles_and_admin_no_documents (test_http.HTTPTests.test_all_nine_roles_and_admin_no_documents) ... ok
+test_body_limit (test_http.HTTPTests.test_body_limit) ... ok
+test_cross_scope_http (test_http.HTTPTests.test_cross_scope_http) ... ok
+test_csrf_required (test_http.HTTPTests.test_csrf_required) ... ok
+test_host_rebinding_rejected (test_http.HTTPTests.test_host_rebinding_rejected) ... ok
+test_malformed_json_rejected (test_http.HTTPTests.test_malformed_json_rejected) ... ok
+test_origin_required_even_for_demo_session (test_http.HTTPTests.test_origin_required_even_for_demo_session) ... ok
+test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) ...
+  test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': 1, 'mode': []}) ... FAIL
+  test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': True, 'mode': 'rules'}) ... FAIL
+  test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': '1', 'mode': 'rules'}) ... FAIL
+test_review_confirm_and_audit (test_http.HTTPTests.test_review_confirm_and_audit) ... ok
+test_static_index (test_http.HTTPTests.test_static_index) ... ok
+
+======================================================================
+FAIL: test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': 1, 'mode': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_http.py", line 50, in test_request_body_types_are_validated
+    self.assertEqual(422,status)
+AssertionError: 422 != 500
+
+======================================================================
+FAIL: test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': True, 'mode': 'rules'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_http.py", line 50, in test_request_body_types_are_validated
+    self.assertEqual(422,status)
+AssertionError: 422 != 409
+
+======================================================================
+FAIL: test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) (body={'expected_version': '1', 'mode': 'rules'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_http.py", line 50, in test_request_body_types_are_validated
+    self.assertEqual(422,status)
+AssertionError: 422 != 409
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.603s
+
+FAILED (failures=3)

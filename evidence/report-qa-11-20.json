@@ -1,0 +1,244 @@
+{
+  "scope": "Visual QA of rendered report pages 11–20 only",
+  "reviewed_at": "2026-12-13T12:18:06.021518+00:00",
+  "status": "PASS",
+  "method": "Each assigned PNG opened separately with view_image(detail=original); no contact-sheet substitution. Source reports and images were not edited.",
+  "limitations": [
+    "UI screenshots on pages 18–20 are overview evidence; adjacent prose explains the workflow. This visual QA does not assert model accuracy or production readiness.",
+    "Only the assigned pages 11–20 were reviewed by this agent."
+  ],
+  "pages": [
+    {
+      "page": 11,
+      "file": ".build/report-qa/page-11.png",
+      "sha256": "218be000cfcb729d90cbacad2a0efb52d8f835210f5ede0fdb6aa70cbc18f7a6",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Схема размещения полностью в области страницы; подпись и оба абзаца помещаются. Узлы и подписи связей различимы.",
+      "defects": []
+    },
+    {
+      "page": 12,
+      "file": ".build/report-qa/page-12.png",
+      "sha256": "7169230bc67ce6dc9efc53812eae962f7f979d3f46ba711e081072875b55c72f",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Матрица доступа и оба поясняющих абзаца помещаются; текст ячеек не обрезан, строка заголовка читаема.",
+      "defects": []
+    },
+    {
+      "page": 13,
+      "file": ".build/report-qa/page-13.png",
+      "sha256": "7f08ca1e18de5c9427894e9c69746a63785d9af8e7cf2c3e9ab873226bba17c3",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Обе сравнительные таблицы и текст между/после них помещаются. Нет потери нижних строк или одиночного заголовка.",
+      "defects": []
+    },
+    {
+      "page": 14,
+      "file": ".build/report-qa/page-14.png",
+      "sha256": "752a8193b72671c17976353169b2c3e45d3539a4fac5592ff19db9540655ab9a",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Схема MCP, оба примечания, двухстрочная подпись и поясняющие абзацы читаемы и не пересекаются.",
+      "defects": []
+    },
+    {
+      "page": 15,
+      "file": ".build/report-qa/page-15.png",
+      "sha256": "8873db0571deadb8dab9ee921d1150b472bb75c2b8b5978b7ad731da3c5c9bf2",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Контракты инструментов не выходят за столбцы; таблица и три абзаца читаемы, нижний текст не обрезан.",
+      "defects": []
+    },
+    {
+      "page": 16,
+      "file": ".build/report-qa/page-16.png",
+      "sha256": "f4f83d01a5aa3103321bbdd77c239e9d1a7880bf972a8e829dc7dcef9ccc04dd",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Полная схема agent flow, примечание, подпись и основной текст помещаются. Ромбы и блоки читаемы; наложения текста на рамки нет.",
+      "defects": []
+    },
+    {
+      "page": 17,
+      "file": ".build/report-qa/page-17.png",
+      "sha256": "fac5cc2536eb91a0aeaea49760f40616dc27f017e76b5c1ca31658edcd8ac310",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Таблица контролей и завершающий абзац целиком на странице; нижние строки и границы не обрезаны.",
+      "defects": []
+    },
+    {
+      "page": 18,
+      "file": ".build/report-qa/page-18.png",
+      "sha256": "6229f79d5a8c859d1ff3a5a880a935a08d23aa4145ba5d7567ad22a85d8ee097",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Обзорный реальный UI-снимок в пределах страницы. Видны карточка, режим проверки по правилам и состояние публикации. Подпись и пояснение читаемы; продолжение интерфейса ниже browser viewport не является обрезанием документа.",
+      "defects": []
+    },
+    {
+      "page": 19,
+      "file": ".build/report-qa/page-19.png",
+      "sha256": "dda21dfdfbed9e2796694096875ff30c0a16d00af7af43ac2275cb28b013d514",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Обзорный реальный снимок human confirm: заголовок диалога, точный текст замечания и кнопки различимы. Изображение, подпись и абзацы помещаются; шаг не выдаётся за бизнес-согласование.",
+      "defects": []
+    },
+    {
+      "page": 20,
+      "file": ".build/report-qa/page-20.png",
+      "sha256": "a1059d14cea7f06537da56e563e99d8a91f3ba5151492358646e432fc87e8a26",
+      "dimensions_px": [
+        1414,
+        2000
+      ],
+      "viewed_individually": true,
+      "requested_image_detail": "original",
+      "status": "PASS",
+      "checks": {
+        "page_fit": "PASS",
+        "no_clipping": "PASS",
+        "no_text_overlap": "PASS",
+        "body_legibility": "PASS",
+        "caption_pairing": "PASS",
+        "no_orphan_heading": "PASS",
+        "no_blank_page": "PASS"
+      },
+      "notes": "Обзорный UI-снимок истории показывает опубликованный пользователем текст. Подпись и оба абзаца читаемы; изображения/текст не выходят за страницу.",
+      "defects": []
+    }
+  ],
+  "material_defects": [],
+  "required_fixes": []
+}

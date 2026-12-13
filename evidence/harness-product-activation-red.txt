@@ -1,0 +1,36 @@
+✔ portable runtime module exists (0.403875ms)
+✔ unseeded runtime never grants first visitor admin (48.772542ms)
+✔ all nine roles use password sessions and spoofing/preview is ignored (304.302ms)
+✔ CSRF exact Origin and logout revocation (82.979083ms)
+✔ invited account activation binds email once (160.706125ms)
+✔ binary documents and hashed sessions persist across restart (115.992125ms)
+✔ durable rules job checks snapshot and confirms comment only once (151.178625ms)
+✖ account activation and its audit are one transaction including session rotation (107.380166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1023.402375
+
+✖ failing tests:
+
+test at apps/portal/tests/runtime.test.mjs:275:1
+✖ account activation and its audit are one transaction including session rotation (107.380166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 500
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime.test.mjs:283:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

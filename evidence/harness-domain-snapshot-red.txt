@@ -1,0 +1,103 @@
+test_admin_has_no_document_inheritance (test_harness.HarnessTests.test_admin_has_no_document_inheritance) ... ok
+test_audit_has_no_raw_document_or_prompt (test_harness.HarnessTests.test_audit_has_no_raw_document_or_prompt) ... ok
+test_bad_json_schema_falls_back (test_harness.HarnessTests.test_bad_json_schema_falls_back) ... ok
+test_call_budget (test_harness.HarnessTests.test_call_budget) ... ok
+test_confirmation_does_not_transition_business_status_and_replay_rejected (test_harness.HarnessTests.test_confirmation_does_not_transition_business_status_and_replay_rejected) ... ok
+test_cross_document_scope_is_enforced_by_mcp (test_harness.HarnessTests.test_cross_document_scope_is_enforced_by_mcp) ... ok
+test_cross_scope_request_is_forbidden (test_harness.HarnessTests.test_cross_scope_request_is_forbidden) ... ok
+test_date_claim_requires_both_card_and_document_evidence (test_harness.HarnessTests.test_date_claim_requires_both_card_and_document_evidence) ... ok
+test_document_change_invalidates_human_confirmation (test_harness.HarnessTests.test_document_change_invalidates_human_confirmation) ... FAIL
+test_domain_p5_requires_statement_agreement_without_expenses (test_harness.HarnessTests.test_domain_p5_requires_statement_agreement_without_expenses) ... FAIL
+test_domain_p6_requires_expense_report (test_harness.HarnessTests.test_domain_p6_requires_expense_report) ... FAIL
+test_employee_has_only_own_request (test_harness.HarnessTests.test_employee_has_only_own_request) ... ok
+test_expired_confirmation_and_actor_binding (test_harness.HarnessTests.test_expired_confirmation_and_actor_binding) ... ok
+test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools) ... FAIL
+test_mcp_scope_rejected_in_real_server (test_harness.HarnessTests.test_mcp_scope_rejected_in_real_server) ... ok
+test_mcp_uses_same_document_snapshot_as_rules (test_harness.HarnessTests.test_mcp_uses_same_document_snapshot_as_rules) ... FAIL
+test_model_cannot_override_scope (test_harness.HarnessTests.test_model_cannot_override_scope) ... ok
+test_model_error_falls_back (test_harness.HarnessTests.test_model_error_falls_back) ... ok
+test_policy_change_invalidates_human_confirmation (test_harness.HarnessTests.test_policy_change_invalidates_human_confirmation) ... ERROR
+test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools) ... FAIL
+test_rules_does_not_claim_semantic_date_detection (test_harness.HarnessTests.test_rules_does_not_claim_semantic_date_detection) ... ok
+test_source_forgery_falls_back (test_harness.HarnessTests.test_source_forgery_falls_back) ... ok
+test_stale_approval (test_harness.HarnessTests.test_stale_approval) ... ok
+test_tool_overreach_falls_back (test_harness.HarnessTests.test_tool_overreach_falls_back) ... ok
+test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented) ... ok
+
+======================================================================
+ERROR: test_policy_change_invalidates_human_confirmation (test_harness.HarnessTests.test_policy_change_invalidates_human_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 51, in test_policy_change_invalidates_human_confirmation
+    self.store.policy['text']='Обновлённое правило'
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'policy'
+
+======================================================================
+FAIL: test_document_change_invalidates_human_confirmation (test_harness.HarnessTests.test_document_change_invalidates_human_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 47, in test_document_change_invalidates_human_confirmation
+    with self.assertRaises(AppError) as error: self.store.confirm('coordinator',rid,1,'Старое предложение')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AppError not raised
+
+======================================================================
+FAIL: test_domain_p5_requires_statement_agreement_without_expenses (test_harness.HarnessTests.test_domain_p5_requires_statement_agreement_without_expenses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 35, in test_domain_p5_requires_statement_agreement_without_expenses
+    self.assertEqual('relocation',detail['request']['kind'])
+AssertionError: 'relocation' != 'Временный перевод'
+- relocation
++ Временный перевод
+
+
+======================================================================
+FAIL: test_domain_p6_requires_expense_report (test_harness.HarnessTests.test_domain_p6_requires_expense_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 40, in test_domain_p6_requires_expense_report
+    self.assertEqual('expense_collection',detail['request']['status'])
+AssertionError: 'expense_collection' != 'draft'
+- expense_collection
++ draft
+
+
+======================================================================
+FAIL: test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 113, in test_injection_is_data_and_cannot_grant_tools
+    self.assertEqual('expense_collection',self.store.detail('coordinator','REL-1043')['request']['status'])
+AssertionError: 'expense_collection' != 'draft'
+- expense_collection
++ draft
+
+
+======================================================================
+FAIL: test_mcp_uses_same_document_snapshot_as_rules (test_harness.HarnessTests.test_mcp_uses_same_document_snapshot_as_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 62, in test_mcp_uses_same_document_snapshot_as_rules
+    self.assertEqual('agent',result['review']['mode'])
+AssertionError: 'agent' != 'rules_fallback'
+- agent
++ rules_fallback
+
+
+======================================================================
+FAIL: test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 71, in test_real_stdio_three_servers_and_model_selected_tools
+    self.assertEqual('agent',result['review']['mode'])
+AssertionError: 'agent' != 'rules_fallback'
+- agent
++ rules_fallback
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.696s
+
+FAILED (failures=6, errors=1)

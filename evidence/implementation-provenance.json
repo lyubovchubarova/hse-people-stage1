@@ -1,0 +1,9 @@
+{
+  "business_baseline_repository": "hse-people",
+  "business_baseline_commit": "d538a2e84323fe638835215bb8c03f4494538916",
+  "stage1_preserved_commit": "0198239ef8a5d14fddce020d93487c3578ae1952",
+  "publication_repository": "https://github.com/lyubovchubarova/hse-people-stage1",
+  "opensource_code_copied": false,
+  "prior_art": "docs/prior-art.md",
+  "stage2_report_pages": 30
+}

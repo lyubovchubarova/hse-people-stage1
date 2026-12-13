@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Проверка заявок · People</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div id="app">
+    <main id="main" class="initial-state" aria-busy="true">
+      <p class="loading-line">Загружаем рабочее пространство People…</p>
+    </main>
+  </div>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <div class="dialog-head"><h2 id="confirm-title">Опубликовать замечание?</h2><button class="icon-button" type="button" data-action="close-dialog" aria-label="Закрыть подтверждение"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <p id="confirm-description">Комментарий будет опубликован от вашего имени в истории заявки. Это действие не утверждает заявку и не переводит её на следующий этап.</p>
+    <dl id="confirm-context" class="confirm-context"></dl>
+    <div class="comment-preview" id="confirm-preview"></div>
+    <div id="confirm-error"></div>
+    <div class="dialog-actions"><button class="button" type="button" data-action="close-dialog">Вернуться к черновику</button><button class="button primary" type="button" id="publish-button" data-action="publish">Опубликовать замечание</button></div>
+  </dialog>
+  <dialog id="reject-dialog" aria-labelledby="reject-title">
+    <div class="dialog-head"><h2 id="reject-title">Отклонить предложение</h2><button class="icon-button" type="button" data-action="close-reject" aria-label="Закрыть отклонение"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <p>Предложение проверки будет закрыто без публикации комментария. Статус заявки не изменится.</p>
+    <label class="field"><span>Причина отклонения</span><textarea id="reject-reason" rows="3" maxlength="1000" placeholder="Например, замечание не относится к этой заявке"></textarea></label>
+    <div id="reject-error"></div>
+    <div class="dialog-actions"><button class="button" type="button" data-action="close-reject">Вернуться</button><button class="button danger" type="button" id="reject-button" data-action="reject-submit">Отклонить предложение</button></div>
+  </dialog>
+</body>
+</html>

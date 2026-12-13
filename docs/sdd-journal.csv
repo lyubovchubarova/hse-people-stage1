@@ -1,0 +1,12 @@
+step,action,artifact,evidence_or_gate
+01,"Сверка задания, кейса и исходного People",research/requirements-audit.md,первичные PDF и код
+02,Проектирование архитектуры/MCP,models/; docs/adr/,G2 pending
+03,Изолированный agent harness,prototype/,RED→GREEN logs; реальные live experiments
+04,Независимая проверка защит,research/security-review.md,SR01–05 исправлены; относится к isolated harness
+05,Расширение до исполняемого приложения,apps/portal/,спека product-demo-design; пользователь запросил код и обвязку
+06,Аутентификация/хранение/очередь,apps/portal/runtime/,runtime test logs
+07,Уточнение доменных требований,apps/portal/server/,domain tests; baseline неизменен
+08,Браузерные проверки,ui/,вход/роли/confirm/history/mobile
+09,Контейнер/backup/CI,Dockerfile; scripts/; .github/,проверки сохраняются в evidence
+G1,Рецензия спецификации,stage1/ в общем репозитории,pending
+G2,Демо прототипа и защита архитектуры,docs/demo.md,pending

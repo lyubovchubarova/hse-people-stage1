@@ -1,0 +1,50 @@
+test_admin_has_no_document_inheritance (test_harness.HarnessTests.test_admin_has_no_document_inheritance) ... ok
+test_audit_has_no_raw_document_or_prompt (test_harness.HarnessTests.test_audit_has_no_raw_document_or_prompt) ... ok
+test_bad_json_schema_falls_back (test_harness.HarnessTests.test_bad_json_schema_falls_back) ... ok
+test_call_budget (test_harness.HarnessTests.test_call_budget) ... ok
+test_confirmation_does_not_transition_business_status_and_replay_rejected (test_harness.HarnessTests.test_confirmation_does_not_transition_business_status_and_replay_rejected) ... ok
+test_cross_document_scope_is_enforced_by_mcp (test_harness.HarnessTests.test_cross_document_scope_is_enforced_by_mcp) ... ok
+test_cross_scope_request_is_forbidden (test_harness.HarnessTests.test_cross_scope_request_is_forbidden) ... ok
+test_date_claim_requires_both_card_and_document_evidence (test_harness.HarnessTests.test_date_claim_requires_both_card_and_document_evidence) ... ok
+test_document_change_invalidates_human_confirmation (test_harness.HarnessTests.test_document_change_invalidates_human_confirmation) ... ok
+test_domain_p5_requires_statement_agreement_without_expenses (test_harness.HarnessTests.test_domain_p5_requires_statement_agreement_without_expenses) ... ok
+test_domain_p6_requires_expense_report (test_harness.HarnessTests.test_domain_p6_requires_expense_report) ... ok
+test_employee_has_only_own_request (test_harness.HarnessTests.test_employee_has_only_own_request) ... ok
+test_expired_confirmation_and_actor_binding (test_harness.HarnessTests.test_expired_confirmation_and_actor_binding) ... ok
+test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools) ... ok
+test_mcp_scope_rejected_in_real_server (test_harness.HarnessTests.test_mcp_scope_rejected_in_real_server) ... ok
+test_mcp_uses_same_document_snapshot_as_rules (test_harness.HarnessTests.test_mcp_uses_same_document_snapshot_as_rules) ... ok
+test_model_cannot_override_scope (test_harness.HarnessTests.test_model_cannot_override_scope) ... ok
+test_model_error_falls_back (test_harness.HarnessTests.test_model_error_falls_back) ... ok
+test_model_review_concurrency_limits_and_finally_release (test_harness.HarnessTests.test_model_review_concurrency_limits_and_finally_release) ... FAIL
+test_policy_change_invalidates_human_confirmation (test_harness.HarnessTests.test_policy_change_invalidates_human_confirmation) ... ok
+test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools) ... ok
+test_rules_does_not_claim_semantic_date_detection (test_harness.HarnessTests.test_rules_does_not_claim_semantic_date_detection) ... ok
+test_run_capacity_is_bounded_without_truncating_audit (test_harness.HarnessTests.test_run_capacity_is_bounded_without_truncating_audit) ... FAIL
+test_snapshot_mutation_during_agent_run_rejects_proposal (test_harness.HarnessTests.test_snapshot_mutation_during_agent_run_rejects_proposal) ... ok
+test_source_forgery_falls_back (test_harness.HarnessTests.test_source_forgery_falls_back) ... ok
+test_stale_approval (test_harness.HarnessTests.test_stale_approval) ... ok
+test_tool_overreach_falls_back (test_harness.HarnessTests.test_tool_overreach_falls_back) ... ok
+test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented) ... ok
+
+======================================================================
+FAIL: test_model_review_concurrency_limits_and_finally_release (test_harness.HarnessTests.test_model_review_concurrency_limits_and_finally_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 63, in test_model_review_concurrency_limits_and_finally_release
+    with self.assertRaises(AppError) as error: self.store.review('coordinator','REL-1043',1,'agent',ScriptedModel([]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AppError not raised
+
+======================================================================
+FAIL: test_run_capacity_is_bounded_without_truncating_audit (test_harness.HarnessTests.test_run_capacity_is_bounded_without_truncating_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 39, in test_run_capacity_is_bounded_without_truncating_audit
+    self.assertEqual(429,error.exception.status)
+AssertionError: 429 != 422
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.053s
+
+FAILED (failures=2)

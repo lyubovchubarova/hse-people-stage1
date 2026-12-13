@@ -1,0 +1,22 @@
+test_admin_has_no_document_inheritance (test_harness.HarnessTests.test_admin_has_no_document_inheritance) ... ok
+test_audit_has_no_raw_document_or_prompt (test_harness.HarnessTests.test_audit_has_no_raw_document_or_prompt) ... ok
+test_bad_json_schema_falls_back (test_harness.HarnessTests.test_bad_json_schema_falls_back) ... ok
+test_call_budget (test_harness.HarnessTests.test_call_budget) ... ok
+test_confirmation_does_not_transition_business_status_and_replay_rejected (test_harness.HarnessTests.test_confirmation_does_not_transition_business_status_and_replay_rejected) ... ok
+test_cross_scope_request_is_forbidden (test_harness.HarnessTests.test_cross_scope_request_is_forbidden) ... ok
+test_expired_confirmation_and_actor_binding (test_harness.HarnessTests.test_expired_confirmation_and_actor_binding) ... ok
+test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools) ... ok
+test_mcp_scope_rejected_in_real_server (test_harness.HarnessTests.test_mcp_scope_rejected_in_real_server) ... ok
+test_model_cannot_override_scope (test_harness.HarnessTests.test_model_cannot_override_scope) ... ok
+test_model_error_falls_back (test_harness.HarnessTests.test_model_error_falls_back) ... ok
+test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools) ... ok
+test_rules_does_not_claim_semantic_date_detection (test_harness.HarnessTests.test_rules_does_not_claim_semantic_date_detection) ... ok
+test_source_forgery_falls_back (test_harness.HarnessTests.test_source_forgery_falls_back) ... ok
+test_stale_approval (test_harness.HarnessTests.test_stale_approval) ... ok
+test_tool_overreach_falls_back (test_harness.HarnessTests.test_tool_overreach_falls_back) ... ok
+test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.538s
+
+OK

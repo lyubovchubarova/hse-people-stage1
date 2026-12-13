@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "seconds": 16.639,
+  "answer": {
+    "ok": true
+  },
+  "event_types": [
+    "error",
+    "agent_message"
+  ],
+  "nonfatal_diagnostics": [
+    "clamping SessionEnd hook timeout to 3s in /Users/lyubachuba/.codex/hooks.json"
+  ],
+  "success": true,
+  "stderr_class": "empty",
+  "diagnostic": "",
+  "raw_stdout_retained": false
+}

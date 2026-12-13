@@ -1,0 +1,32 @@
+
+> @people/portal@0.1.0 format
+> prettier --write app runtime server tests web vite.config.ts tsconfig.json package.json
+
+app/AgentPanel.tsx 97ms
+app/client.tsx 141ms
+app/globals.css 108ms
+app/Login.tsx 10ms
+runtime/auth.mjs 24ms
+runtime/database.mjs 4ms
+runtime/files.mjs 2ms
+runtime/index.mjs 14ms
+runtime/jobs.mjs 15ms
+runtime/main.mjs 4ms
+runtime/README.md 21ms (unchanged)
+runtime/seed.mjs 3ms
+server/files.mjs 5ms
+server/operational.mjs 7ms
+server/portal.mjs 25ms
+server/seed.mjs 6ms
+server/store.mjs 4ms
+server/workflow.mjs 22ms
+tests/backend.test.mjs 22ms
+tests/d1.mjs 2ms
+tests/domain-correctness.test.mjs 14ms
+tests/runtime-jobs.test.mjs 10ms
+tests/runtime.test.mjs 7ms
+web/index.html 14ms
+web/main.tsx 1ms
+vite.config.ts 1ms
+tsconfig.json 1ms
+package.json 1ms (unchanged)

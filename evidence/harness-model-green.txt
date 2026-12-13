@@ -1,0 +1,10 @@
+test_actual_cli_tool_event_is_rejected (test_model.AdapterTests.test_actual_cli_tool_event_is_rejected) ... ok
+test_cli_surface_disabled_and_ephemeral (test_model.AdapterTests.test_cli_surface_disabled_and_ephemeral) ... ok
+test_known_nonfatal_diagnostic_is_not_a_tool_event (test_model.AdapterTests.test_known_nonfatal_diagnostic_is_not_a_tool_event) ... ok
+test_output_is_bounded_while_process_is_running (test_model.AdapterTests.test_output_is_bounded_while_process_is_running) ... ok
+test_unknown_error_diagnostic_fails_closed (test_model.AdapterTests.test_unknown_error_diagnostic_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.787s
+
+OK

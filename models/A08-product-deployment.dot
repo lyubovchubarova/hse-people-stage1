@@ -1,0 +1,26 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.35",ranksep="0.48",label="People · исполняемое демо",labelloc=t,fontname="Arial",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#f2f6f2",color="#60766a",fontname="Arial",fontsize=13,margin="0.15,0.12"];
+ edge [fontname="Arial",fontsize=11,color="#60766a"];
+ browser [label="Браузер\nReact / личные кабинеты\nсессия + CSRF"];
+ subgraph cluster_app {
+  label="Один экземпляр приложения · Docker / localhost";fontname="Arial";fontsize=15;color="#aabbb0";
+  http [label="Node 24 HTTP\nСтатика · API · вход\nOrigin / Host / session / RBAC"];
+  domain [label="Бизнес-ядро\nWorkflow · документы · подписи\nрасходы · импорт · отчёты"];
+  queue [label="Постоянная очередь проверок\n≤2 workers · ≤1 на пользователя\n202 / polling / отмена"];
+  worker [label="Дочерний Python-процесс\nHarness · schema · budgets\nproposal без записи состояния"];
+  mcp [label="3 MCP stdio-сервера\nrequests / documents / policy\n4 read-only инструмента"];
+ }
+ db [shape=cylinder,label="SQLite WAL\nБизнес-данные · сессии\nзадания · аудит"];
+ files [shape=folder,label="Закрытый volume /data/files\nБинарные документы\nпроверяемая выдача через API"];
+ cli [label="Локальный Codex CLI\nread-only sandbox\nбез shell / web / plugins / hooks",fillcolor="#edf3ed"];
+ future [label="Размещение для реальных данных\nHTTPS-прокси · модельный провайдер\nизолированный agent worker\nпроверка сети, лимитов, восстановления",style="rounded,dashed",fillcolor="white"];
+ browser -> http [label="same-origin HTTP / JSON"];
+ http -> domain;http -> queue [label="короткий запрос"];
+ domain -> db [label="CAS + audit transaction"];domain -> files;
+ queue -> db [label="persist / claim / status"];queue -> worker [label="trusted snapshot stdin"];
+ worker -> mcp [label="initialize / tools/call"];worker -> cli [label="локально, если настроен"];
+ worker -> queue [label="JSON / sources / trace"];
+ browser -> http [label="human confirm",color="#176b51"];
+ http -> future [style=dashed,label="проектное развитие"];
+}

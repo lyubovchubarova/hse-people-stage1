@@ -1,0 +1,35 @@
+✔ seed --if-empty is idempotent only for synthetic demo and never overwrites (74.36625ms)
+✔ post-worker snapshot change cannot become a proposal (60.108792ms)
+✔ post-worker revoked membership cannot become a proposal (60.641916ms)
+✔ two workers maximum, one in-flight principal, lease and release on cancellation (72.216791ms)
+✔ queued survives restart; interrupted running is failed without automatic replay (49.387583ms)
+✔ concurrent human confirmation is atomic and durable audit identifies principal (51.770625ms)
+✔ policy and document changes invalidate confirmation even without version bump (48.625ms)
+✔ startup reconciles pending unreferenced file intents before readiness (70.297375ms)
+✔ retained job capacity rejects before worker spawn without pruning history (49.315416ms)
+✔ expired proposal and another principal cannot publish a comment (46.255791ms)
+✖ membership revocation while reading confirmation snapshot is rechecked in transaction (45.752833ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 687.299375
+
+✖ failing tests:
+
+test at apps/portal/tests/runtime-jobs.test.mjs:27:1
+✖ membership revocation while reading confirmation snapshot is rechecked in transaction (45.752833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:27:454)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { status: 403 },
+    operator: 'rejects',
+    diff: 'simple'
+  }

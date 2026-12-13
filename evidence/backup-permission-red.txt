@@ -1,0 +1,16 @@
+test_backup_and_restored_data_remain_private_under_permissive_umask (test_backup.BackupTests.test_backup_and_restored_data_remain_private_under_permissive_umask) ... FAIL
+test_backup_captures_wal_and_binary_and_restores_without_overwrite (test_backup.BackupTests.test_backup_captures_wal_and_binary_and_restores_without_overwrite) ... ok
+test_corruption_and_path_traversal_rejected_without_writing_destination (test_backup.BackupTests.test_corruption_and_path_traversal_rejected_without_writing_destination) ... ok
+
+======================================================================
+FAIL: test_backup_and_restored_data_remain_private_under_permissive_umask (test_backup.BackupTests.test_backup_and_restored_data_remain_private_under_permissive_umask)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/tests/test_backup.py", line 52, in test_backup_and_restored_data_remain_private_under_permissive_umask
+    self.assertEqual(stat.S_IMODE(archive.stat().st_mode),0o600)
+AssertionError: 420 != 384
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.015s
+
+FAILED (failures=1)

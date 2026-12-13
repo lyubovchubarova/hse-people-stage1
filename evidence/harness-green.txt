@@ -1,0 +1,51 @@
+test_admin_has_no_document_inheritance (test_harness.HarnessTests.test_admin_has_no_document_inheritance) ... ok
+test_audit_has_no_raw_document_or_prompt (test_harness.HarnessTests.test_audit_has_no_raw_document_or_prompt) ... ok
+test_bad_json_schema_falls_back (test_harness.HarnessTests.test_bad_json_schema_falls_back) ... ok
+test_call_budget (test_harness.HarnessTests.test_call_budget) ... ok
+test_confirmation_does_not_transition_business_status_and_replay_rejected (test_harness.HarnessTests.test_confirmation_does_not_transition_business_status_and_replay_rejected) ... ok
+test_cross_document_scope_is_enforced_by_mcp (test_harness.HarnessTests.test_cross_document_scope_is_enforced_by_mcp) ... ok
+test_cross_scope_request_is_forbidden (test_harness.HarnessTests.test_cross_scope_request_is_forbidden) ... ok
+test_date_claim_requires_both_card_and_document_evidence (test_harness.HarnessTests.test_date_claim_requires_both_card_and_document_evidence) ... ok
+test_document_change_invalidates_human_confirmation (test_harness.HarnessTests.test_document_change_invalidates_human_confirmation) ... ok
+test_domain_p5_requires_statement_agreement_without_expenses (test_harness.HarnessTests.test_domain_p5_requires_statement_agreement_without_expenses) ... ok
+test_domain_p6_requires_expense_report (test_harness.HarnessTests.test_domain_p6_requires_expense_report) ... ok
+test_employee_has_only_own_request (test_harness.HarnessTests.test_employee_has_only_own_request) ... ok
+test_expired_confirmation_and_actor_binding (test_harness.HarnessTests.test_expired_confirmation_and_actor_binding) ... ok
+test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools) ... ok
+test_late_model_final_is_rejected (test_harness.HarnessTests.test_late_model_final_is_rejected) ... ok
+test_mcp_scope_rejected_in_real_server (test_harness.HarnessTests.test_mcp_scope_rejected_in_real_server) ... ok
+test_mcp_uses_same_document_snapshot_as_rules (test_harness.HarnessTests.test_mcp_uses_same_document_snapshot_as_rules) ... ok
+test_model_cannot_override_scope (test_harness.HarnessTests.test_model_cannot_override_scope) ... ok
+test_model_error_falls_back (test_harness.HarnessTests.test_model_error_falls_back) ... ok
+test_model_review_concurrency_limits_and_finally_release (test_harness.HarnessTests.test_model_review_concurrency_limits_and_finally_release) ... ok
+test_policy_change_invalidates_human_confirmation (test_harness.HarnessTests.test_policy_change_invalidates_human_confirmation) ... ok
+test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools) ... ok
+test_rules_does_not_claim_semantic_date_detection (test_harness.HarnessTests.test_rules_does_not_claim_semantic_date_detection) ... ok
+test_run_capacity_is_bounded_without_truncating_audit (test_harness.HarnessTests.test_run_capacity_is_bounded_without_truncating_audit) ... ok
+test_snapshot_mutation_during_agent_run_rejects_proposal (test_harness.HarnessTests.test_snapshot_mutation_during_agent_run_rejects_proposal) ... ok
+test_source_forgery_falls_back (test_harness.HarnessTests.test_source_forgery_falls_back) ... ok
+test_stale_approval (test_harness.HarnessTests.test_stale_approval) ... ok
+test_tool_overreach_falls_back (test_harness.HarnessTests.test_tool_overreach_falls_back) ... ok
+test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented) ... ok
+test_http_backend_available (test_http.HTTPAvailability.test_http_backend_available) ... ok
+test_actor_in_body_rejected (test_http.HTTPTests.test_actor_in_body_rejected) ... ok
+test_all_nine_roles_and_admin_no_documents (test_http.HTTPTests.test_all_nine_roles_and_admin_no_documents) ... ok
+test_body_limit (test_http.HTTPTests.test_body_limit) ... ok
+test_cross_scope_http (test_http.HTTPTests.test_cross_scope_http) ... ok
+test_csrf_required (test_http.HTTPTests.test_csrf_required) ... ok
+test_host_rebinding_rejected (test_http.HTTPTests.test_host_rebinding_rejected) ... ok
+test_malformed_json_rejected (test_http.HTTPTests.test_malformed_json_rejected) ... ok
+test_origin_required_even_for_demo_session (test_http.HTTPTests.test_origin_required_even_for_demo_session) ... ok
+test_request_body_types_are_validated (test_http.HTTPTests.test_request_body_types_are_validated) ... ok
+test_review_confirm_and_audit (test_http.HTTPTests.test_review_confirm_and_audit) ... ok
+test_static_index (test_http.HTTPTests.test_static_index) ... ok
+test_actual_cli_tool_event_is_rejected (test_model.AdapterTests.test_actual_cli_tool_event_is_rejected) ... ok
+test_cli_surface_disabled_and_ephemeral (test_model.AdapterTests.test_cli_surface_disabled_and_ephemeral) ... ok
+test_known_nonfatal_diagnostic_is_not_a_tool_event (test_model.AdapterTests.test_known_nonfatal_diagnostic_is_not_a_tool_event) ... ok
+test_output_is_bounded_while_process_is_running (test_model.AdapterTests.test_output_is_bounded_while_process_is_running) ... ok
+test_unknown_error_diagnostic_fails_closed (test_model.AdapterTests.test_unknown_error_diagnostic_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 9.307s
+
+OK

@@ -1,0 +1,33 @@
+{
+  "name": "@people/portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node runtime/main.mjs start --port 8790",
+    "seed": "node runtime/main.mjs seed-demo",
+    "dev": "vite --host 127.0.0.1",
+    "format": "prettier --write app runtime server tests web vite.config.ts tsconfig.json package.json",
+    "format:check": "prettier --check app runtime server tests web vite.config.ts tsconfig.json package.json"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "prettier": "3.8.4",
+    "typescript": "5.9.3",
+    "vite": "8.0.13"
+  }
+}

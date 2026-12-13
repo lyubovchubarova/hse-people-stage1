@@ -1,0 +1,16 @@
+✔ portable runtime module exists (0.418ms)
+✔ unseeded runtime never grants first visitor admin (53.45275ms)
+✔ all nine roles use password sessions and spoofing/preview is ignored (315.169709ms)
+✔ CSRF exact Origin and logout revocation (86.311125ms)
+✔ invited account activation binds email once (173.607291ms)
+✔ binary documents and hashed sessions persist across restart (123.971333ms)
+✔ durable rules job checks snapshot and confirms comment only once (160.655875ms)
+✔ account activation and its audit are one transaction including session rotation (138.576917ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1109.288

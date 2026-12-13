@@ -1,0 +1,26 @@
+✔ seed --if-empty is idempotent only for synthetic demo and never overwrites (74.604ms)
+✔ post-worker snapshot change cannot become a proposal (56.354292ms)
+✔ post-worker revoked membership cannot become a proposal (57.607625ms)
+✔ two workers maximum, one in-flight principal, lease and release on cancellation (66.44925ms)
+✔ queued survives restart; interrupted running is failed without automatic replay (45.934125ms)
+✔ concurrent human confirmation is atomic and durable audit identifies principal (52.471125ms)
+✔ policy and document changes invalidate confirmation even without version bump (50.058792ms)
+✔ startup reconciles pending unreferenced file intents before readiness (78.388834ms)
+✔ retained job capacity rejects before worker spawn without pruning history (51.342375ms)
+✔ expired proposal and another principal cannot publish a comment (49.550709ms)
+✔ membership revocation while reading confirmation snapshot is rechecked in transaction (48.481625ms)
+✔ portable runtime module exists (0.4675ms)
+✔ unseeded runtime never grants first visitor admin (54.531834ms)
+✔ all nine roles use password sessions and spoofing/preview is ignored (334.269ms)
+✔ CSRF exact Origin and logout revocation (106.579792ms)
+✔ invited account activation binds email once (185.963ms)
+✔ binary documents and hashed sessions persist across restart (125.373584ms)
+✔ durable rules job checks snapshot and confirms comment only once (158.57825ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1019.429584

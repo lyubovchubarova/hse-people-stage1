@@ -1,0 +1,30 @@
+test_actual_cli_tool_event_is_rejected (test_model.AdapterTests.test_actual_cli_tool_event_is_rejected) ... ok
+test_cli_surface_disabled_and_ephemeral (test_model.AdapterTests.test_cli_surface_disabled_and_ephemeral) ... ok
+test_known_nonfatal_diagnostic_is_not_a_tool_event (test_model.AdapterTests.test_known_nonfatal_diagnostic_is_not_a_tool_event) ... ERROR
+test_output_is_bounded_while_process_is_running (test_model.AdapterTests.test_output_is_bounded_while_process_is_running) ... FAIL
+test_unknown_error_diagnostic_fails_closed (test_model.AdapterTests.test_unknown_error_diagnostic_fails_closed) ... ok
+
+======================================================================
+ERROR: test_known_nonfatal_diagnostic_is_not_a_tool_event (test_model.AdapterTests.test_known_nonfatal_diagnostic_is_not_a_tool_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_model.py", line 40, in test_known_nonfatal_diagnostic_is_not_a_tool_event
+    self.assertEqual('tools',model.decide({})['action'])
+                             ^^^^^^^^^^^^^^^^
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/model.py", line 62, in decide
+    if bad: raise ModelError('unexpected_cli_tool_event')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+engine.model.ModelError: unexpected_cli_tool_event
+
+======================================================================
+FAIL: test_output_is_bounded_while_process_is_running (test_model.AdapterTests.test_output_is_bounded_while_process_is_running)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_model.py", line 51, in test_output_is_bounded_while_process_is_running
+    self.assertLess(time.monotonic()-started,2)
+AssertionError: 3.183898292016238 not less than 2
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.035s
+
+FAILED (failures=1, errors=1)

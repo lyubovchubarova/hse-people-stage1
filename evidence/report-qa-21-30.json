@@ -1,0 +1,272 @@
+{
+  "scope": "Отдельный визуальный и смысловой QA страниц 21–30 текущего рендера",
+  "status": "pass",
+  "read_only_report_and_code": true,
+  "pages": [
+    {
+      "page": 21,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-21.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "abc99c5d9272ee52720a87a6656120be1b3a3294c8533e589aaad79339ba770b",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Два UI-примера и подписи видимы; мелкий текст снимков служит контекстом, основной текст читаем. Участники/ограничение admin согласуются с API. Browser QA здесь не повторялась.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 22,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-22.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "b0ef764afbc934ecf0f093103bdf8efecef45ca570599eb90f0fd23248ad57b4",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Таблица T01–T06 целиком помещается, заголовки и строки читаемы, guardrails и остаточные риски различены.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 23,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-23.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "f563f6458b955090a5248064cd8925863af73b7f6ad6cf151f3d2b6fa29d7ee4",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Продолжение T07–T12 читаемо; нет обрезанных строк. Изоляция/аудит не объявлены полной гарантией безопасности.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 24,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-24.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "f8994c1042d2d275a5d7bde7eccd9336ba242c5af7fc183bc05bc69f5a5c3d1a",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Сравнение классического и агентного фрагмента читаемо. Эффект ограничен наблюдёнными примерами; экономия труда не выдумана.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 25,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-25.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "966a1eb6adbace2d3b5ee08123dd6c27e3e20589f5c5d0a3f7401735e7a85750",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Таблица и текст читаемы. Числа 69 Node / 46 Python / 3 backup / 20 baseline сверены с evidence; реальные запуски 20.91/20.01 s, 5 calls, 3 decisions подтверждены JSON.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 26,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-26.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "f0948a7a160c910b0c8a9cbcc53d6f3806137b78cdfd29c9307756e558351378",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Таблица размещения и сопровождения помещается; SQLite/files и ограничения SLA/RPO/RTO описаны без ложной промышленной готовности.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 27,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-27.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "942ffb5aaf1d7f915f6f5cfc8b5caa48e610408bd8133c5926c1cd339d97d9f1",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "G1 и G2 явно ожидают решения преподавателя; пользовательский confirm отличён от подписи и преподавательского gate.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 28,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-28.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "c7bb5f1832727c0ff8ffd39f2f8e9ca9550b7717607205eb5822b567b5dc48b4",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Финальный рендер повторно просмотрен отдельно в original. E04/E05/E06 теперь правильно указывают структурные правки координатора с причиной/аудитом; E14 указывает FileStorage. Обе смысловые ошибки исправлены. Таблица/текст целиком помещаются.",
+      "previous_render_sha256": "da30da3abbdfebf1794c158c1c4cfb3cfe320819ee9535b17e2ebb958690ec62",
+      "final_recheck_individual_original": true,
+      "semantic_status": "pass"
+    },
+    {
+      "page": 29,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-29.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "4da4e1753077e3cf23926451cb7145b79a9095f504e3e451826074b69e921ea7",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Одностраничный анализ ошибок ИИ читаем. Описаны реальные проблемы фикстур/снимка/диагностики CLI/конкурентных операций и компромиссы.",
+      "semantic_status": "pass"
+    },
+    {
+      "page": 30,
+      "path": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery/page-30.png",
+      "dimensions": [
+        1414,
+        2000
+      ],
+      "sha256": "c78417dd55749921d16d8a10595642fa56f3ac99a9e059536f6cfbf48d08fee1",
+      "viewed_individually": true,
+      "requested_detail": "original",
+      "visual_status": "pass",
+      "blank": false,
+      "clipping": false,
+      "notes": "Финальный рендер повторно просмотрен отдельно в original. Добавлен S0: исходное задание, вариант 11 с.14–16 и спецификация первого этапа. Все источники S0–S9 читаемы, URL не обрезаны, номер страницы 30 сохранён.",
+      "previous_render_sha256": "bbe8257430dca7e717dfd6c4a96bd0be5d937273a5f7403a909cf75decd828e3",
+      "final_recheck_individual_original": true,
+      "semantic_status": "pass"
+    }
+  ],
+  "checks": {
+    "all_assigned_pages_individually_viewed": true,
+    "blank_pages": 0,
+    "clipped_pages": 0,
+    "node_tests": 69,
+    "python_harness_tests": 46,
+    "backup_tests": 3,
+    "formal_baseline_cases": 20,
+    "teacher_G1": "pending",
+    "teacher_G2": "pending",
+    "report_date_or_revision_added": false,
+    "technical_protocol_versions_or_dates_are_not_report_revision": true,
+    "model_quality_not_claimed_measured": true,
+    "ui_execution_not_replayed_by_this_reviewer": true
+  },
+  "evidence_cross_checks": [
+    "evidence/node-final.txt",
+    "evidence/python-final.txt",
+    "evidence/backup-final.txt",
+    "evidence/eval-rules.json",
+    "evidence/live-date-mismatch.json",
+    "evidence/live-injection.json"
+  ],
+  "defects": [
+    {
+      "id": "RQA-28-01",
+      "page": 28,
+      "severity": "medium",
+      "kind": "semantic_stale",
+      "text": "E04/E05/E06: «Исправление полей координатором остаётся отдельной задачей» противоречит реализованным P2-правкам и тестам.",
+      "required_fix": "Указать структурные исправления координатором с причиной/аудитом в coordinator_review и coordinator_questions.",
+      "status": "fixed_verified_in_final_render"
+    },
+    {
+      "id": "RQA-28-02",
+      "page": 28,
+      "severity": "medium",
+      "kind": "semantic_stale",
+      "text": "E14 указывает R2 в архитектурном элементе текущего portable-приложения, которое использует FileStorage/filesystem.",
+      "required_fix": "Заменить текущий элемент на FileStorage, R2 оставить только в явном описании прежнего hosted People.",
+      "status": "fixed_verified_in_final_render"
+    }
+  ],
+  "suggestions": [
+    {
+      "page": 30,
+      "severity": "low",
+      "text": "В список источников полезно включить исходное задание и вариант 11 (с.14–16); текущий список S1–S9 содержит только технические веб-источники.",
+      "blocking": false,
+      "status": "resolved_S0_added_and_visually_verified"
+    }
+  ],
+  "limitations": [
+    "Проверены только назначенные страницы 21–30, не весь отчёт.",
+    "UI-прохождение и контейнерный запуск здесь не повторялись; проверены рендер и точные доступные evidence чисел/модельных запусков.",
+    "Все страницы 21–30 соответствуют финальному рендеру: 28/30 просмотрены повторно, остальные подтверждены совпадением SHA-256 с ранее просмотренными изображениями."
+  ],
+  "final_render_directory": "/Users/lyubachuba/Projects/hse-people-stage2/.build/report-delivery",
+  "total_report_pages": 30,
+  "final_delta_review": {
+    "individually_rechecked_pages": [
+      28,
+      30
+    ],
+    "other_unchanged_pages_sha256_compared": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29
+    ],
+    "pages_7_10": "Отдельный QA root; здесь не пересматривались.",
+    "pagination_changed": false
+  },
+  "final_root_recheck": {
+    "page": 25,
+    "sha256": "e417ea8264cfc6d145dd5935a7ef970d952b1e9990ed661b5b701fe03789beae",
+    "status": "pass",
+    "reason": "Added actual integration model result; only page25 changed from reviewed delivery."
+  }
+}

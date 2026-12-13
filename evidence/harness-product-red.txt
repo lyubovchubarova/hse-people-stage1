@@ -1,0 +1,33 @@
+✖ portable runtime module exists (0.923292ms)
+﹣ unseeded runtime never grants first visitor admin (0.074375ms) # SKIP
+﹣ all nine roles use password sessions and spoofing/preview is ignored (0.04025ms) # SKIP
+﹣ CSRF exact Origin and logout revocation (0.035667ms) # SKIP
+﹣ invited account activation binds email once (0.038833ms) # SKIP
+﹣ binary documents and hashed sessions persist across restart (0.035333ms) # SKIP
+﹣ durable rules job checks snapshot and confirms comment only once (0.034167ms) # SKIP
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 6
+ℹ todo 0
+ℹ duration_ms 44.906625
+
+✖ failing tests:
+
+test at apps/portal/tests/runtime.test.mjs:8:1
+✖ portable runtime module exists (0.923292ms)
+  AssertionError [ERR_ASSERTION]: runtime missing
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime.test.mjs:8:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,6 @@
+
+> @people/portal@0.1.0 format:check
+> prettier --check app runtime server tests web vite.config.ts tsconfig.json package.json
+
+Checking formatting...
+All matched files use Prettier code style!

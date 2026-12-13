@@ -1,0 +1,38 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", fontname="Arial", fontsize=14, pad="0.16", nodesep="0.26", ranksep="0.38", splines=polyline, outputorder=edgesfirst, dpi=160, size="6.3,9.0", ratio=compress];
+ node [shape=box, style="rounded,filled", color="#1D4D54", fillcolor="#EFF7F7", fontname="Arial", fontsize=12, margin="0.13,0.10", penwidth=1.3];
+ edge [fontname="Arial", fontsize=10, color="#53696E", arrowsize=0.65, penwidth=1.15];
+
+ graph [nodesep=0.18,ranksep=0.27]; node [fontsize=11.5];
+ label="A06. MCP: число интеграционных адаптеров\nИллюстрация N=3, M=3; это не замер трудоёмкости"; labelloc=t;
+ subgraph cluster_direct {
+  label="Прямые интеграции · N×M = 9"; color="#A97731"; style="rounded,dashed"; fontname="Arial";fontsize=13;
+  a1 [label="Клиент 1\nПроверка пакета",style="rounded,filled,dashed"];
+  a2 [label="Клиент 2\nАудит",style="rounded,filled,dashed"];
+  a3 [label="Клиент 3\nАналитика",style="rounded,filled,dashed"];
+  b1 [label="Заявки\nrequest",style="rounded,filled,dashed"];
+  b2 [label="Документы\ndocuments",style="rounded,filled,dashed"];
+  b3 [label="Политика\npolicy",style="rounded,filled,dashed"];
+  {rank=same;a1;a2;a3;} {rank=same;b1;b2;b3;}
+  a1 -> b1 [style=dashed]; a1 -> b2 [style=dashed];a1 -> b3 [style=dashed];
+  a2 -> b1 [style=dashed];a2 -> b2 [style=dashed];a2 -> b3 [style=dashed];
+  a3 -> b1 [style=dashed];a3 -> b2 [style=dashed];a3 -> b3 [style=dashed];
+ }
+ subgraph cluster_mcp {
+  label="Общий протокол · N+M = 6"; color="#A97731"; style="rounded,dashed"; fontname="Arial";fontsize=13;
+  c1 [label="Клиент 1\nMCP-клиент",style="rounded,filled,dashed"];
+  c2 [label="Клиент 2\nMCP-клиент",style="rounded,filled,dashed"];
+  c3 [label="Клиент 3\nMCP-клиент",style="rounded,filled,dashed"];
+  protocol [label="Общий протокол MCP\nНе центральная шина данных",style="rounded,filled,dashed",fillcolor="#D9ECEC"];
+  d1 [label="MCP-сервер\nrequest",style="rounded,filled,dashed"];
+  d2 [label="MCP-сервер\ndocuments",style="rounded,filled,dashed"];
+  d3 [label="MCP-сервер\npolicy",style="rounded,filled,dashed"];
+  {rank=same;c1;c2;c3;} {rank=same;d1;d2;d3;}
+  c1 -> protocol [style=dashed];c2 -> protocol [style=dashed];c3 -> protocol [style=dashed];
+  protocol -> d1 [style=dashed];protocol -> d2 [style=dashed];protocol -> d3 [style=dashed];
+ }
+ b1 -> c1 [style=invis];b2 -> c2 [style=invis];b3 -> c3 [style=invis];
+ caveat [shape=note,label="Для одного текущего клиента: N=1, M=3.\nПрямые связи: 3; общий протокол: 4.\nВыигрыш ожидается от повторного использования\nпри росте клиентов, а не гарантирован от MCP.\nACL, версии и тесты нужны каждому адаптеру.",fillcolor="#F7F7F3",color="#A8B1AE",fontsize=11.5];
+ d1 -> caveat [style=invis];d2 -> caveat [style=invis];d3 -> caveat [style=invis];caveat -> legend [style=invis];
+ legend [shape=note,style=filled,fillcolor="#F7F7F3",color="#A8B1AE",fontsize=10,label="Пунктир — иллюстративные/целевые связи, не развёртывание.\n9 → 6 — число адаптеров в принятой модели подсчёта.\nТри клиента не заявлены реализованными в People."];
+}

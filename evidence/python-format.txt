@@ -1,0 +1,22 @@
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/smoke.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/snapshot.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/fixtures.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/eval/run_rules.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/bridge.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/scripts/container_smoke.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/harness.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_model.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/schema.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/mcp_client.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/mcp_server.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_http.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/tests/test_backup.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/model.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/scripts/backup.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/server.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/engine/app.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py
+reformatted /Users/lyubachuba/Projects/hse-people-stage2/tools/build_stage2_report.py
+
+All done! ✨ 🍰 ✨
+19 files reformatted, 1 file left unchanged.

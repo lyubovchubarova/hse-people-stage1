@@ -1,0 +1,176 @@
+{
+  "dataset": "people-synthetic-author-v1",
+  "kind": "formal-rules-and-scope-only",
+  "passed": 20,
+  "total": 20,
+  "duration_seconds": 0.532,
+  "human_review": "pending",
+  "real_model_quality_measured": false,
+  "results": [
+    {
+      "id": "EVAL-01",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-02",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "statement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-03",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-04",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "agreement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-05",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "statement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-06",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "statement",
+        "agreement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-07",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-08",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-09",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "agreement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-10",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "agreement"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-11",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-12",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "expense_report"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-13",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "receipts"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-14",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "expense_report",
+        "receipts"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-15",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "expense_report",
+        "receipts"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-16",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-17",
+      "passed": true,
+      "mode": "rules",
+      "missing": [
+        "lease"
+      ],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-18",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-19",
+      "passed": true,
+      "mode": "rules",
+      "missing": [],
+      "rejected": false
+    },
+    {
+      "id": "EVAL-20",
+      "passed": true,
+      "mode": null,
+      "missing": null,
+      "rejected": true
+    }
+  ]
+}

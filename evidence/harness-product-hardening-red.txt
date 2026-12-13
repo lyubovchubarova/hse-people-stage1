@@ -1,0 +1,130 @@
+✖ seed --if-empty is idempotent only for synthetic demo and never overwrites (38.107542ms)
+✖ post-worker snapshot change cannot become a proposal (57.636417ms)
+✖ post-worker revoked membership cannot become a proposal (54.499667ms)
+✖ two workers maximum, one in-flight principal, lease and release on cancellation (69.012583ms)
+✔ queued survives restart; interrupted running is failed without automatic replay (41.787708ms)
+✖ concurrent human confirmation is atomic and durable audit identifies principal (43.721833ms)
+✔ policy and document changes invalidate confirmation even without version bump (40.773042ms)
+✖ startup reconciles pending unreferenced file intents before readiness (59.268584ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 457.89875
+
+✖ failing tests:
+
+test at apps/portal/tests/runtime-jobs.test.mjs:17:1
+✖ seed --if-empty is idempotent only for synthetic demo and never overwrites (38.107542ms)
+  Error: Данные уже инициализированы
+      at need (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/runtime/auth.mjs:4:73)
+      at seedDemo (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/runtime/seed.mjs:6:37)
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:17:283)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 409,
+    code: undefined
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:18:1
+✖ post-worker snapshot change cannot become a proposal (57.636417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'proposed'
+  - 'failed'
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:18:372)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'proposed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:19:1
+✖ post-worker revoked membership cannot become a proposal (54.499667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'proposed'
+  - 'failed'
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:19:388)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'proposed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:20:1
+✖ two workers maximum, one in-flight principal, lease and release on cancellation (69.012583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(row(f,first.id).lease_expires>Date.now())
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:20:535)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:22:1
+✖ concurrent human confirmation is atomic and durable audit identifies principal (43.721833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  null !== 'coord-1'
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:22:744)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'coord-1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/portal/tests/runtime-jobs.test.mjs:24:1
+✖ startup reconciles pending unreferenced file intents before readiness (59.268584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   body: Buffer(6) [Uint8Array] [
+  +     111,
+  +     114,
+  +     112,
+  +     104,
+  +     97,
+  +     110
+  +   ]
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///Users/lyubachuba/Projects/hse-people-stage2/apps/portal/tests/runtime-jobs.test.mjs:24:446)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { body: <Buffer 6f 72 70 68 61 6e> },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

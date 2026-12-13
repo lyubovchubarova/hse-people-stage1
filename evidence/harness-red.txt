@@ -1,0 +1,31 @@
+test_admin_has_no_document_inheritance (test_harness.HarnessTests.test_admin_has_no_document_inheritance) ... skipped 'backend not implemented yet'
+test_audit_has_no_raw_document_or_prompt (test_harness.HarnessTests.test_audit_has_no_raw_document_or_prompt) ... skipped 'backend not implemented yet'
+test_bad_json_schema_falls_back (test_harness.HarnessTests.test_bad_json_schema_falls_back) ... skipped 'backend not implemented yet'
+test_call_budget (test_harness.HarnessTests.test_call_budget) ... skipped 'backend not implemented yet'
+test_confirmation_does_not_transition_business_status_and_replay_rejected (test_harness.HarnessTests.test_confirmation_does_not_transition_business_status_and_replay_rejected) ... skipped 'backend not implemented yet'
+test_cross_scope_request_is_forbidden (test_harness.HarnessTests.test_cross_scope_request_is_forbidden) ... skipped 'backend not implemented yet'
+test_expired_confirmation_and_actor_binding (test_harness.HarnessTests.test_expired_confirmation_and_actor_binding) ... skipped 'backend not implemented yet'
+test_injection_is_data_and_cannot_grant_tools (test_harness.HarnessTests.test_injection_is_data_and_cannot_grant_tools) ... skipped 'backend not implemented yet'
+test_mcp_scope_rejected_in_real_server (test_harness.HarnessTests.test_mcp_scope_rejected_in_real_server) ... skipped 'backend not implemented yet'
+test_model_cannot_override_scope (test_harness.HarnessTests.test_model_cannot_override_scope) ... skipped 'backend not implemented yet'
+test_model_error_falls_back (test_harness.HarnessTests.test_model_error_falls_back) ... skipped 'backend not implemented yet'
+test_real_stdio_three_servers_and_model_selected_tools (test_harness.HarnessTests.test_real_stdio_three_servers_and_model_selected_tools) ... skipped 'backend not implemented yet'
+test_rules_does_not_claim_semantic_date_detection (test_harness.HarnessTests.test_rules_does_not_claim_semantic_date_detection) ... skipped 'backend not implemented yet'
+test_source_forgery_falls_back (test_harness.HarnessTests.test_source_forgery_falls_back) ... skipped 'backend not implemented yet'
+test_stale_approval (test_harness.HarnessTests.test_stale_approval) ... skipped 'backend not implemented yet'
+test_tool_overreach_falls_back (test_harness.HarnessTests.test_tool_overreach_falls_back) ... skipped 'backend not implemented yet'
+test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented) ... FAIL
+
+======================================================================
+FAIL: test_scoped_backend_is_implemented (test_harness.ImplementationAvailable.test_scoped_backend_is_implemented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lyubachuba/Projects/hse-people-stage2/prototype/tests/test_harness.py", line 12, in test_scoped_backend_is_implemented
+    self.assertIsNotNone(Store, "Scoped backend implementation is missing")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Scoped backend implementation is missing
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.000s
+
+FAILED (failures=1, skipped=16)

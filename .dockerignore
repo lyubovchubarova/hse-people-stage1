@@ -1,0 +1,13 @@
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.env*
+**/var
+**/*.sqlite*
+**/*.db*
+.build
+report
+ui
+evidence
+research

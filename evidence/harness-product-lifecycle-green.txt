@@ -1,0 +1,23 @@
+✔ seed --if-empty is idempotent only for synthetic demo and never overwrites (68.071875ms)
+✔ post-worker snapshot change cannot become a proposal (54.836667ms)
+✔ post-worker revoked membership cannot become a proposal (53.087166ms)
+✔ two workers maximum, one in-flight principal, lease and release on cancellation (64.595917ms)
+✔ queued survives restart; interrupted running is failed without automatic replay (41.078292ms)
+✔ concurrent human confirmation is atomic and durable audit identifies principal (42.689ms)
+✔ policy and document changes invalidate confirmation even without version bump (41.641667ms)
+✔ startup reconciles pending unreferenced file intents before readiness (65.243125ms)
+✔ retained job capacity rejects before worker spawn without pruning history (42.733209ms)
+✔ expired proposal and another principal cannot publish a comment (40.054333ms)
+✔ membership revocation while reading confirmation snapshot is rechecked in transaction (41.405375ms)
+✔ cancellation during post-worker snapshot cannot create a proposal audit (51.11675ms)
+✔ enqueue audit failure rolls back the job and never starts a worker (181.862375ms)
+✔ proposal audit failure cannot leave a published result without its audit (55.136667ms)
+✔ cancellation audit failure rolls back status and does not kill the worker (54.025667ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 948.479666

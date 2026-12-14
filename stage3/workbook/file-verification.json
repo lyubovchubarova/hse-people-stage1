@@ -1,18 +1,47 @@
 {
   "artifact": "report/People-Этап3-расчёты.xlsx",
-  "sha256": "915dc5ca6aca4e7d0064cc1eb9cd189271ccf21d2a135e7c97edc30737b42e9a",
-  "bytes": 80799,
+  "sha256": "89c119a1cac948dc0d6c9f299c03814b5aa1520be64924e9d215b73a30fa6399",
+  "bytes": 508648,
   "sheets": [
     "Итоги",
     "Допущения",
-    "Классика",
-    "AI-native",
-    "Процесс",
-    "Ресурсы",
-    "График"
+    "Параметры",
+    "Выгоды",
+    "Месяцы",
+    "Сравнение",
+    "Потоки сравнения",
+    "Работы",
+    "Эксплуатация",
+    "Проверки"
   ],
-  "formula_count": 2917,
+  "formula_count": 34337,
   "formulas_missing_cached_value": [],
   "cached_errors": [],
+  "cached_headline_mismatches": [],
+  "validation_rules": [
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "range": "D4",
+      "formula": "\"450,1000,5000,10000\""
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "range": "F4",
+      "formula": "\"downside,base,upside\""
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "range": "H4",
+      "formula": "\"classic,ai,reuse\""
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "range": "J4",
+      "formula": "\"36,60\""
+    }
+  ],
+  "external_links": [],
+  "native_application_verified": false,
+  "engine_note": "All input changes were recalculated in Artifact Tool and reconciled with independently executed Python. Excel desktop was not automated.",
   "passed": true
 }

@@ -1,0 +1,1358 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-13",
+  "status": "planning_estimates_not_market_quotes_not_implemented",
+  "currency": "RUB",
+  "rates_rub_per_hour": {
+    "analyst": 1800,
+    "architect": 2500,
+    "ux": 1900,
+    "developer": 2200,
+    "qa": 1700,
+    "devops": 2300,
+    "hr": 1500,
+    "pm": 2100,
+    "security": 2600,
+    "integration": 2400,
+    "support": 1400
+  },
+  "valuation": "Полная экономическая стоимость ресурсов; ставка не означает инкрементальную выплату. Cashshare назначает владелец бюджета отдельно. Часы не реконструируют фактический труд и не откалиброваны под ROI.",
+  "workload": {
+    "registered_users": 10000,
+    "dau": 1000,
+    "concurrent_peak": 200,
+    "annual_relocation_extension_requests": 1500,
+    "optional_workplace_services": 8,
+    "horizon_months": 36,
+    "core_support_window": "8x5 ordinary support; criticalP1 paid24x7oncall",
+    "planning_initial_profiles": 10000,
+    "planning_initial_cases": 10000,
+    "planning_workplace_records": 50000,
+    "planning_initial_documents_gb": 200,
+    "planning_object_storage_budget_gb": 1000,
+    "planning_database_gb": 100,
+    "scope_revision": "Full portal includes eight workplace services for all scale profiles; retain incremental split only for traceability and no relocation benefit double count."
+  },
+  "target_architecture_status": "Containerized modular monolith,2appzones,HA PostgreSQL,objectstorage,existingIdP,HRIS/accounting/mail; target design only. Current Node/SQLite/localfile/CLI demo is not this deployment.",
+  "work_breakdown": [
+    {
+      "id": "C01",
+      "scope": "core",
+      "name": "Уточнение регламента, документов, данных и baseline",
+      "role_hours": {
+        "analyst": 120,
+        "architect": 24,
+        "hr": 80,
+        "pm": 24,
+        "security": 16
+      },
+      "acceptance": "Владелец утвердил матрицу P1–P6, оригиналы/внешние подписи, область данных и открытые вопросы кейса",
+      "depends": [],
+      "hours_total": 264,
+      "economic_cost_rub": 488000
+    },
+    {
+      "id": "C02",
+      "scope": "core",
+      "name": "Целевая архитектура и режим персональных данных",
+      "role_hours": {
+        "analyst": 24,
+        "architect": 120,
+        "developer": 40,
+        "devops": 32,
+        "security": 48,
+        "pm": 16
+      },
+      "acceptance": "ADR, контуры/владельцы, SLA зависимостей, retention и классификация согласованы",
+      "depends": [
+        "C01"
+      ],
+      "hours_total": 280,
+      "economic_cost_rub": 663200
+    },
+    {
+      "id": "C03",
+      "scope": "core",
+      "name": "SSO, lifecycle доступа и серверные назначения",
+      "role_hours": {
+        "analyst": 32,
+        "architect": 24,
+        "developer": 160,
+        "qa": 80,
+        "devops": 32,
+        "integration": 80,
+        "security": 32
+      },
+      "acceptance": "Existing IdP; role/scope tests; управляемый bootstrap; увольнение/замещение; session revocation",
+      "depends": [
+        "C02"
+      ],
+      "hours_total": 440,
+      "economic_cost_rub": 954400
+    },
+    {
+      "id": "C04",
+      "scope": "core",
+      "name": "Production/staging, контейнеры, HA Postgres/object storage, CI/CD",
+      "role_hours": {
+        "devops": 200,
+        "architect": 40,
+        "developer": 64,
+        "qa": 32,
+        "security": 24
+      },
+      "acceptance": "Два app узла в разных зонах, DB HA, registry/secrets, staging, rollout/rollback прошли проверку",
+      "depends": [
+        "C02"
+      ],
+      "hours_total": 360,
+      "economic_cost_rub": 817600
+    },
+    {
+      "id": "C05",
+      "scope": "core",
+      "name": "Доработка ядра релокации, документов, подписей и очереди",
+      "role_hours": {
+        "developer": 560,
+        "qa": 180,
+        "analyst": 80,
+        "ux": 60,
+        "hr": 48,
+        "architect": 24
+      },
+      "acceptance": "G02/G03/G05/G08 закрыты в целевом контуре; оригиналы сохранены; подписи документно-специфичны; jobs безопасны в кластере",
+      "depends": [
+        "C02"
+      ],
+      "hours_total": 952,
+      "economic_cost_rub": 1928000
+    },
+    {
+      "id": "C06",
+      "scope": "core",
+      "name": "Инвентаризация, очистка, импорт и две репетиции миграции",
+      "role_hours": {
+        "analyst": 100,
+        "integration": 120,
+        "developer": 80,
+        "qa": 80,
+        "hr": 80,
+        "devops": 24
+      },
+      "acceptance": "До10000 профилей, до10000 исторических заявок и до200ГБ файлов; счётчики/hash/ACL, сверка, rejected records и delta-cutover",
+      "depends": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "hours_total": 484,
+      "economic_cost_rub": 955200
+    },
+    {
+      "id": "C07",
+      "scope": "core",
+      "name": "HRIS: сотрудники, оргструктура, руководители, кадровые события",
+      "role_hours": {
+        "integration": 160,
+        "developer": 80,
+        "analyst": 40,
+        "qa": 64,
+        "hr": 32
+      },
+      "acceptance": "Один HRIS, стабильный API/пакетный контракт, idempotency, reconciliation, увольнение и ошибки маршрута",
+      "depends": [
+        "C03",
+        "C04"
+      ],
+      "hours_total": 376,
+      "economic_cost_rub": 788800
+    },
+    {
+      "id": "C08",
+      "scope": "core",
+      "name": "Бухгалтерия: пакет, статус передачи и сверка",
+      "role_hours": {
+        "integration": 120,
+        "developer": 64,
+        "analyst": 40,
+        "qa": 48,
+        "hr": 24
+      },
+      "acceptance": "Одна бухгалтерская система, подтверждение транспорта, ошибки/повтор, источники отчётов; портал не выполняет выплаты",
+      "depends": [
+        "C04",
+        "C05"
+      ],
+      "hours_total": 296,
+      "economic_cost_rub": 618400
+    },
+    {
+      "id": "C09",
+      "scope": "core",
+      "name": "Почта/уведомления и разрешённые ссылки",
+      "role_hours": {
+        "integration": 48,
+        "developer": 48,
+        "qa": 32,
+        "analyst": 16
+      },
+      "acceptance": "Один корпоративный mail transport, retry/dead-letter, персональные документы не вложены в общие письма",
+      "depends": [
+        "C03",
+        "C04"
+      ],
+      "hours_total": 144,
+      "economic_cost_rub": 304000
+    },
+    {
+      "id": "C10",
+      "scope": "core",
+      "name": "UX, мобильные сценарии и accessibility",
+      "role_hours": {
+        "ux": 160,
+        "developer": 160,
+        "qa": 80,
+        "hr": 40,
+        "analyst": 24
+      },
+      "acceptance": "Клавиатура/screen reader/фокус/ошибки по критическим маршрутам всех ролей, ручные desktop/mobile проходы",
+      "depends": [
+        "C05"
+      ],
+      "hours_total": 464,
+      "economic_cost_rub": 895200
+    },
+    {
+      "id": "C11",
+      "scope": "core",
+      "name": "Защита файлов/данных, аудит, секреты и remediation",
+      "role_hours": {
+        "developer": 120,
+        "qa": 80,
+        "security": 120,
+        "devops": 64
+      },
+      "acceptance": "Upload quarantine/AV, ACL, шифрование, секреты, удаление/retention, внешняя проверка и устранение критичных замечаний",
+      "depends": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "hours_total": 384,
+      "economic_cost_rub": 859200
+    },
+    {
+      "id": "C12",
+      "scope": "core",
+      "name": "Observability, SLI, alerts и эксплуатационный учёт",
+      "role_hours": {
+        "devops": 100,
+        "developer": 100,
+        "qa": 48,
+        "security": 24
+      },
+      "acceptance": "Ingress denominator/coverage, корреляция principal/actor/job, redaction, dashboards, synthetic probes и проверка маршрутизации P1",
+      "depends": [
+        "C04",
+        "C05"
+      ],
+      "hours_total": 272,
+      "economic_cost_rub": 594000
+    },
+    {
+      "id": "C13",
+      "scope": "core",
+      "name": "Отчётность и импорт оперативных таблиц",
+      "role_hours": {
+        "developer": 120,
+        "qa": 64,
+        "analyst": 48,
+        "hr": 24,
+        "integration": 40
+      },
+      "acceptance": "ИУС+один согласованный формат таблиц, дубликаты/периоды/полномочия, totals и денежная точность сверены",
+      "depends": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "hours_total": 296,
+      "economic_cost_rub": 591200
+    },
+    {
+      "id": "C14",
+      "scope": "core",
+      "name": "Нагрузка, отказоустойчивость и интеграционная регрессия",
+      "role_hours": {
+        "qa": 120,
+        "developer": 120,
+        "devops": 100,
+        "architect": 32
+      },
+      "acceptance": "1000DAU/200peak, длительный mixed load, latency/ошибки, отказ app/DB/зоны, queue saturation; измеренный capacity report",
+      "depends": [
+        "C03",
+        "C04",
+        "C05",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "hours_total": 372,
+      "economic_cost_rub": 778000
+    },
+    {
+      "id": "C15",
+      "scope": "core",
+      "name": "Backup/DR, restore revocation и runbooks",
+      "role_hours": {
+        "devops": 100,
+        "developer": 64,
+        "qa": 64,
+        "security": 32
+      },
+      "acceptance": "PITR+objects согласованы, другая зона/регион, измеренный restore, отзыв восстановленных токенов/сессий, data reconciliation и tabletop",
+      "depends": [
+        "C04",
+        "C05",
+        "C11",
+        "C12"
+      ],
+      "hours_total": 260,
+      "economic_cost_rub": 562800
+    },
+    {
+      "id": "C16",
+      "scope": "core",
+      "name": "UAT и поэтапный rollout",
+      "role_hours": {
+        "qa": 140,
+        "analyst": 64,
+        "hr": 160,
+        "developer": 80,
+        "ux": 24
+      },
+      "acceptance": "Все роли, внешние подписи, документы и original handover, pilot cohorts, backlog blockers и owner signoff",
+      "depends": [
+        "C06",
+        "C10",
+        "C14",
+        "C15"
+      ],
+      "hours_total": 468,
+      "economic_cost_rub": 814800
+    },
+    {
+      "id": "C17",
+      "scope": "core",
+      "name": "Обучение, инструкции, service desk и передача знаний",
+      "role_hours": {
+        "analyst": 40,
+        "support": 40,
+        "hr": 80,
+        "ux": 16,
+        "pm": 24
+      },
+      "acceptance": "Train-the-trainer, роли/заместители, база знаний, L1/L2 triage, журнал обучения и материалы доступны",
+      "depends": [
+        "C10",
+        "C12",
+        "C15"
+      ],
+      "hours_total": 200,
+      "economic_cost_rub": 328800
+    },
+    {
+      "id": "C18",
+      "scope": "core",
+      "name": "Cutover и стабилизация импорта",
+      "role_hours": {
+        "devops": 64,
+        "integration": 32,
+        "developer": 48,
+        "qa": 48,
+        "hr": 32,
+        "pm": 32,
+        "support": 32
+      },
+      "acceptance": "Go/no-go, freeze/delta, сверка и rollback point; старый источник read-only; канал поддержки включён",
+      "depends": [
+        "C06",
+        "C16",
+        "C17"
+      ],
+      "hours_total": 288,
+      "economic_cost_rub": 571200
+    },
+    {
+      "id": "C19",
+      "scope": "core",
+      "name": "Четыре недели hypercare: дополнительная мощность",
+      "role_hours": {
+        "developer": 120,
+        "devops": 48,
+        "qa": 64,
+        "support": 80,
+        "integration": 32,
+        "hr": 40,
+        "pm": 24
+      },
+      "acceptance": "Ежедневный triage; стабилизация SLA; передача открытых проблем в BAU. Эти часы сверх BAU, не замена OPEX",
+      "depends": [
+        "C18"
+      ],
+      "hours_total": 408,
+      "economic_cost_rub": 782400
+    },
+    {
+      "id": "C20",
+      "scope": "core",
+      "name": "Управление поставкой и приёмкой",
+      "role_hours": {
+        "pm": 200,
+        "analyst": 24,
+        "architect": 16,
+        "security": 16,
+        "hr": 24
+      },
+      "acceptance": "Планы, gates, риски, change control, бюджет и доказательства приёмки",
+      "depends": [
+        "C01"
+      ],
+      "hours_total": 280,
+      "economic_cost_rub": 580800
+    },
+    {
+      "id": "A01",
+      "scope": "ai_increment",
+      "name": "API inference, изоляция harness/MCP и job lifecycle",
+      "role_hours": {
+        "architect": 32,
+        "developer": 240,
+        "devops": 64,
+        "security": 48,
+        "qa": 80
+      },
+      "acceptance": "Согласованный provider/data agreement; scoped API identity, durable jobs, quotas, отмена, idempotency, version pinning, disable-agent",
+      "depends": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "hours_total": 464,
+      "economic_cost_rub": 1016000
+    },
+    {
+      "id": "A02",
+      "scope": "ai_increment",
+      "name": "PDF/image/TXT extraction и безопасный unreadable path",
+      "role_hours": {
+        "developer": 120,
+        "qa": 64,
+        "security": 24,
+        "hr": 32
+      },
+      "acceptance": "Оригиналы отдельно; text/OCR provenance, limits; unreadable/truncated явно уходит человеку, не положительный вердикт",
+      "depends": [
+        "A01"
+      ],
+      "hours_total": 240,
+      "economic_cost_rub": 483200
+    },
+    {
+      "id": "A03",
+      "scope": "ai_increment",
+      "name": "Независимый корпус и оценка качества",
+      "role_hours": {
+        "analyst": 32,
+        "qa": 120,
+        "hr": 120,
+        "developer": 40
+      },
+      "acceptance": "Не менее200 сценариев и30/critical stratum, независимая разметка+adjudication, TP/FP/FN/CI, fixed/fresh, owner decision",
+      "depends": [
+        "A01",
+        "A02"
+      ],
+      "hours_total": 312,
+      "economic_cost_rub": 529600
+    },
+    {
+      "id": "A04",
+      "scope": "ai_increment",
+      "name": "Agent telemetry, token costs, release/eval runbooks",
+      "role_hours": {
+        "devops": 48,
+        "developer": 64,
+        "qa": 40,
+        "hr": 24,
+        "security": 16
+      },
+      "acceptance": "Model/prompt/schema/policy версии, бюджеты/лимиты, regression on update, human gate, semantic vs rules отдельно",
+      "depends": [
+        "A01",
+        "A03",
+        "C12"
+      ],
+      "hours_total": 192,
+      "economic_cost_rub": 396800
+    },
+    {
+      "id": "A05",
+      "scope": "ai_increment",
+      "name": "UAT, обучение координаторов и hypercare AI",
+      "role_hours": {
+        "hr": 48,
+        "support": 16,
+        "qa": 48,
+        "developer": 40,
+        "analyst": 16,
+        "pm": 16
+      },
+      "acceptance": "Предложение только человеку, confirm stale/revoke, no signature/payment/status effect; правила fallback объяснены",
+      "depends": [
+        "A03",
+        "A04",
+        "C16"
+      ],
+      "hours_total": 184,
+      "economic_cost_rub": 326400
+    },
+    {
+      "id": "W01",
+      "scope": "workplace_increment",
+      "name": "Правила восьми сервисов и HRIS source-of-truth",
+      "role_hours": {
+        "analyst": 120,
+        "hr": 120,
+        "architect": 24,
+        "ux": 40,
+        "security": 24
+      },
+      "acceptance": "Отпуск/больничный/календарь/удалёнка-отгул/командировка/справки/техника/обучение; учебные правила заменены согласованными",
+      "depends": [
+        "C01",
+        "C02"
+      ],
+      "hours_total": 328,
+      "economic_cost_rub": 594400
+    },
+    {
+      "id": "W02",
+      "scope": "workplace_increment",
+      "name": "Восемь сервисов, каталоги и интеграции",
+      "role_hours": {
+        "developer": 800,
+        "integration": 240,
+        "qa": 240,
+        "analyst": 80,
+        "ux": 80,
+        "hr": 80
+      },
+      "acceptance": "Нет расчёта payroll/ЭЛН/payments; HRIS authoritative для leave balances; приватность отсутствий; inventory consistency; реальные шаблоны",
+      "depends": [
+        "W01",
+        "C03",
+        "C04",
+        "C07",
+        "C09"
+      ],
+      "hours_total": 1520,
+      "economic_cost_rub": 3160000
+    },
+    {
+      "id": "W03",
+      "scope": "workplace_increment",
+      "name": "Исторические записи, UAT, accessibility и обучение",
+      "role_hours": {
+        "integration": 80,
+        "qa": 140,
+        "hr": 120,
+        "analyst": 48,
+        "ux": 32,
+        "developer": 80,
+        "support": 24
+      },
+      "acceptance": "До50000 сервисных записей в одном формате; owners signoff по каждому сервису; критические роли доступны с клавиатуры",
+      "depends": [
+        "W02",
+        "C10"
+      ],
+      "hours_total": 524,
+      "economic_cost_rub": 966800
+    },
+    {
+      "id": "W04",
+      "scope": "workplace_increment",
+      "name": "Rollout и hypercare дополнения",
+      "role_hours": {
+        "developer": 64,
+        "qa": 40,
+        "devops": 24,
+        "support": 40,
+        "hr": 40,
+        "pm": 32
+      },
+      "acceptance": "Поэтапное включение; каталоги и доступ сверены; дополнительный hypercare сверх BAU",
+      "depends": [
+        "W03",
+        "C18"
+      ],
+      "hours_total": 240,
+      "economic_cost_rub": 447200
+    }
+  ],
+  "monthly_work": [
+    {
+      "id": "O01",
+      "scope": "core",
+      "name": "L1 8x5: оплаченная ёмкость, замещения и обучение",
+      "role_hours": {
+        "support": 140
+      },
+      "driver": "Shared IT service desk contract provides 8x5 scheduled coverage; People pays140 allocated service hours/month. Plan200 tickets/month across relocation+workplace at0.5h=100activeh plus40h triage/training/readiness allocation. This is not a dedicated seat; confirm supplier entitlement and available pool before rollout.",
+      "overlap_hours": {},
+      "economic_cost_rub": 196000
+    },
+    {
+      "id": "O02",
+      "scope": "core",
+      "name": "L2 исправления/небольшие изменения",
+      "role_hours": {
+        "developer": 48
+      },
+      "driver": "12 обращений/дефектов×4ч; новые функции вне backlog maintenance требуют change budget",
+      "overlap_hours": {},
+      "economic_cost_rub": 105600
+    },
+    {
+      "id": "O03",
+      "scope": "core",
+      "name": "Платформа, БД, backup, capacity и обновления",
+      "role_hours": {
+        "devops": 32
+      },
+      "driver": "Еженедельные health/capacity/backup checks и одно плановое patch window",
+      "overlap_hours": {},
+      "economic_cost_rub": 73600
+    },
+    {
+      "id": "O04",
+      "scope": "core",
+      "name": "Интеграции и data reconciliation",
+      "role_hours": {
+        "integration": 16,
+        "hr": 8
+      },
+      "driver": "4 еженедельные сверки×4integrationч;2data-quality сессии×4HRч",
+      "overlap_hours": {},
+      "economic_cost_rub": 50400
+    },
+    {
+      "id": "O05",
+      "scope": "core",
+      "name": "Регрессия релиза и доступность",
+      "role_hours": {
+        "qa": 24,
+        "ux": 4
+      },
+      "driver": "Один maintenance release/мес:20QAч+4accessibilityч; UX4ч",
+      "overlap_hours": {},
+      "economic_cost_rub": 48400
+    },
+    {
+      "id": "O06",
+      "scope": "core",
+      "name": "Доступ, privacy, vuln triage и retention",
+      "role_hours": {
+        "security": 12,
+        "hr": 4
+      },
+      "driver": "Еженедельный triage; месячная сверка увольнений/доступа; заявки удаления; quarterly access review включён усреднённо",
+      "overlap_hours": {},
+      "economic_cost_rub": 37200
+    },
+    {
+      "id": "O07",
+      "scope": "core",
+      "name": "Service ownership и измерение эффекта",
+      "role_hours": {
+        "pm": 8,
+        "analyst": 8,
+        "hr": 8
+      },
+      "driver": "Service review, KPI/data quality, бюджет и риск; не денежная экономия без budget action",
+      "overlap_hours": {},
+      "economic_cost_rub": 43200
+    },
+    {
+      "id": "O08",
+      "scope": "core",
+      "name": "Ежемесячный restore и проверка revocation",
+      "role_hours": {
+        "devops": 4,
+        "qa": 4
+      },
+      "driver": "1 drill/мес; DR полной зоны отдельно annual_events",
+      "overlap_hours": {},
+      "economic_cost_rub": 16000
+    },
+    {
+      "id": "O09",
+      "scope": "core",
+      "name": "Активные P1/P2 и postmortem",
+      "role_hours": {
+        "devops": 8,
+        "developer": 8,
+        "support": 4,
+        "security": 4
+      },
+      "driver": "Ожидаемо2incident/мес; часы фактической активной работы, отдельно от standby readiness. L1 первые4ч входят в O01: support4 здесь informational overlap и исключаются из cost.",
+      "overlap_hours": {
+        "support": 4
+      },
+      "economic_cost_rub": 46400
+    },
+    {
+      "id": "OA1",
+      "scope": "ai_increment",
+      "name": "Harness/provider, monitoring/costs и ежемесячный eval",
+      "role_hours": {
+        "developer": 8,
+        "devops": 8,
+        "qa": 16,
+        "hr": 12,
+        "security": 2
+      },
+      "driver": "1fixed/fresh eval/мес, monthly version review; разметка в HR12ч, ручной просмотр каждого run считается переменной статьёй модели",
+      "overlap_hours": {},
+      "economic_cost_rub": 86400
+    },
+    {
+      "id": "OW1",
+      "scope": "workplace_increment",
+      "name": "Дополнительная поддержка 8 сервисов",
+      "role_hours": {
+        "developer": 24,
+        "integration": 8,
+        "qa": 12,
+        "hr": 12,
+        "security": 2
+      },
+      "driver": "Дополнительно100L1 tickets/мес×0,5ч помещаются в O01; 6L2×4ч, weekly sync checks. Не второй L1 desk.",
+      "overlap_hours": {},
+      "economic_cost_rub": 115600
+    }
+  ],
+  "annual_events": [
+    {
+      "id": "Y01",
+      "scope": "core",
+      "name": "Независимая защитная проверка/pen-test и retest",
+      "cash_allowance_rub": 450000,
+      "role_hours": {
+        "security": 24,
+        "developer": 40,
+        "qa": 24
+      },
+      "driver": "До запуска и затем ежегодно/после крупного изменения; внешний заказ без воспроизведения эксплуатации; remediation труд отдельно",
+      "economic_cost_rub": 641200
+    },
+    {
+      "id": "Y02",
+      "scope": "core",
+      "name": "Крупное обновление runtime/БД и recovery compatibility",
+      "cash_allowance_rub": 0,
+      "role_hours": {
+        "developer": 64,
+        "devops": 32,
+        "qa": 48,
+        "integration": 16
+      },
+      "driver": "1major/год сверх ежемесячных security patches",
+      "economic_cost_rub": 334400
+    },
+    {
+      "id": "Y03",
+      "scope": "core",
+      "name": "Полный zone/DR drill и incident tabletop",
+      "cash_allowance_rub": 0,
+      "role_hours": {
+        "devops": 16,
+        "developer": 8,
+        "qa": 12,
+        "security": 8,
+        "hr": 8,
+        "pm": 4
+      },
+      "driver": "Ежегодно; ежемесячныйrestore учитываетсяO08",
+      "economic_cost_rub": 116000
+    },
+    {
+      "id": "Y04",
+      "scope": "core",
+      "name": "Проверка процесса, retention и переобучение",
+      "cash_allowance_rub": 0,
+      "role_hours": {
+        "analyst": 24,
+        "hr": 32,
+        "support": 16,
+        "security": 16
+      },
+      "driver": "Годовой цикл; юридическая экспертиза внешнего owner не предоставлена и входит allowanceY05",
+      "economic_cost_rub": 155200
+    },
+    {
+      "id": "Y05",
+      "scope": "core",
+      "name": "Внешняя privacy/правовая экспертиза документов",
+      "cash_allowance_rub": 150000,
+      "role_hours": {},
+      "driver": "До запуска+годовой review; оценочный резерв услуг, не утверждение соответствия закону",
+      "economic_cost_rub": 150000
+    },
+    {
+      "id": "YA1",
+      "scope": "ai_increment",
+      "name": "Крупная смена модели/провайдера",
+      "cash_allowance_rub": 0,
+      "role_hours": {
+        "developer": 40,
+        "devops": 16,
+        "qa": 40,
+        "hr": 40,
+        "security": 8
+      },
+      "driver": "1существенный переход/год; fixed/fresh eval, SDD backfill и owner gate; обычный monthlyevalOA1 отдельно",
+      "economic_cost_rub": 273600
+    },
+    {
+      "id": "YW1",
+      "scope": "workplace_increment",
+      "name": "Изменение годовых правил/шаблонов сервисов",
+      "cash_allowance_rub": 0,
+      "role_hours": {
+        "analyst": 24,
+        "developer": 32,
+        "integration": 16,
+        "qa": 32,
+        "hr": 24
+      },
+      "driver": "Один согласованный annual policy change; постоянный payroll/legal engine не входит",
+      "economic_cost_rub": 242400
+    }
+  ],
+  "infra_monthly_estimates": [
+    {
+      "id": "I01",
+      "scope": "core",
+      "name": "App2зоны+jobcapacity",
+      "budget_rub": 30000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I02",
+      "scope": "core",
+      "name": "ManagedHA PostgreSQL+100GB",
+      "budget_rub": 60000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I03",
+      "scope": "core",
+      "name": "Objectstorageдо1TB+requests",
+      "budget_rub": 12000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I04",
+      "scope": "core",
+      "name": "LB/DNS/TLS/сеть",
+      "budget_rub": 8000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I05",
+      "scope": "core",
+      "name": "PITRbackup+независимаякопия",
+      "budget_rub": 12000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I06",
+      "scope": "core",
+      "name": "WarmDRcapacity/межрегиональнаякопия",
+      "budget_rub": 22000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I07",
+      "scope": "core",
+      "name": "Staging/CI/registry",
+      "budget_rub": 22000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I08",
+      "scope": "core",
+      "name": "Monitoring/logs/alerts",
+      "budget_rub": 18000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I09",
+      "scope": "core",
+      "name": "AV/WAF/secrets/securityservices",
+      "budget_rub": 16000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I10",
+      "scope": "core",
+      "name": "Трафик/mail/служебныеAPI",
+      "budget_rub": 6000,
+      "status": "engineering_allowance_no_vendor_quote"
+    },
+    {
+      "id": "I11",
+      "scope": "core",
+      "name": "Service-desk/knowledgebaseincrement",
+      "budget_rub": 6000,
+      "status": "engineering_allowance_no_vendor_quote"
+    }
+  ],
+  "additional_monthly_allowances": [
+    {
+      "id": "IA1",
+      "scope": "ai_increment",
+      "name": "Isolatedagentworkers/extraction/extraauditstorage",
+      "budget_rub": 10000,
+      "exclude": "Model/OCRper-runfees and humanper-runreview calculated separately"
+    },
+    {
+      "id": "IW1",
+      "scope": "workplace_increment",
+      "name": "Extrastorage/compute/traffic",
+      "budget_rub": 8000
+    }
+  ],
+  "oncall": {
+    "status": "paid_planning_assumption_not_employment_terms_or_vendor_quote",
+    "mode": "pooled_primary_secondary_P1_only",
+    "average_calendar_hours_month": 730,
+    "business_coverage_hours_month": 173.33333333333334,
+    "outside_coverage_hours_month": 556.6666666666666,
+    "primary_role": "devops",
+    "secondary_role": "developer",
+    "primary_readiness_fraction": 0.15,
+    "secondary_readiness_fraction": 0.1,
+    "readiness_cost_formula": "(8760-2080)/12*(0.15*2300+0.10*2200+0.05*2600)",
+    "readiness_cost_monthly_rub": 386883.33,
+    "active_incident_hours_source": "O09; readiness does not buy unlimited incident labor",
+    "active_hours_extra_night_premium_fraction": 0.5,
+    "night_premium_assumption_hours_month": {
+      "devops": 4,
+      "developer": 4,
+      "security": 2
+    },
+    "night_premium_cost_monthly_rub": 11600.0,
+    "roster": "At least six trained engineers across the shared technical pool, named primary+secondary; additionally paid security escalation backstop. People funds readiness and active hours. Confirm real pool availability before go-live; existingSOC entitlement may replace security readiness only with documented funded allocation, never by assuming free standby.",
+    "targets_proposed": "P1ack<=30calendarmin24x7; technicalrestore/workaround<=8calendarhours, subjectdependencies. No24x7businessapprovalpromise.",
+    "security_escalation_role": "security",
+    "security_escalation_readiness_fraction": 0.05,
+    "primary_secondary_only_readiness_monthly_rub": 314516.67,
+    "security_escalation_readiness_monthly_rub": 72366.67
+  },
+  "dedicated_desk_alternative": {
+    "scope": "OnecontinuouslyoccupiedL1seat24x7; NOTpartofbaseoncallbudget",
+    "annual_seat_hours": 8760,
+    "annual_handover_hours": 182.5,
+    "paid_hours_fte_year": 2080,
+    "productive_hours_fte_year": 1600,
+    "fte_exact": 5.5890625,
+    "fte_budget_rounded": 6,
+    "monthly_paid_l1_hours": 1040.0,
+    "monthly_l1_salary_equivalent_rub": 1456000.0,
+    "formula": "ceil((8760+365*0.5)/1600)*2080/12*support_rate",
+    "increment_vs_base_O01_rub": 1260000.0,
+    "critical": "L1deskdoesnotreplaceL2L3/securityreadinessorP1activehours; keeponcalluntilseparatelydesignedfullystaffedtechnicaldesk. NoadditionalO01duplicated."
+  },
+  "licensing_and_external_dependencies": [
+    {
+      "name": "ExistingIdP/SSO",
+      "base_increment_rub_month": 0,
+      "reason": "Предположение:SSO/MFA/10kactiveidentitiesужеоплаченыорганизацией; требуетсяпроверкаплана/договора, анеутверждениебесплатности",
+      "sensitivity": "10000*incremental_license_rub_user_month; например100руб даёт1000000руб/мес, этоwhat-ifнеценапоставщика"
+    },
+    {
+      "name": "HRIS/accounting/mail",
+      "base_increment_rub_month": 0,
+      "reason": "ДоступныеAPI/транспортлицензированывсуществующихсистемах;integrationworkвключена; paidAPIconnectors/запросывендоровдобавляютсяпоquote"
+    },
+    {
+      "name": "Свойкод/openstack",
+      "base_increment_rub_month": 0,
+      "reason": "Нетper-seatлицензииPeople; infra,CI,deskиsecuritybudgetучтены, OSSlicenseобязанностипроверяютсяC11"
+    },
+    {
+      "name": "Legalqualifiede-signature",
+      "base_increment_rub_month": 0,
+      "reason": "Необязательнадляэтихграниц; внешняявлажнаяподпись+оригиналысохраняются; есливключать—отдельныйпроект/лицензии/идентификация/архив"
+    }
+  ],
+  "incident_financial_risk": {
+    "expected_loss_excludes": "Allstaffhours,readiness,premiums,infraalreadyabove",
+    "rule": "Expectednonlaborcashloss=sum(probability_event*nonlaborimpact_event); useexplicitlow/base/highassumptionsandreservepolicy. IRannualretainer/forensicsvendorquotesnotyetreceived. Do not equate paid IR labor with expected loss.",
+    "major_incident_cash_contingency_example_rub_year": 300000,
+    "example_status": "Unallocatedbudgetreserve,notmeasuredexpectedloss; donotbookasbothreserveandexpectedloss"
+  },
+  "exit_once": {
+    "timing": "Atendof36monthoperationorseparateapprovedexitdate",
+    "core_role_hours": {
+      "analyst": 24,
+      "developer": 40,
+      "integration": 32,
+      "devops": 32,
+      "qa": 24,
+      "security": 16,
+      "hr": 24,
+      "pm": 16
+    },
+    "ai_extra_role_hours": {
+      "developer": 16,
+      "qa": 12,
+      "devops": 8,
+      "security": 8
+    },
+    "workplace_extra_role_hours": {
+      "integration": 16,
+      "qa": 12,
+      "hr": 16
+    },
+    "external_cash_allowance_rub": 50000,
+    "acceptance": "Openexportwithschema/versions/filehashesandsignatureprovenance; parallelread-onlyhandover; IdP/app/APIkey/agentprovidertokenrevocation; dataagreementclosure; agreedretention/deletionincludingbackupaging; ownerreceipt. Originalsremainwithlegalcustodian."
+  },
+  "planning_staffing": {
+    "delivery_weeks_core": 32,
+    "delivery_weeks_ai_increment_parallel": 12,
+    "workplace_weeks_parallel_after_reglement": 16,
+    "productive_delivery_hours_fte_week": 32,
+    "capacity_formula": "rolehours/(32productivehours_per_week*staffedweeks); peakcapacitydependsdependenciesandmustbecheckedbyCPM,notjustsumhours",
+    "core_rough_team": "2-3developers,0.5-1QA,0.5DevOps,sharedarchitect/security/integration/UX,analyst/PMandnamedHR. Workplaceincrementneedsadditionaldevelopersandintegrationcapacity; nosamehoursdouble-booked."
+  },
+  "source_files": [
+    "stage3/spec/spec.md",
+    "stage3/operations/operations-plan.md",
+    "stage3/operations/sli-catalog.json",
+    "stage1/requirements.json",
+    "stage1/case-audit.md",
+    "docs/superpowers/specs/stage2-design.md",
+    "docs/superpowers/specs/product-demo-design.md",
+    "docs/operations.md",
+    "docs/employee-services.md"
+  ],
+  "totals_by_scope": {
+    "core": {
+      "project_role_hours": {
+        "analyst": 652,
+        "architect": 280,
+        "ux": 260,
+        "developer": 2028,
+        "qa": 1224,
+        "devops": 764,
+        "hr": 664,
+        "pm": 320,
+        "security": 312,
+        "integration": 632,
+        "support": 152
+      },
+      "project_total_hours": 7288,
+      "project_economic_labor_rub": 14876000,
+      "monthly_economic_labor_rub": 616800,
+      "annual_event_economic_cost_rub": 1396800
+    },
+    "ai_increment": {
+      "project_role_hours": {
+        "analyst": 48,
+        "architect": 32,
+        "ux": 0,
+        "developer": 504,
+        "qa": 352,
+        "devops": 112,
+        "hr": 224,
+        "pm": 16,
+        "security": 88,
+        "integration": 0,
+        "support": 16
+      },
+      "project_total_hours": 1392,
+      "project_economic_labor_rub": 2752000,
+      "monthly_economic_labor_rub": 86400,
+      "annual_event_economic_cost_rub": 273600
+    },
+    "workplace_increment": {
+      "project_role_hours": {
+        "analyst": 248,
+        "architect": 24,
+        "ux": 152,
+        "developer": 944,
+        "qa": 420,
+        "devops": 24,
+        "hr": 360,
+        "pm": 32,
+        "security": 24,
+        "integration": 320,
+        "support": 64
+      },
+      "project_total_hours": 2612,
+      "project_economic_labor_rub": 5168400,
+      "monthly_economic_labor_rub": 115600,
+      "annual_event_economic_cost_rub": 242400
+    }
+  },
+  "workplace_benefit_hypotheses": [
+    {
+      "id": "leave",
+      "service": "Отпуск",
+      "events_employee_year": 3,
+      "employee_minutes_saved_event": 8,
+      "hr_minutes_saved_event": 6,
+      "manager_minutes_saved_event": 2,
+      "boundary": "Оформление/проверка заявления; правовые расчёты и фактический отдых исключены",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "sick",
+      "service": "Больничный",
+      "events_employee_year": 1,
+      "employee_minutes_saved_event": 6,
+      "hr_minutes_saved_event": 4,
+      "manager_minutes_saved_event": 0,
+      "boundary": "Сообщение периода/статус; медицинская диагностика и оформление ЭЛН вне портала",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "calendar",
+      "service": "Календарь",
+      "events_employee_year": 24,
+      "employee_minutes_saved_event": 2,
+      "hr_minutes_saved_event": 0,
+      "manager_minutes_saved_event": 0,
+      "boundary": "Самостоятельный поиск доступности вместо уточняющих сообщений; исключены действия подачи/согласования остальных заявок",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "remote",
+      "service": "Удалённая работа / отгул",
+      "events_employee_year": 6,
+      "employee_minutes_saved_event": 3,
+      "hr_minutes_saved_event": 1,
+      "manager_minutes_saved_event": 1,
+      "boundary": "Одна заявка, одна маршрутизация; дни отсутствия не считаются отдельными событиями",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "travel",
+      "service": "Командировка",
+      "events_employee_year": 0.5,
+      "employee_minutes_saved_event": 12,
+      "hr_minutes_saved_event": 6,
+      "manager_minutes_saved_event": 4,
+      "boundary": "Только обычные командировки; релокация/продление и время фактической поездки исключены",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "certificate",
+      "service": "Справки",
+      "events_employee_year": 1,
+      "employee_minutes_saved_event": 10,
+      "hr_minutes_saved_event": 8,
+      "manager_minutes_saved_event": 0,
+      "boundary": "Заказ/статус/выдача справки; согласованный реальный шаблон вместо DEMO",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "equipment",
+      "service": "Оборудование",
+      "events_employee_year": 0.5,
+      "employee_minutes_saved_event": 12,
+      "hr_minutes_saved_event": 8,
+      "manager_minutes_saved_event": 3,
+      "boundary": "Запрос/маршрутизация выдачи-возврата; физическая логистика и ремонт исключены",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    },
+    {
+      "id": "learning",
+      "service": "Обучение",
+      "events_employee_year": 2,
+      "employee_minutes_saved_event": 13,
+      "hr_minutes_saved_event": 4,
+      "manager_minutes_saved_event": 2,
+      "boundary": "Поиск курса/заявка/запись/статус; учебное время, стоимость курса и эффект навыка исключены",
+      "status": "Unmeasured hypothesis; signed baseline/time study required; no assumed cash realization"
+    }
+  ],
+  "workplace_benefit_hypothesis_totals": {
+    "employee_minutes_year": 144.0,
+    "employee_minutes_month": 12.0,
+    "hr_minutes_per_employee_year": 51.0,
+    "manager_minutes_per_employee_year": 19.5,
+    "warning": "12minutes/month is an explicitly constructed testable planning scenario, not an observed fact or sufficient reason to build. All eight effects use independent event definitions; measure calendar overlap and subtract review/correction/rework time. Cash realization default0."
+  },
+  "scale_profiles": [
+    {
+      "employees": 450,
+      "architecture": "One containerized modular monolith; managed Postgres single instance; object storage; daily independent backup; staging on demand. No HA or 24x7 technical restoration promise. Existing SSO/HRIS/mail contracts reused.",
+      "monthly_shared_core_role_hours": {
+        "support": 12,
+        "developer": 12,
+        "devops": 8,
+        "qa": 8,
+        "integration": 4,
+        "security": 4,
+        "analyst": 2,
+        "pm": 2,
+        "hr": 4
+      },
+      "infra_allowance_monthly_rub": 45000,
+      "paid_oncall_readiness_monthly_rub": 0,
+      "workplace_maintenance_hours_multiplier": 0.35,
+      "ai_maintenance_hours_multiplier": 0.5,
+      "critical_support": "8x5 only; outside hours queued for next coverage window",
+      "build_economics_note": "Same full portal functions have substantial fixed development cost; do not assume project labor proportional to450/10000. First compare reuse/buy and existing HRIS forms."
+    },
+    {
+      "employees": 1000,
+      "architecture": "One app instance with tested redeploy; managed Postgres; object storage; independent backup; permanent small staging. No HA. Existing SSO and shared IT desk8x5.",
+      "monthly_shared_core_role_hours": {
+        "support": 24,
+        "developer": 16,
+        "devops": 12,
+        "qa": 12,
+        "integration": 6,
+        "security": 6,
+        "analyst": 4,
+        "pm": 4,
+        "hr": 6
+      },
+      "infra_allowance_monthly_rub": 65000,
+      "paid_oncall_readiness_monthly_rub": 0,
+      "workplace_maintenance_hours_multiplier": 0.5,
+      "ai_maintenance_hours_multiplier": 0.6,
+      "critical_support": "8x5 only; proposed RPO24calendarh/RTO8workingh",
+      "build_economics_note": "Full functional scope, lean topology; reusing HRIS reduces build effort only if approved fit-gap explicitly removes duplicate work."
+    },
+    {
+      "employees": 5000,
+      "architecture": "Two app nodes across zones, HA Postgres, object storage, independent backups and warm DR; staging/CI/monitoring; paid pooled primary+secondary P1 oncall24x7.",
+      "monthly_shared_core_role_hours": {
+        "support": 80,
+        "developer": 32,
+        "devops": 28,
+        "qa": 20,
+        "integration": 12,
+        "security": 12,
+        "analyst": 6,
+        "pm": 6,
+        "hr": 12
+      },
+      "infra_allowance_monthly_rub": 160000,
+      "paid_oncall_readiness_monthly_rub": 386883.33,
+      "workplace_maintenance_hours_multiplier": 0.75,
+      "ai_maintenance_hours_multiplier": 0.85,
+      "critical_support": "P1 ack30calendarmin; targetrestore8calendarh; ordinary8x5",
+      "build_economics_note": "HA topology roughly fixed; half users does not halve oncall or security overhead."
+    },
+    {
+      "employees": 10000,
+      "architecture": "Containerized modular monolith,2appzones,HA PostgreSQL,objectstorage,existingIdP,HRIS/accounting/mail; target design only. Current Node/SQLite/localfile/CLI demo is not this deployment.",
+      "monthly_shared_core_role_hours": null,
+      "monthly_hours_source": "monthly_work core entries O01–O09, with O09 support4h overlap excluded",
+      "infra_allowance_monthly_rub": 212000,
+      "paid_oncall_readiness_monthly_rub": 386883.33,
+      "workplace_maintenance_hours_multiplier": 1,
+      "ai_maintenance_hours_multiplier": 1,
+      "critical_support": "P1 ack30calendarmin; targetrestore8calendarh; ordinary8x5",
+      "build_economics_note": "Full WBS is10000-scale reference. Capability exists only after funded work, acceptance and provider contracts."
+    }
+  ],
+  "scale_costing_rules": [
+    "Scale profile monthly_shared_core_role_hours replaces ALL core monthly_work labor, except10k uses full rows; never add both. Annual event cost stays separate.",
+    "For<10k, add monthly AI/workplace increments using profile multipliers; these are planning allowances, not measured staffing. Keep corpus minimum and safety gates unchanged.",
+    "Infra allowance replaces infra_monthly_estimates sum; add IA1/IW1 only when selected. Existing license entitlement is conditional at every scale.",
+    "For450/1000,24x7oncall=0 means no such service level; it does not mean free readiness. Dedicated desk is optional at every scale and replaces shared L1 allocation only.",
+    "Core functional WBS is largely fixed. Remove only specific topology/deployment work for small scale with documented fit-gap; do not multiply all CAPEX by employee count.",
+    "Annual relocation volume by scale must be supplied separately; do not multiply1500 by all scale profiles or treat5000users as5000relocations."
+  ],
+  "upfront_external_allowances": [
+    {
+      "name": "Initial independent defensive security assessment/retest",
+      "budget_rub": 450000,
+      "relation": "Same unit allowance asY01 but pre-go-live event; annualY01 begins after first operating year, not a duplicate atgo-live"
+    },
+    {
+      "name": "Initial privacy/document template review",
+      "budget_rub": 150000,
+      "relation": "Same unit allowance asY05 but pre-go-live event; do not countY05 again atgo-live"
+    },
+    {
+      "name": "Delivery tools/CI/synthetic test corpus setup",
+      "budget_rub": 120000,
+      "relation": "One-time tools during build; project infra/monthly delivery environments separately prorated"
+    }
+  ],
+  "small_scale_wbs_substitutions": [
+    {
+      "task_id": "C04",
+      "scales": [
+        450,
+        1000
+      ],
+      "replace_role_hours": {
+        "devops": 110,
+        "architect": 24,
+        "developer": 48,
+        "qa": 24,
+        "security": 24
+      },
+      "reason": "Single app and managed non-HA DB; no HA switch procedure. SSO,secrets,staging,CI and backup remain.",
+      "hours_delta": -130,
+      "economic_cost_delta_rub": -295800
+    },
+    {
+      "task_id": "C14",
+      "scales": [
+        450,
+        1000
+      ],
+      "replace_role_hours": {
+        "qa": 80,
+        "developer": 64,
+        "devops": 48,
+        "architect": 16
+      },
+      "reason": "Smaller agreed load and restart/redeploy tests; no zone failover promise.",
+      "hours_delta": -164,
+      "economic_cost_delta_rub": -350800
+    },
+    {
+      "task_id": "C15",
+      "scales": [
+        450,
+        1000
+      ],
+      "replace_role_hours": {
+        "devops": 64,
+        "developer": 48,
+        "qa": 48,
+        "security": 32
+      },
+      "reason": "Daily consistent backup and measured restore within coverage; no warm DR. Revocation and original-file verification still mandatory.",
+      "hours_delta": -68,
+      "economic_cost_delta_rub": -145200
+    }
+  ]
+}

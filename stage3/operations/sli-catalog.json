@@ -1,6 +1,5 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-13",
   "purpose": "Reusable operational specification, not measured production compliance",
   "definitions": {
     "SLI": "Observed good events / all eligible events over explicit window",
@@ -125,11 +124,11 @@
   "recovery_objectives": {
     "status": "proposed_unverified",
     "RPO_hours": 24,
-    "RTO_hours": 4,
-    "coverage_assumption": "09:00-18:00 Europe/Moscow business days; 24x7 support not funded here",
+    "RTO_hours": 8,
+    "coverage_assumption": "Small8x5;largepaidP1pooled24x7target; ordinary8x5",
     "existing_offline_script_enforces_server_stopped": false,
     "restored_auth_session_revocation_implemented": false,
-    "RTO_clock": "4 coverage hours from incident declaration; pause outside weekdays09–18Europe/Moscow; proposed tightening pending approval"
+    "RTO_clock": "Baseline8workingh;proposedlarge8calendarhafterpaidoncallcontract. No achievement measured."
   },
   "alerts": {
     "status": "planned_not_deployed",
@@ -153,7 +152,24 @@
   "baseline_alignment": {
     "NFR05": "Calendar-month acceptance and measurement coverage>=99%; rolling30days additional operational window",
     "NFR04": "500 synthetic requests,10 concurrent users,p95<=1s not verified here",
-    "NFR06": "Baseline RTO8 working hours,quarterly drill remains until approval; proposed4 coverage hours/monthly drill needs gate",
+    "NFR06": "Baseline24calendarh/8workingh;monthlydrill/large24x7tighteningpendinggate",
     "RPO": "Calendar24hours; actual unmeasured"
+  },
+  "rollout_profiles": {
+    "450/1000": {
+      "ordinary_support": "8x5",
+      "HA": false,
+      "RPO_calendar_hours": 24,
+      "RTO_working_hours": 8,
+      "actual_measured": false
+    },
+    "5000/10000": {
+      "ordinary_support": "8x5",
+      "P1": "paid pooled24x7; existing contracted pool forA3",
+      "ack_calendar_minutes": 30,
+      "restore_calendar_hours": 8,
+      "HA": "target for standalone; A3fit-gap",
+      "actual_measured": false
+    }
   }
 }

@@ -1,21 +1,13 @@
 {
-  "as_of": "2026-12-13T16:51:19.616867+00:00",
-  "scope": "Artifact verification only, not rerun of historical app tests or new production experiment",
+  "scope": "Static verification of full-rollout planning artifacts and unchanged demo evidence; no new model/production run",
   "checks": {
-    "json_schema_parse": true,
-    "source_evidence_unchanged": true,
-    "measurement_script_hash_matches": true,
-    "bounded_loopback_no_model": true,
-    "http_evidence_counts_match": true,
-    "all_http_successful": true,
-    "state_percentiles_recomputed": true,
-    "ready_percentiles_recomputed": true,
-    "rules_proposed_only_no_quality_claim": true,
-    "risk_map_12_complete": true,
-    "all_slo_targets_marked_unverified": true,
-    "primary_source_research_present": true
+    "risk_register_16_rows": true,
+    "all_four_nist_functions_populated": true,
+    "source_code_hashes_match_historical_evidence": true,
+    "sli_catalog_parse": true,
+    "live_lab_rerun": false,
+    "industrial_target_implemented": false
   },
-  "passed": 12,
-  "failed": 0,
-  "node_script_syntax": "node --check passed immediately before this verification"
+  "historical_lab": "lab-measurement.json;73HTTPrequests/0modelcalls;result not a production SLO",
+  "current_operations_plan": "operations-plan.md"
 }

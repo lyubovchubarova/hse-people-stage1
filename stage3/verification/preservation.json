@@ -1,10 +1,7 @@
 {
-  "baseline_commit": "7723d15c42280267378e7ac32166bda9533e699b",
-  "tracked_blobs_checked": 280,
-  "changed_existing_blobs": [],
-  "allowed_navigation_changes": [
-    "README.md",
-    ".gitignore"
-  ],
-  "application_and_stage1_stage2_unchanged": true
+  "baseline_commit": "5362e4a",
+  "protected_existing_blobs": 280,
+  "changed_protected_blobs": [],
+  "application_and_stage1_stage2_unchanged": true,
+  "allowed_changes": "Stage3 and navigation README; noLMS"
 }

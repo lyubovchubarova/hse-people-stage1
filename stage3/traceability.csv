@@ -1,15 +1,15 @@
-id,requirement,source,spec,report,evidence,status_or_limit
-C01,Метод эффективности,К1 с.2–3; К2 с.6–10,TEO01–03,"Отчёт§3–6,11",model/assumptions.json; model/calculate.py,Ресурсная оценка и финансовая отдельно; baseline не измерен
-C02,Метрики внедрения,К1 с.2–3,"TEO03,08–09","Отчёт§6,12,15–16",operations/sli-catalog.json,K1–K6 прежние определения; SLO и качество плановые
-C03,Оценка ресурсов,К1 с.3,TEO05,"Отчёт§7,9–10",model/assumptions.json; workbook/build.mjs,Внешняя условная команда; часы не факт студенческой работы
-C04,Расчёт сроков,К1 с.3,TEO05,Отчёт§8,model/calculate.py; лист График,CPM16/17недель; upside требует доп.мощности
-M01,Расширенный TCO,К1 с.3 п.1,TEO04,Отчёт§9–10,model/results.json,"Calls,harness,sandbox,logging,review,monitoring,update,exit; own training0с причиной"
-M02,Classic vs AI-native и DORA,К1 с.3 п.2,"TEO01,07","Отчёт§2,7–8,13–14",model/cashflow-*.csv; research/public-sources.json,Активность≠результат; AI не объявлен всегда дешевле
-M03,"SLI/SLO, AI quality и cost/op",К1 с.3 п.3,TEO08–09,"Отчёт§12,15–16",operations/lab-measurement.json; sli-catalog.json,Лабораторный rules тест не семантический benchmark
-M04,"Эксплуатация, drift, fallback, SDD",К1 с.3 п.4,TEO10,Отчёт§17,operations/operations-plan.md; spec/spec.md,Текущие пробелы не объявлены реализованными
-M05,NIST GOVERN MAP MEASURE MANAGE,К1 с.3 п.5,TEO11,Отчёт§19,operations/risk-register.csv,12рисков; владельцы и acceptance pending
-G03,Итоговая защита,К1 с.3 результат,TEO13,Отчёт§20,defense.md; sdd-journal.csv,Ожидается; пользователь/тесты не заменяют преподавателя
-X01,Артефакты и SDD в репозитории,К1 с.3 сквозное1,TEO13,"Отчёт§20,22",spec/; traceability.csv; manifest.json,Один репозиторий с этапами1–2
-X02,Журнал влияющих действий агента,К1 с.3 сквозное2,TEO13,Отчёт§20,sdd-journal.csv,Крупные действия с evidence и human-gate; pending явно
-X03,Анализ ошибок ИИ1–2страницы,К1 с.3 сквозное3,TEO14,Отчёт§21,verification/math-review.md; content-review.md,Конкретные дефекты и исправления;1страница
-X04,Предметная область сохранена,К1 с.3 сквозное4,"TEO01,12","Отчёт§2,5,18",../stage1/case-audit.md; model/optional-workplace.json,Дополнительные правила прототипа помечены; HRсервисы отдельно
+id,requirement,source,spec,report_topic,evidence,status_or_limit
+C01,Метод эффективности,К1с.2–3;К2с.6–10,TEO01–03,Метод/выгоды/NPV,model/calculate.py;model/results.json,"Ресурснаяоценка,cashотдельно,baselineunknown"
+C02,Метрики внедрения,К1с.2–3,"TEO03,08–09",KPI/SLI/unitcost,operations/sli-catalog.json,ПрежниеK1–K6;ITстоимостьсмешанногособытиянеполнаясебестоимость
+C03,Оценка ресурсов,К1с.3,TEO04–05,Ресурсы/полныйTCO,model/assumptions.json;operations/rollout-workloads.json,"WBS,обучение,переход,интеграции,поддержка,licences"
+C04,Расчёт сроков,К1с.3,TEO05,CPM/ресурсныепики,model/calculate.py,34недA1/A2;12–24A3;upsideconditionalcapacity
+M01,Расширенный TCO,К1с.3п.1,TEO04,ПолныйTCO/AI,model/results.json;research/rollout-pricing.json,Cloud/AI/workers/review/eval/annualupdates/oncall/exit
+M02,Classic vs AI-native и DORA,К1с.3п.2,"TEO01,07",Альтернативы/DORA,model/cashflow-*.csv;research/public-sources.json,"Активность≠результат;AIдобавочныйэффект0,общаявыгоданеAIэффект"
+M03,"SLI/SLO,AIquality,cost/op",К1с.3п.3,TEO08–09,Эксплуатационныеметрики,operations/lab-measurement.json;operations/sli-catalog.json,Labневпроизводстве;semanticsunknown;denominatorявный
+M04,"Эксплуатация,drift,fallback,SDD",К1с.3п.4,TEO10,Сопровождение/SDD,operations/operations-plan.md;spec/spec.md,"Targetплан,нефактреализации"
+M05,NIST GOVERN MAP MEASURE MANAGE,К1с.3п.5,TEO11,Риски,operations/risk-register.csv,"16рисков,ownersиpendinggates"
+G03,Итоговая защита,К1с.3результат,TEO13,Human-gates/защита,defense.md;sdd-journal.csv,Ожидается;не замененафайламииавтопроверками
+X01,Артефакты и SDD в репозитории,К1с.3сквозное1,TEO13,Электронноеприложение,spec/;traceability.csv;manifest.json,Единыйрепозиторийсэтапами1–2
+X02,Журнал действий агента,К1с.3сквозное2,TEO13,SDD/human-gates,sdd-journal.csv,"Крупныедействия,evidence,pendinggate"
+X03,Анализ ошибок ИИ1–2страницы,К1с.3сквозное3,TEO14,Ограничения/ошибкиагента,verification/math-review.md;verification/content-review.md,"Конкретныеошибки/исправления,безобещанияоценки10"
+X04,Предметная область сохранена,К1с.3сквозное4,"TEO01,12",Границы/раздельныевыгоды,../stage1/case-audit.md;model/assumptions.json,"P1–P6/документы/подписи;8сервисоврасширениеоболочки,неподменаисходногокейса"

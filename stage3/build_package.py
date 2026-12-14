@@ -26,6 +26,8 @@ files = sorted(
         x
         for x in files
         if x
+        and (ROOT / x).is_file()
+        and not (ROOT / x).is_symlink()
         and (x.startswith("stage3/") or x in REPORTS + SUPPORT)
         and x not in [MANIFEST, ARCHIVE]
     )

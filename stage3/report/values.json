@@ -1,1 +1,16 @@
-{}
+{
+  "scope": "full_rollout",
+  "scales": [
+    450,
+    1000,
+    5000,
+    10000
+  ],
+  "horizons_months": [
+    36,
+    60
+  ],
+  "cash_realization": 0,
+  "section_count": 28,
+  "model_source": "stage3/model/results.json"
+}

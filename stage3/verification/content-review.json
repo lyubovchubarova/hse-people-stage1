@@ -1,154 +1,119 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "as_of": "2026-12-13",
-  "reviewer": "stage3_final_review independent subagent",
+  "reviewer": "independent rollout_final_review subagent",
   "status": "pass",
+  "reviewed_report_sections": 28,
   "scope": [
-    "source assignment PDF physical pages2–3",
-    "stage3/report/sections.json all original22 sections plus prepare.py revisions",
-    "model assumptions/results/calculate.py",
-    "course-materials.md/course-index.json and local course text",
-    "operations risk-register/SLI/operations-plan/lab evidence",
-    "stage1/requirements.json KPI/NFR",
-    "stage3/spec/spec.md,plan.md,tasks.md",
-    "stage3/traceability.csv,assignment-coverage.csv,sdd-journal.csv",
-    "final generated23 sections incl13.1 graphs; delivery render pages11–25"
+    "Исходное задание, физические страницы PDF 2–3: текст извлечён из локального оригинала",
+    "Все 28 актуальных разделов sections.json после исправления §7 и §22",
+    "Метод, предпосылки, A0/A1/A2/A3, 4 масштаба и горизонты 36/60",
+    "assumptions/results/calculate.py; реестр входов; полный жизненный цикл затрат",
+    "Operations/SLI/NIST, исходные stage1 KPI/NFR, кейс и условия допуска",
+    "Course-map, spec/plan/tasks, матрицы, SDD-журнал и защита"
   ],
   "excluded": [
-    "Workbook validation: separate agent",
-    "Re-execution of numerical model: independently reviewed by math reviewer",
-    "External source retrieval: reviewed stored registry and limitations, not a second full web audit",
-    "Source code penetration/security testing",
-    "Teacher approval; LMS/Git publication"
+    "Полный повтор 227338 независимых математических проверок: отдельная приёмка",
+    "Проверка формульной книги: отдельная приёмка",
+    "Повторная загрузка каждого внешнего тарифа/источника: проверены сохранённые реестры и статус допущений",
+    "Промышленная реализация, pentest, фактическое обучение/качество модели",
+    "Одобрение преподавателя/бизнеса/владельцев и действия в LMS"
   ],
   "findings": [
     {
-      "id": "C01",
+      "id": "RC01",
+      "severity": "P1",
+      "title": "KPI этапа 1 были подменены",
+      "evidence": "Первый финальный текст §7 заменял K3–K6 другими метриками: повторные возвраты, общая комплектность, стоимость и удовлетворённость.",
+      "resolution": "Повторно прочитана таблица после исправления: K3 — первый P2→P3 / первичные заявки; K4 — первые комплекты расходов с решением бухгалтерии; K5 — прослеживаемость успешных решений; K6 — просроченные открытые с due_at. K1/K2, исходные гипотезы и владельцы сохранены.",
+      "status": "resolved_verified"
+    },
+    {
+      "id": "RC02",
       "severity": "P2",
-      "title": "Неверная связь R06 с бюджетом",
-      "evidence": "Первоначальная таблица раздела 19 называла R05/R06 дрейфом модели и превышением бюджета; в risk-register.csv R06 — очередь и lifetime cap 200 jobs, бюджет — R12.",
-      "resolution": "В prepare.py исправлено на drift/capacity; финальный generated sections проверяется ниже.",
-      "status": "resolved_verified_final4"
+      "title": "Малые профили обещали неоплаченную HA-приёмку",
+      "evidence": "450/1000 WBS C04/C14/C15 первоначально имели общие acceptance с двумя зонами, DB HA и PITR.",
+      "resolution": "Проверены актуальные assumptions: small single instance/redeploy/backup/restore в покрытии 8×5; без HA и отказа зоны. Согласовано с профилями и ops.",
+      "status": "resolved_verified"
     },
     {
-      "id": "C02",
+      "id": "RC03",
+      "severity": "P1",
+      "title": "A3 могла повторно присваивать выгоды имеющейся платформы",
+      "evidence": "Совместимые оплаченные HR-сервисы A3 не доказывают, что выгода ещё доступна относительно существующего A0.",
+      "resolution": "Report §§2/6, spec и ops требуют чистого приращения к реально используемому A0 и вычета already-realized benefits до инвестиционного решения; §16 содержит отдельный стресс 50% эффекта с неизменным TCO.",
+      "status": "resolved_verified"
+    },
+    {
+      "id": "RC04",
       "severity": "P2",
-      "title": "SSO gate против сметы ограниченного пилота",
-      "evidence": "Первоначальный R03 и admission paragraph operations-plan требовали SSO, исключённый из TCO ограниченного пилота.",
-      "resolution": "Verified R03 CSV and operations-plan admission: checked local login/roles for limited pilot; separately budgeted SSO gate before corporate rollout.",
-      "status": "resolved_verified_final4"
+      "title": "Остаток прежнего RTO 4 часа",
+      "evidence": "Первый финальный §22 содержал предложение 4 часов покрытия, не совпадающее с новым large target.",
+      "resolution": "Повторно прочитан §22: baseline 24 календарных RPO/8 рабочих RTO; large 8 календарных часов и monthly drill — новые предложения до gate.",
+      "status": "resolved_verified"
     },
     {
-      "id": "C03",
+      "id": "RC05",
       "severity": "P2",
-      "title": "NFR05/NFR06: приёмка и новые эксплуатационные предложения",
-      "evidence": "Stage1 NFR05: календарный месяц и coverage>=99%; NFR06: RTO8 рабочих часов и квартальный drill. Первоначальный Stage3 задавал rolling30days, RTO4ч и monthly drill без разделения версии требования.",
-      "resolution": "Добавлены baseline NFR, дополнительное rolling окно и proposed tightening до human-gate. RTO4 означает часы покрытия будни09–18 МСК; RPO24 — календарный возраст копии.",
-      "status": "resolved_verified_final4"
+      "title": "Устаревшие сопроводительные численные артефакты",
+      "evidence": "Course-map, defense, assumption-register и матрицы первоначально сохраняли старые часы, сценарии и 12 рисков.",
+      "resolution": "Прочитаны обновлённые версии: 36/60, четыре масштаба, A1/A2/A3; 16 рисков; отсутствующая optional-workplace ссылка удалена.",
+      "status": "resolved_verified"
     },
     {
-      "id": "C04",
+      "id": "RC06",
       "severity": "P2",
-      "title": "Неоднозначный quality gate по доверительному интервалу",
-      "evidence": "Первоначальный отчёт смешивал point threshold+95%CI и требуемую нижнюю границу, тогда как operations-plan принимал по точечной оценке.",
-      "resolution": "Выбраны point estimates precision>=90%, recall>=95%, обязательные Wilson95% CI и решение владельца об увеличении корпуса при широком интервале. Отдельная нижняя граница не объявляется утверждённым порогом.",
-      "status": "resolved_verified_final4"
-    },
-    {
-      "id": "C05",
-      "severity": "P3",
-      "title": "K5 denominator и частота разбора drift",
-      "evidence": "Первоначальный отчёт использовал все решения вместо успешных; drift monthly против weekly в operations-plan.",
-      "resolution": "В prepare.py K5 возвращён к успешным решениям; разбор сигналов weekly и labels/eval monthly разделены.",
-      "status": "resolved_verified_final4"
-    },
-    {
-      "id": "C06",
-      "severity": "P3",
-      "title": "Граница дополнительных сервисов и отдельный горизонт",
-      "evidence": "«...и другие восемь сервисов» можно прочитать как 11. Поддержка32мес после6недель дополнения не укладывалась в общий36месячный горизонт без оговорки.",
-      "resolution": "Verified §18: eight-service set; separate6-week preparation+32-month-operation horizon, outside A1/A2.",
-      "status": "resolved_verified_final4"
-    },
-    {
-      "id": "C07",
-      "severity": "P3",
-      "title": "Склейки слов и чисел в отчёте",
-      "evidence": "На первом рендере11–24 встречались действуют32, месяца5, budget20000, Wilson95 и другие склейки.",
-      "resolution": "Verified final4 page20 after adding spaces around arrows; final3 pages13/25 fixes preserved byte-for-byte in final4. All previous editorial findings closed.",
-      "status": "resolved_verified_final4"
+      "title": "Неоднозначная пиковая мощность и единица стоимости",
+      "evidence": "WBS оплачивает часы, а не выделенную команду на 34 недели; cost/op делит IT TCO на смешанные события.",
+      "resolution": "Report §§9/17/27 и defense явно раскрывают почасовой пул, накладные ставки и отдельный пересчёт dedicated команды; unitcost обозначена IT-стоимостью без остаточной ручной работы, знаменатель adoption-adjusted.",
+      "status": "resolved_verified"
     }
   ],
-  "coverage": {
-    "classic_method_metrics_resources_schedule": "pass",
-    "expanded_ai_tco": "pass",
-    "classic_vs_ai_native_dora": "pass",
-    "sli_slo_quality_unit_cost": "pass_after_gate_clarification",
-    "operations_drift_fallback_sdd_backfill": "pass_after_baseline_clarification",
-    "nist_govern_map_measure_manage": "pass_after_R06_mapping_fix",
-    "domain_preservation": "pass_with_disclosed_open_mapping_questions",
-    "ai_errors_1_2_pages": "pass_one_page24_in25page_delivery_render",
-    "repo_journal_sdd_traceability": "pass_14_traceability_rows_14_coverage_rows_11_journal_actions_human_pending"
-  },
+  "unresolved_findings": [],
   "positive_checks": [
-    "Resource benefit/cash benefit are distinguished; no claim of actual payroll saving.",
-    "Extra agent benefit starts at0, same ordinary process saving A1/A2; deltaAI includes harness/review/eval/risk.",
-    "Review150RUB/run added above ordinary115min, not silently counted as free.",
-    "Model training zero is justified by externally hosted foundation model; upgrades/eval are costed.",
-    "TCO includes support, quality, sandbox/logs, provider/backfill, exit and explicitly excludes unfunded extensions.",
-    "3scenarios have no invented probabilities; accelerated schedule explicitly requires added peak capacity.",
-    "Lab numbers, one historical smoke and formal tests are explicitly not model quality or production SLO evidence.",
-    "SLI denominators distinguish technical failures/shared429 from invalid-client inputs; accepted failed jobs stay in denominator.",
-    "No claim of achieved production RPO/RTO, deployed kill switch, version pinning, token cost recorder, OCR or HA.",
-    "NIST risk register contains all four functions, owners, measurements, mitigation and open residual acceptance.",
-    "No score or ROI for unknown workplace benefit; optional cost does not rescue AI economics."
+    "Все восемь HR-сервисов и P1–P6 входят в общий TCO и раздельную bottom-up модель выгод; case-процесс, роли, внешние подписи, originals и отчётность не заменены.",
+    "12 минут сотрудника в месяц, 51 HR и 19,5 manager минут в год — неизмеренные net-hypotheses, не установленный baseline. Календарь/travel/learning имеют границы без двойного счёта.",
+    "A3 — условный архитектурный сценарий с fit-gap, incremental A0 baseline и quote; наличие платформы или функциональность конкретного SaaS не объявлены фактом.",
+    "Ненулевые A3 allocations охватывают cloud/license/support/integration/annual/oncall/exit; экономный small режим не обещает HA/24×7.",
+    "Cash_realization=0; ресурсный эффект не назван сокращением ФОТ. Денежные NPV включают выплаты и условный ожидаемый риск с соответствующей оговоркой.",
+    "Два горизонта имеют общее начало, задержку запуска, adoption и свой exit; payback не переносится с 60 в 36 и требует устойчивости до конца.",
+    "Негативные результаты и все 72 комбинации раскрыты. A3 450/base36 отрицательна; 60 положительна условно. Порог вместо подгонки; стресс без workplace показывает зависимость.",
+    "Добавочная выгода A2=0; human review сверх обычного остаточного времени, модель/OCR/eval/harness/update/risk не спрятаны. Положительная общая NPV A2 не названа пользой AI.",
+    "WBS/CPM проверяют пики по каждой роли при 32 продуктивных часах; условный почасовой пул и extra capacity ускорения раскрыты.",
+    "Разработка/миграция/интеграции/первичные аудиты/UAT/обучение/переход/hypercare/prelaunch/cloud/licenses/L1–3/oncall/annual/joiners/exit представлены; собственная foundation training=0 обоснована.",
+    "Исходные K1–K6 и NFR04–06 не переписаны под demo; более строгие показатели имеют статус предложений.",
+    "SLI имеют явные eligible denominators, окна, bad events, zero=N/A; accepted failed/fallback jobs остаются в соответствующих знаменателях; request budget не превращён в downtime.",
+    "Lab 73HTTP/50state/3rules/0model и одиночный исторический smoke не выданы за production SLO или semantic quality.",
+    "Quality gate задаёт independent labels, TP/FP/FN и Wilson CI; точечные пороги и отсутствие утверждённого lower-bound threshold раскрыты.",
+    "NIST risk register содержит 16 рисков, Govern/Map/Measure/Manage, owner/mitigation/measure/residual gates; controls demo и будущего контура разделены.",
+    "Классика vs AI-native и парадокс DORA рассмотрены; проценты внешних исследований не перенесены в выгоды People.",
+    "28 разделов содержат требуемые метод/метрики/ресурсы/сроки/AI TCO/SLI/эксплуатацию/NIST/SDD/ограничения. Разделы 26–27 — конкретные инженерные ошибки; длина 1–2 страницы проверяется отдельно рендером."
   ],
-  "unresolved_empirical_gates_are_not_report_defects": [
-    "Actual baseline/volumes/loaded rates/cash shares and benefit owners",
-    "Independent labelled quality corpus and supported document extraction contract",
-    "Provider/data agreement, retention, access verification, disable-agent and restore/revocation drills",
-    "Production measurement coverage, paid usage reconciliation and real workload/capacity test",
-    "Human review of G1/G2 and final defence"
+  "empirical_gates_not_defects": [
+    "Наблюдаемый A0, net time savings и вычет уже полученных выгод, ставки и денежная реализация",
+    "Фактические rights/fit-gap/contract/пул мощности, quotes и лицензии",
+    "Нагрузка, provider/data agreement, независимое качество, disable-agent/fallback и restore/revocation",
+    "Реализация промышленного PostgreSQL/objectstorage/SSO/HA контура и длительные production измерения",
+    "G1/G2 и итоговая рецензия преподавателя"
   ],
-  "remaining_minor_editorial_notes": [],
   "reviewed_snapshot_sha256": {
-    "stage3/report/sections.json": "b1b85c7c88266fdb00227f12d9e038f8d62816566c65f2f74112d4960e01bb7f",
-    "stage3/model/assumptions.json": "702db82963ca36304ad7a55c6ad632b5e14e47dbd607087d9c3b0a4eed8c6253",
-    "stage3/model/results.json": "e874c08e28033d9dcfe5e4d02c19f95a831d8903c2c84d3366dc67d380687879",
-    "stage3/operations/risk-register.csv": "f7368eb45e9a27477138862087e2f5a173c080109c3c65c797bfd7482c1bf12e",
-    "stage3/operations/sli-catalog.json": "efb28d2fd5daf0620bb82bff25f0d8b5743c6c62402ed9dd370e1f4238c540b1",
-    "stage3/spec/spec.md": "1a418bd20bc4cd69c46aa306c9ad7027995e0288676a1996ebb7e4fa9e5e5974",
-    "stage3/traceability.csv": "2328adfbf40bc0a47bf69ba15545fef6bc20df6c56389a72ab07d256599ea979",
-    "stage3/assignment-coverage.csv": "7931898ca89ed04fbabf0228589259d01d0e0eee85389ab851a185795de787b1",
-    "stage3/sdd-journal.csv": "981428a24f557d92fdc2a11742a956dce765ffc461d0b87b7b09f3a68e449415"
+    "stage3/report/sections.json": "22fd05cc0ce4d703433fc86034dba0aa1401d4eda6b04d202bc4938b7bd567ef",
+    "stage3/report/prepare.py": "e56d60e4e89d36df6771d004784133a09576d08739b3fb2e1b471572b8cffaa2",
+    "stage3/model/assumptions.json": "bb23fbc2b940c54899ee53876226b7aca39f75af16f3fbd58afb60952c5bee6c",
+    "stage3/model/calculate.py": "5fb7e6a9dc0a8966086e7d18d59b311611b703684b775ba0984b221386145970",
+    "stage3/model/results.json": "77b80d61c111cf037191759afa726213004910ad9a63ae7903d68a6cbc3bb20d",
+    "stage3/model/assumption-register.csv": "7b17555c2b461415990f55329a81c5d40fff153760519a64c5c1f8b6476d72a9",
+    "stage3/operations/operations-plan.md": "6cbb51559ab3bc867c905c896f99790a4540782fd98437d75e61c126302b0de6",
+    "stage3/operations/sli-catalog.json": "737b478f7a96a0656929c28be882f0cbce863e5aac671222879d762707bcaa08",
+    "stage3/operations/risk-register.csv": "e8f5963d2e6d209a614d76cb5bfd4c6ce362c444d2eb4c876c247b67d33634a7",
+    "stage3/spec/spec.md": "1675ac4d0522cb0df2a8ece885c9c5ad3173a525fb80d9b49f85916158db94ea",
+    "stage3/spec/rollout-design.md": "bf3b104ec486c3f31b542a80b3ae3289422470ae05af42a0baa592697817ac5e",
+    "stage3/research/course-materials.md": "0d7b266c36124785c14b132d5e0adbca91052adef26edb1c81802cf96a9a411e",
+    "stage3/traceability.csv": "ddcaf7f2f035ad41eec92e0ded9dddfeed9d97a22b74cc818469e5f9bee47642",
+    "stage3/assignment-coverage.csv": "e2af69140646bbcc547ba47a3379660357cfcd0d6362419c8d77a3c6bd2712ab",
+    "stage3/sdd-journal.csv": "dc43acc11e11ecf1fd13a90b25a8479385ed3938b932240497c5dd5a47833655",
+    "stage3/defense.md": "a8fc2183c8cefd101084768068a8bb132c9c0eb9bcef97e9a1cf88989f934788",
+    "stage1/requirements.json": "f483a40f186c571569777d97f2bbc76948782e456317fae9912a0c48e74857ee"
   },
-  "delivery_scope_limit": "Final manifest generation and Git packaging belong to root. No claim of teacher approval or external publication from this subreview.",
-  "final_render": {
-    "path": ".build/stage3-final4",
-    "pdf_sha256": "34ac5093d3d8d2e0f48fc0ace1969ec39b3f0c865bc4306d9682fc265b89aee9",
-    "pages": 25,
-    "agent_visual_pages": "11–25",
-    "open_visual_findings": 0,
-    "final_pdf_sha256": "201c55c2fc22d8fd302ef2cee34a65475c0861265f588d7dec04631b78174187",
-    "combined_visual_status": "pass_all25_pages_root1–10_independent11–25"
-  },
-  "matrix_review": {
-    "traceability_rows": 14,
-    "assignment_coverage_rows": 14,
-    "journal_actions": 11,
-    "teacher_approval_claimed": false,
-    "status": "pass",
-    "final_manifest_packaging": "root responsibility, not a content gap"
-  },
-  "post_review_byte_normalization": {
-    "operation": "CRLF→LF in CSV; parsed CSV rows compared equal before/after",
-    "files": [
-      "stage3/assignment-coverage.csv",
-      "stage3/model/assumption-register.csv",
-      "stage3/operations/risk-register.csv",
-      "stage3/sdd-journal.csv",
-      "stage3/traceability.csv"
-    ],
-    "numeric_or_semantic_changes": false
-  }
+  "visual_review": "pass: physical pages1–10 root,11–30 independent reviewer; AI errors exactly2 pages28–29; see visual-review.json"
 }

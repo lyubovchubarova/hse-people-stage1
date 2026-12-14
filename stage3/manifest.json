@@ -6,18 +6,18 @@
   "artifacts": [
     {
       "path": "report/People-Этап3-расчёты.xlsx",
-      "sha256": "915dc5ca6aca4e7d0064cc1eb9cd189271ccf21d2a135e7c97edc30737b42e9a",
-      "bytes": 80799
+      "sha256": "89c119a1cac948dc0d6c9f299c03814b5aa1520be64924e9d215b73a30fa6399",
+      "bytes": 508648
     },
     {
       "path": "report/People-Этап3.docx",
-      "sha256": "73fd31a2a4984c2605411e25c9bac83e0e54962e012568739fce91f940599e50",
-      "bytes": 223309
+      "sha256": "c7915125857c7f08630f635b3f50622cd13c9d49341568a1fabd80ee3f46a05d",
+      "bytes": 173347
     },
     {
       "path": "report/People-Этап3.pdf",
-      "sha256": "201c55c2fc22d8fd302ef2cee34a65475c0861265f588d7dec04631b78174187",
-      "bytes": 616120
+      "sha256": "7648a09b62f2f3e782534a3ff845145f77611b60bda8c99cdd20dfc02345258a",
+      "bytes": 654411
     },
     {
       "path": "requirements-build.txt",
@@ -26,78 +26,403 @@
     },
     {
       "path": "stage3/README.md",
-      "sha256": "fdad2fb7f993cddd3e773b11429a7aba5f3b35da48efbe3e6545d468f541e58a",
-      "bytes": 3456
+      "sha256": "a59a465290334f61334bbd8c86085b28ff8f3beb505d05b79bd493962a453e83",
+      "bytes": 5794
     },
     {
       "path": "stage3/assignment-coverage.csv",
-      "sha256": "7931898ca89ed04fbabf0228589259d01d0e0eee85389ab851a185795de787b1",
-      "bytes": 3307
+      "sha256": "e2af69140646bbcc547ba47a3379660357cfcd0d6362419c8d77a3c6bd2712ab",
+      "bytes": 3286
     },
     {
       "path": "stage3/build_package.py",
-      "sha256": "8c5efc21f71eccf9cbd8051f228429d5edebafeeabb6559a443d3eebd0278a17",
-      "bytes": 2501
+      "sha256": "4a047d5bccfe746ec7e5f1a12ff2cfb10cab73a8fd54572ec15065ad126f87b7",
+      "bytes": 2574
     },
     {
       "path": "stage3/defense.md",
-      "sha256": "67cdb083e4bb47d6e4203bdcc9ca78047b4154dcf6bbb9cf89e377c719a98749",
-      "bytes": 21785
+      "sha256": "a8fc2183c8cefd101084768068a8bb132c9c0eb9bcef97e9a1cf88989f934788",
+      "bytes": 21833
     },
     {
       "path": "stage3/model/assumption-register.csv",
-      "sha256": "97c9cd2879ab4c3b41ddce8c5194f9ee9f91dce7877fec8dec974c9c9e7b23a0",
-      "bytes": 2406
+      "sha256": "7b17555c2b461415990f55329a81c5d40fff153760519a64c5c1f8b6476d72a9",
+      "bytes": 4293
     },
     {
       "path": "stage3/model/assumptions.json",
-      "sha256": "702db82963ca36304ad7a55c6ad632b5e14e47dbd607087d9c3b0a4eed8c6253",
-      "bytes": 10273
+      "sha256": "bb23fbc2b940c54899ee53876226b7aca39f75af16f3fbd58afb60952c5bee6c",
+      "bytes": 121803
     },
     {
       "path": "stage3/model/calculate.py",
-      "sha256": "71f003cdb6a40627269dfde631c5c87b11ad38735b54e8d9414b36d1bb2efeca",
-      "bytes": 12256
+      "sha256": "5fb7e6a9dc0a8966086e7d18d59b311611b703684b775ba0984b221386145970",
+      "bytes": 17213
     },
     {
-      "path": "stage3/model/cashflow-base-ai.csv",
-      "sha256": "9ef72087688109f43fbd56cbbce24145ebc9c1064827dde482ace5be1365f53c",
-      "bytes": 7739
+      "path": "stage3/model/cashflow-1000-base-ai-36.csv",
+      "sha256": "d6eaf5bb6aeac497f0d233fe4f9ff7a6a15d1bfe6df24b9a8fc1ebbea08c4ec3",
+      "bytes": 10156
     },
     {
-      "path": "stage3/model/cashflow-base-classic.csv",
-      "sha256": "e2c77b64d0e6cb19c0a006f6d399fdedf6ebbe42dadcf4aae040ae9bd5e0fd0e",
-      "bytes": 6542
+      "path": "stage3/model/cashflow-1000-base-ai-60.csv",
+      "sha256": "18dadb4f12952c4ae7b32a5855c3fae5069ec5fcca3cae317e91fcfddd47999d",
+      "bytes": 16984
     },
     {
-      "path": "stage3/model/cashflow-downside-ai.csv",
-      "sha256": "f69cdf45417269e28c0c59834196e2ac797321b14be54f3f3a1c4ac09e133399",
-      "bytes": 7137
+      "path": "stage3/model/cashflow-1000-base-classic-36.csv",
+      "sha256": "a50b7556945ff4786c1b0399577e5c6b0c89695dbe6a18dc02699fe8c9edd9c5",
+      "bytes": 9616
     },
     {
-      "path": "stage3/model/cashflow-downside-classic.csv",
-      "sha256": "0c361ab9b54fb47acd09da04137c3554bfbd621db74005ec6e1f0964db9299f7",
-      "bytes": 6282
+      "path": "stage3/model/cashflow-1000-base-classic-60.csv",
+      "sha256": "ea71dbe27c667b95a6b143c9df981b44c332647389c09f33c1a6a4bb423300c3",
+      "bytes": 16126
     },
     {
-      "path": "stage3/model/cashflow-upside-ai.csv",
-      "sha256": "c0cf29aa06eccf02c645bf35339f5d0e9d263fd8c75d2a0c48cd0d690d45591f",
-      "bytes": 7169
+      "path": "stage3/model/cashflow-1000-base-reuse-36.csv",
+      "sha256": "2898aa980c84744d0c31ebaf61d6e72860e6deb3dbf3fce555617e697eedbc1c",
+      "bytes": 9223
     },
     {
-      "path": "stage3/model/cashflow-upside-classic.csv",
-      "sha256": "63ad554c1ba07be29c2ac202ea153b9a2349558b9666cd4c7f7441576fdae305",
-      "bytes": 6389
+      "path": "stage3/model/cashflow-1000-base-reuse-60.csv",
+      "sha256": "f4a114a7a34b5e0cdfc64771aca222c6ed2a8b5b889a7b1682ef91cceaa0e3f6",
+      "bytes": 15128
     },
     {
-      "path": "stage3/model/optional-workplace.json",
-      "sha256": "e0b50a7eb2f18b66c81c1a78be080073079b308df82f9157b9949a639d99aa94",
-      "bytes": 630
+      "path": "stage3/model/cashflow-1000-downside-ai-36.csv",
+      "sha256": "31bedf783cf16ad2d36be39432e383e0cd563ced37f9905d217abed5e20db5b1",
+      "bytes": 11746
+    },
+    {
+      "path": "stage3/model/cashflow-1000-downside-ai-60.csv",
+      "sha256": "42ff61c1de00cb83005908a9f291bc818e612e3d3c74b34e5f1a8b3fc31c9dbd",
+      "bytes": 20017
+    },
+    {
+      "path": "stage3/model/cashflow-1000-downside-classic-36.csv",
+      "sha256": "e57494ad8d63534c44795600ef6e4deec2bc1ef078c37f298138d45c94e57bdf",
+      "bytes": 10645
+    },
+    {
+      "path": "stage3/model/cashflow-1000-downside-classic-60.csv",
+      "sha256": "db67303b8b7ffb8aaee90299f2820a24dc172c4a1aab5e28fc54e6679389388a",
+      "bytes": 17884
+    },
+    {
+      "path": "stage3/model/cashflow-1000-downside-reuse-36.csv",
+      "sha256": "b9d39c1297ea0123f0348f4aae5c9616b15f49d392ec0988d736e5b776752b48",
+      "bytes": 10488
+    },
+    {
+      "path": "stage3/model/cashflow-1000-downside-reuse-60.csv",
+      "sha256": "0d06e2691a28ac9dc58dc3a37bdc30403a68fcac086406ddfcc617cf30022d4c",
+      "bytes": 17408
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-ai-36.csv",
+      "sha256": "3490ec0be9a0e3c33c00e7e7f5f4e06b08c24a8ea49b7d69127ff9a6fb678450",
+      "bytes": 11689
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-ai-60.csv",
+      "sha256": "5bca0389e0c2c664047c6a9ff78f11856bcf42d7d4a79d1e49e8ff3057bec3bf",
+      "bytes": 19830
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-classic-36.csv",
+      "sha256": "a98821c2e31f9922f19688c1f90455c9941ffbd8d8574a006ca823e944097e29",
+      "bytes": 9821
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-classic-60.csv",
+      "sha256": "16a3fc0fc04706dd37f3f68cc219114a1214c0f69da328f751c98376004d91d9",
+      "bytes": 16461
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-reuse-36.csv",
+      "sha256": "8a9a92595c52a470310c735e0bad2fbb4349b00b47b9c57cec1f110e65104776",
+      "bytes": 10818
+    },
+    {
+      "path": "stage3/model/cashflow-1000-upside-reuse-60.csv",
+      "sha256": "b1e03010425b389609f02c6d6de24a663eb79a1251057c3ff66acb9fa73dcc7a",
+      "bytes": 17841
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-ai-36.csv",
+      "sha256": "bcf39d70faaef52ee4dcede830d6cd51b9346a3fb730256f7a0aab4d604b4e5f",
+      "bytes": 10077
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-ai-60.csv",
+      "sha256": "a37ea5856bf4f5c17287716775edc106bbfe68dd004b7d7f03e2b266c39571f7",
+      "bytes": 16697
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-classic-36.csv",
+      "sha256": "7232f8c3aff0a691604cdca5ead3856aacdb72b14562e1f3a15eb56be869fc3c",
+      "bytes": 9290
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-classic-60.csv",
+      "sha256": "8e59b8515adf49fb7754dbfb3a5831e94dddbdda006f7419856be64e55552e71",
+      "bytes": 15511
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-reuse-36.csv",
+      "sha256": "94c3992a9ee691e26cb0d44e70e6794176a5c81ac90d668a2cbc486a7b7c1f47",
+      "bytes": 10125
+    },
+    {
+      "path": "stage3/model/cashflow-10000-base-reuse-60.csv",
+      "sha256": "241e9f49620c26fae1ae9d283de569ae9166941d88d0f3ebdc5be58102252f69",
+      "bytes": 16883
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-ai-36.csv",
+      "sha256": "efe473fea20a3ba6e23b82bef0de10c97cb9bd86d77b249b6fd1e276a3145fce",
+      "bytes": 11792
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-ai-60.csv",
+      "sha256": "7e3fac1aa8539e6a3e39c316fbea761ecf7e755d608b03ead2026ddcf4fd7271",
+      "bytes": 20597
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-classic-36.csv",
+      "sha256": "af121a55382557d5f3691b7faf6520759aea52569ad22a3ad89bb59c19f044e3",
+      "bytes": 10003
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-classic-60.csv",
+      "sha256": "402235217e5e1e8346d4b870d55f96be38223f049c1fe347953e51f38ba1ffa4",
+      "bytes": 16929
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-reuse-36.csv",
+      "sha256": "9c8ee07798e6b035ca46f308622963742506dc0af1a97578fc658c62bdcbf60c",
+      "bytes": 10593
+    },
+    {
+      "path": "stage3/model/cashflow-10000-downside-reuse-60.csv",
+      "sha256": "12940ef38873d7e9786679a1bba573a491da7b7d3e6261eadd9c90e5d7ebdb8d",
+      "bytes": 17816
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-ai-36.csv",
+      "sha256": "94cc071be8089d0b837acef30744353922fe688b86571cfe8ab60bf419c22fd2",
+      "bytes": 12656
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-ai-60.csv",
+      "sha256": "c0d24e0c89c27c8e090fa5105cb27a5f7eb7cecc23b12bcbad458beb0fbaeef8",
+      "bytes": 21322
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-classic-36.csv",
+      "sha256": "8690978012c38c1b73cfc16b1a84e871c51c1ae2f474252bd787a3d3e911e520",
+      "bytes": 10851
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-classic-60.csv",
+      "sha256": "ecc8bda32350ec6d09e1cee60a6bac4a5d737f8df34547c4e1f9809b58bc071f",
+      "bytes": 18031
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-reuse-36.csv",
+      "sha256": "1853656c773604a73ba904ee99084556474835bd9a1605dd241c3a2b58cd3db7",
+      "bytes": 11305
+    },
+    {
+      "path": "stage3/model/cashflow-10000-upside-reuse-60.csv",
+      "sha256": "1d4c4e3118c04be26f1763c5d2450263f011965be50ec9711d73bdb28f516c27",
+      "bytes": 18731
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-ai-36.csv",
+      "sha256": "f85af80316b06192b8d00e75269095272590290a32126771f13033df37df8310",
+      "bytes": 9863
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-ai-60.csv",
+      "sha256": "97881e4e7a5a0ffeaa875b920f02163ffe8144a83f8424e3fb39d1bc55ff67f6",
+      "bytes": 16039
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-classic-36.csv",
+      "sha256": "6c6b3aab814f3849fb70a046ba252f8f87a381924f99a24a41cb3bc255001499",
+      "bytes": 8487
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-classic-60.csv",
+      "sha256": "e547bab8e85d079e207ba00ab49b0bc14cc84302b12aa5d12a291ab47370cda0",
+      "bytes": 14068
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-reuse-36.csv",
+      "sha256": "460ddef8ccc7f3a2dd783176cd5cb5ca255f214c1119d1c9bd09a30d34169d38",
+      "bytes": 8828
+    },
+    {
+      "path": "stage3/model/cashflow-450-base-reuse-60.csv",
+      "sha256": "7b61143fbeda37922033350ce8a27ba4c14a0b9dfc5d59b78a66736235cf810b",
+      "bytes": 14418
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-ai-36.csv",
+      "sha256": "25880b160d1930a4f125acf929de4ca1b9110d052dc6f1f0b83173e78dd2fecd",
+      "bytes": 10443
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-ai-60.csv",
+      "sha256": "ca715a085fec7a689f57ccd45c44febfcf27baea0383180694e930bf45c6db04",
+      "bytes": 17019
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-classic-36.csv",
+      "sha256": "b7ba92bbe12c177ba75a0bfc33e2895c731efff3f0d5a7153f454389820a8132",
+      "bytes": 9900
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-classic-60.csv",
+      "sha256": "8886667d304721ea371463432f6d018d1336d9239d98546cc8165e279ee50f6a",
+      "bytes": 16391
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-reuse-36.csv",
+      "sha256": "6ccb4aa0db12d63a3d36df474acdc528455873ee19b5fb282527856d4056555f",
+      "bytes": 9390
+    },
+    {
+      "path": "stage3/model/cashflow-450-downside-reuse-60.csv",
+      "sha256": "3218b8bad5480d7379fad62ce56f0ce7f38742909d85a6080640ff5112585a1f",
+      "bytes": 15291
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-ai-36.csv",
+      "sha256": "a7585b38cdf7287c0216bfb871b4a06f24f6e0b69c357068b6accff6e768e0fe",
+      "bytes": 10914
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-ai-60.csv",
+      "sha256": "847931fc173f7e946ebb679906d8899d5778eadba36bba9c51a17ea01a97d3a2",
+      "bytes": 17473
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-classic-36.csv",
+      "sha256": "1691506ce9629ea93cbf719c8f460c2039c07e3ae7a91c9d51eaabec818c6ca7",
+      "bytes": 9459
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-classic-60.csv",
+      "sha256": "33f8d6ce63315f939f80a1fd0185c7b2f327cc36e9e87f4e91d291cc0e3cd1e5",
+      "bytes": 15330
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-reuse-36.csv",
+      "sha256": "d144f0d9d3e1c8d1f355124c921677abd8ed3f9498265923801932be6ea6b0a6",
+      "bytes": 10287
+    },
+    {
+      "path": "stage3/model/cashflow-450-upside-reuse-60.csv",
+      "sha256": "d241befef492c2da84942a0dcf9be3a489a5e6853dab27510e9ac5d4e0439e9d",
+      "bytes": 16647
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-ai-36.csv",
+      "sha256": "5d538084cf1893a91c872ce4f8259482fd83594b7aed4137ec12b3a337ea9dc8",
+      "bytes": 9837
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-ai-60.csv",
+      "sha256": "09fa76a661b8d00f28f4aa2a69bcbf55424ab3160c443d642a950e7660cbbba6",
+      "bytes": 16263
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-classic-36.csv",
+      "sha256": "6c2948210bb501a4f432a9f24beacbd36d0119ee1e3e984b273964e2a076d05d",
+      "bytes": 9022
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-classic-60.csv",
+      "sha256": "da565341ddde9d1570d7080ae5f2317580ba62cf4b0754bf9b125e307f5dcdcf",
+      "bytes": 15000
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-reuse-36.csv",
+      "sha256": "6a296f9001b7bc334cdf0087d788a6baf46adf438694e19d2ebd4662d7b2ddcb",
+      "bytes": 9666
+    },
+    {
+      "path": "stage3/model/cashflow-5000-base-reuse-60.csv",
+      "sha256": "dc9f685f45da6eb646658c09e21b224c979d621e31276e9103c0f9ecdf88838e",
+      "bytes": 15947
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-ai-36.csv",
+      "sha256": "b9d2041ab6f9b1ab2bd7a2a95edcd01f831036f6956b6bc17fd2992c2d11a5d3",
+      "bytes": 12250
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-ai-60.csv",
+      "sha256": "2efe19e442171eb50eb34951d9565ba8285e89b3f2ca2cb61aaf028eaeb46a3c",
+      "bytes": 21243
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-classic-36.csv",
+      "sha256": "72ba34ab6e1b18f43f1580df0b62fa76029c19b14b2e1d39e770b252730033b6",
+      "bytes": 10483
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-classic-60.csv",
+      "sha256": "34f790dbaa55dcae3947c9b0c4ae22847bcb0756d08b716235561795107c0fc3",
+      "bytes": 17655
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-reuse-36.csv",
+      "sha256": "f49b8f2559775f467f391c473ddde0b7b04b48e42344cfd7dccafa516dd2ff40",
+      "bytes": 10514
+    },
+    {
+      "path": "stage3/model/cashflow-5000-downside-reuse-60.csv",
+      "sha256": "da45537517e415b2fabf87040098876d72cedc854265c199e763e2d6c182762f",
+      "bytes": 17617
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-ai-36.csv",
+      "sha256": "77c5ed22fc47c6a07719c7d34a9d41232a414a7531b82e6231d1e11750880f33",
+      "bytes": 12574
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-ai-60.csv",
+      "sha256": "b1b0a41c766bd93be2d5df98be07b118d5abf9f9d36b9cc3380d1c47269f09e0",
+      "bytes": 21206
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-classic-36.csv",
+      "sha256": "174ada745f01464c0a31e3cba128daf70ce0716f852ad26e90c49713d72d26ba",
+      "bytes": 10673
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-classic-60.csv",
+      "sha256": "7f68147f7db26e041bac2156ce5e28fd93b50ee179311ffec849c999a3ce3c54",
+      "bytes": 17767
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-reuse-36.csv",
+      "sha256": "7c1b8eda337faccf004110d7233ce5708dc2a0a64a9a3669856fc1f57980774b",
+      "bytes": 10810
+    },
+    {
+      "path": "stage3/model/cashflow-5000-upside-reuse-60.csv",
+      "sha256": "a159e13d8a14b0a1129133fea4f3a06c11c63b92059011865de251ffe3393296",
+      "bytes": 17973
     },
     {
       "path": "stage3/model/results.json",
-      "sha256": "e874c08e28033d9dcfe5e4d02c19f95a831d8903c2c84d3366dc67d380687879",
-      "bytes": 239200
+      "sha256": "77b80d61c111cf037191759afa726213004910ad9a63ae7903d68a6cbc3bb20d",
+      "bytes": 6010849
     },
     {
       "path": "stage3/operations/code-evidence.json",
@@ -116,23 +441,33 @@
     },
     {
       "path": "stage3/operations/operations-plan.md",
-      "sha256": "8b593e02e38560f61a6ff060df819d3bccbe6bd87047de281a374d7609e5c25e",
-      "bytes": 38102
+      "sha256": "6cbb51559ab3bc867c905c896f99790a4540782fd98437d75e61c126302b0de6",
+      "bytes": 13103
     },
     {
       "path": "stage3/operations/risk-register.csv",
-      "sha256": "f7368eb45e9a27477138862087e2f5a173c080109c3c65c797bfd7482c1bf12e",
-      "bytes": 12913
+      "sha256": "e8f5963d2e6d209a614d76cb5bfd4c6ce362c444d2eb4c876c247b67d33634a7",
+      "bytes": 18109
+    },
+    {
+      "path": "stage3/operations/rollout-scope.md",
+      "sha256": "7ab2bb06b496c8e120fba84775efab76259d3fcdfd9ce2d7cd42a1d5bda9a925",
+      "bytes": 32020
+    },
+    {
+      "path": "stage3/operations/rollout-workloads.json",
+      "sha256": "fd6fab772e2632d0302dd8225f3272138bc7dec5b8dd3a17dfb8eb5b4ba79098",
+      "bytes": 48977
     },
     {
       "path": "stage3/operations/sli-catalog.json",
-      "sha256": "efb28d2fd5daf0620bb82bff25f0d8b5743c6c62402ed9dd370e1f4238c540b1",
-      "bytes": 7129
+      "sha256": "737b478f7a96a0656929c28be882f0cbce863e5aac671222879d762707bcaa08",
+      "bytes": 7475
     },
     {
       "path": "stage3/operations/verification.json",
-      "sha256": "5816dfd031fd9ad11de4709fa32e7ef3afff899725c7248be09cae4b1f1d27ce",
-      "bytes": 775
+      "sha256": "143cdb5c450591d4a686594e619cfcfe3eea11abd2040283087ed534f4351aed",
+      "bytes": 541
     },
     {
       "path": "stage3/report/build_report.py",
@@ -141,48 +476,48 @@
     },
     {
       "path": "stage3/report/charts.py",
-      "sha256": "7ee3f6e33d54e8b2669a8f6291891799e7e8d85c3f431e898c4fc7317dbd397f",
-      "bytes": 2815
+      "sha256": "04cb4804b75a17a8516bca594e941f2c2e814a573f078ac730de3e5ae08b9008",
+      "bytes": 2472
     },
     {
-      "path": "stage3/report/figures/cashflow.png",
-      "sha256": "e589c21568c8a1b1071b722e8e1dc1254675fc3cbdfc9b2795c46762743e86ed",
-      "bytes": 68683
+      "path": "stage3/report/figures/npv-scales.png",
+      "sha256": "347c3e81aed5c3e142e28c8621fc362f3190e4be07f49ff67daa2d357398d407",
+      "bytes": 49429
     },
     {
-      "path": "stage3/report/figures/sensitivity.png",
-      "sha256": "78f9908c6af3cca3f837460f01b6e88192c87c86a4d13264ed506df3c63effe0",
-      "bytes": 96719
+      "path": "stage3/report/figures/reuse-cashflow.png",
+      "sha256": "6e9b1cc1d2de2eda84fedb95ef35e27d63d3bbd152a1f3aa5aa47a3d519de114",
+      "bytes": 57759
     },
     {
       "path": "stage3/report/prepare.py",
-      "sha256": "41ce905802168f222c3e887baceffcd52a09bd149ec51df7a3bed529c0b25105",
-      "bytes": 74707
+      "sha256": "e56d60e4e89d36df6771d004784133a09576d08739b3fb2e1b471572b8cffaa2",
+      "bytes": 93681
     },
     {
       "path": "stage3/report/sections.json",
-      "sha256": "b1b85c7c88266fdb00227f12d9e038f8d62816566c65f2f74112d4960e01bb7f",
-      "bytes": 79802
+      "sha256": "22fd05cc0ce4d703433fc86034dba0aa1401d4eda6b04d202bc4938b7bd567ef",
+      "bytes": 103975
     },
     {
       "path": "stage3/report/toc-pages.json",
-      "sha256": "81c0b4656c1327584701e4f8a44cd015b01ca8af0f03384d08a90f0ef5a5789e",
-      "bytes": 262
+      "sha256": "60f0e72d413f335b69707606bc814bb39564b246294070c132fe7b948d6a291d",
+      "bytes": 322
     },
     {
       "path": "stage3/report/values.json",
-      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-      "bytes": 3
+      "sha256": "1a091226663a5937699a6b4bdf6926e8a344f97e6ba06f5b6b1d2286ad6cb7a6",
+      "bytes": 226
     },
     {
       "path": "stage3/research/course-index.json",
-      "sha256": "af571131b175051e5e7c29dda6fe1b47f9062bc8d5b2c25a91632b6068515dc8",
-      "bytes": 11379
+      "sha256": "a4aa8d9d374218f8d94107015e40bf36686c1f496d72a6e057c11efd76ea5864",
+      "bytes": 11452
     },
     {
       "path": "stage3/research/course-materials.md",
-      "sha256": "7a20147e333016010c2ca66487b7d560a9d45b0f2785dff93f620e56bbf9b94f",
-      "bytes": 10253
+      "sha256": "0d7b266c36124785c14b132d5e0adbca91052adef26edb1c81802cf96a9a411e",
+      "bytes": 10309
     },
     {
       "path": "stage3/research/defense-method.md",
@@ -205,69 +540,94 @@
       "bytes": 35969
     },
     {
+      "path": "stage3/research/rollout-pricing.json",
+      "sha256": "bdcdd530af0183a8715d06fbef4488e8288295e9cd05c1e653e115421abb45af",
+      "bytes": 37475
+    },
+    {
+      "path": "stage3/research/rollout-pricing.md",
+      "sha256": "3921cf778236ca954003bdedcc200e23fe4120773b331f88bb2510c58d33f056",
+      "bytes": 16231
+    },
+    {
       "path": "stage3/sdd-journal.csv",
-      "sha256": "981428a24f557d92fdc2a11742a956dce765ffc461d0b87b7b09f3a68e449415",
-      "bytes": 2438
+      "sha256": "dc43acc11e11ecf1fd13a90b25a8479385ed3938b932240497c5dd5a47833655",
+      "bytes": 5968
     },
     {
       "path": "stage3/spec/plan.md",
-      "sha256": "e832ba96c396e5cb7983c753cdb1098c5ef1bc87ad5e8edf33430ba703b10e19",
-      "bytes": 1939
+      "sha256": "1c6d1fe8a91599871904cec8352ada84070f611cf34d5dc78bbd7c11ef1f20b5",
+      "bytes": 1169
+    },
+    {
+      "path": "stage3/spec/rollout-design.md",
+      "sha256": "bf3b104ec486c3f31b542a80b3ae3289422470ae05af42a0baa592697817ac5e",
+      "bytes": 5557
+    },
+    {
+      "path": "stage3/spec/rollout-plan.md",
+      "sha256": "44c01b05c9c559bfe465bbe6f421191d852b3eb1e8a63b6de5868beff85a7660",
+      "bytes": 3378
     },
     {
       "path": "stage3/spec/spec.md",
-      "sha256": "1a418bd20bc4cd69c46aa306c9ad7027995e0288676a1996ebb7e4fa9e5e5974",
-      "bytes": 7343
+      "sha256": "1675ac4d0522cb0df2a8ece885c9c5ad3173a525fb80d9b49f85916158db94ea",
+      "bytes": 5522
     },
     {
       "path": "stage3/spec/tasks.md",
-      "sha256": "2d9c42c8d6463a69eee17ea2d6166d1f0af21a6c47e870194894e48ff5ea165f",
-      "bytes": 1319
+      "sha256": "ef98429a85b6f695e64688d34d837bf800264c52d0ec92782fdee98acd8212b3",
+      "bytes": 1253
     },
     {
       "path": "stage3/traceability.csv",
-      "sha256": "2328adfbf40bc0a47bf69ba15545fef6bc20df6c56389a72ab07d256599ea979",
-      "bytes": 3064
+      "sha256": "ddcaf7f2f035ad41eec92e0ded9dddfeed9d97a22b74cc818469e5f9bee47642",
+      "bytes": 3082
     },
     {
       "path": "stage3/verification/content-review.json",
-      "sha256": "afac68f757459d94fda2bf71278cd4ae4be58d007da858790f7ab3dfab27b811",
-      "bytes": 10052
+      "sha256": "219e19977072159b7f5ee36b5a1e5826578431c9878439609ed6952e9f56171d",
+      "bytes": 12570
     },
     {
       "path": "stage3/verification/content-review.md",
-      "sha256": "dd8bd7c0245d59fcf98f474622282998ee7ebd51b11458e079f92c5084e82cd9",
-      "bytes": 11572
+      "sha256": "79c65ef96275d1ecb9c781087666cc593868c0c311cd6d0a19d9ff533223f393",
+      "bytes": 5570
+    },
+    {
+      "path": "stage3/verification/independent_math.py",
+      "sha256": "00151155aa0ed07993ad1e6a35ec62452bb398ad59c94f02c7ade388309c2e8a",
+      "bytes": 21503
     },
     {
       "path": "stage3/verification/math-review.json",
-      "sha256": "ce3d3dbfb7bc9f4aa824b7b031eb0d48ea9ccee3ee06fefecd9ac20bb9db5d25",
-      "bytes": 19806
+      "sha256": "b9537acf416e550de130b91659db5302ab5fdc16b6a01799e5b96f08c91ad12d",
+      "bytes": 122326
     },
     {
       "path": "stage3/verification/math-review.md",
-      "sha256": "9044a4c9bd4ff7a999772efca8671177fa4b81709de61803b64e47867194fd76",
-      "bytes": 25681
+      "sha256": "80c32feb8df46fe0ab85d90e792a4bb865f90fc062bdde74670c75e3360e77b0",
+      "bytes": 19657
     },
     {
       "path": "stage3/verification/preservation.json",
-      "sha256": "ed2c9c3f520a838a316aa84e5aef4013205d3b588d887f84fd86038b81a8bdfd",
-      "bytes": 256
+      "sha256": "0744cc3879886453c3a7e8f7d4d3cce147414337aa3f2f06b43b4bd93122ecc5",
+      "bytes": 214
     },
     {
       "path": "stage3/verification/test_model.py",
-      "sha256": "d7a2ed2cddea8d38a9cc57c2a06c0b0d6356f968accdf093ab21709922b5b62b",
-      "bytes": 3602
+      "sha256": "ded1fa4058a66d76cfae9d0628c2156a5c3cc67688e2496645a1ca8bddfa21d9",
+      "bytes": 3253
     },
     {
       "path": "stage3/verification/visual-review.json",
-      "sha256": "6b6c4b51bc9298bc7ae85e928dd0a507ce5da3bed9105bc3ddbad7a9d40d1a43",
-      "bytes": 4402
+      "sha256": "4f75bb623026866cf4aa29022d6407e367950f9aaeda9dc3add245666662fc14",
+      "bytes": 13122
     },
     {
       "path": "stage3/verification/visual-review.md",
-      "sha256": "1de09b0d42d21b423565e45389a9b326bdb21886aa471dfb7900c60f6a829ed7",
-      "bytes": 4228
+      "sha256": "456d83811da359f1193ad457262d8b9caabde6bcc2c3d9c67981db77e6448668",
+      "bytes": 1843
     },
     {
       "path": "stage3/workbook/.gitignore",
@@ -276,28 +636,38 @@
     },
     {
       "path": "stage3/workbook/PLAN.md",
-      "sha256": "5cf991dc6a0aa0cbd21506406c422bb8ea2eceb4bc5de5aff7c226bf46218197",
-      "bytes": 1678
+      "sha256": "1f45258c16e1510596c1b03822853c6a842c7de8b029169132eeb15bf3134602",
+      "bytes": 3024
     },
     {
       "path": "stage3/workbook/build.mjs",
-      "sha256": "837276d3f9919bdbddf6c53584bdad1cf728ed6c9b7a940cdd0f3f186f2c76ca",
-      "bytes": 47505
+      "sha256": "969beac5f8d17a8cc6ff94bc6a1e71ba16f71f2871eec2acb96af57e6302bf6a",
+      "bytes": 47280
+    },
+    {
+      "path": "stage3/workbook/expected-export.py",
+      "sha256": "ac94ed5acd58473c7a47442274b2aed27dcbe44ba256659859703a5d1270e1f6",
+      "bytes": 1943
+    },
+    {
+      "path": "stage3/workbook/expected.json",
+      "sha256": "bf4fd475c3b58339b6f456c8c7d11c460b6de15cbfd220edddfecf460c7978fd",
+      "bytes": 3893674
     },
     {
       "path": "stage3/workbook/file-verification.json",
-      "sha256": "f42abda6eb150c07c6ef011314ad5b24e1f45e75668ddbf03aa7949b0f556c9b",
-      "bytes": 434
+      "sha256": "59bd2b2fcc3563e32c73ed27fbf089f35d2996cdf752c0c88e4fee6eb406c33e",
+      "bytes": 1287
     },
     {
       "path": "stage3/workbook/verification.json",
-      "sha256": "107cd40e2255a6ca4a560c27c49858ed38a6799fe2286a6148cdfd90109df8fe",
-      "bytes": 24365
+      "sha256": "6581b46514ace5d163d6fb32850e9c7c41f7c22d1bc1663c62c204d0e8f76ce2",
+      "bytes": 21897
     },
     {
       "path": "stage3/workbook/verify_xlsx.py",
-      "sha256": "b988d7c69cef2eb7bee0421c20ac16cef0af6249b98dd2f2c54df44815a047d9",
-      "bytes": 1776
+      "sha256": "f54574a90b7a911b3c2acf1238933d5d78fa6ba4bbba67541926eb74edeca447",
+      "bytes": 4358
     },
     {
       "path": "tools/build_stage2_report.py",

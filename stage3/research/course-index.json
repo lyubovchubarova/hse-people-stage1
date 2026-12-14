@@ -21,7 +21,7 @@
         {
           "pages": "6–10",
           "topic": "Рамка ТЭО, полный TCO, типы эффекта, ROI/NPV/payback",
-          "people_application": "Единый горизонт 36 месяцев, BAU и два варианта; resource и cash потоки раздельно.",
+          "people_application": "Общие горизонты36/60месяцев,450/1000/5000/10000сотрудников,BAU иA1/A2/A3;resource иcash отдельно.",
           "artifacts": "stage3/model/assumptions.json; stage3/model/results.json"
         },
         {
@@ -40,7 +40,7 @@
           "pages": "18; 21–24; 28",
           "topic": "ДЗ №5, структура ТЭО, финансовые формулы, TCO checklist, риск-коррекция",
           "people_application": "Таблицы потоков, ресурсная оценка и три сценария; цифры без фактического источника отмечены допущениями. Неприменимые категории обоснованы нулём.",
-          "artifacts": "stage3/model/assumptions.json; stage3/model/cashflow-base-classic.csv"
+          "artifacts": "stage3/model/assumptions.json; stage3/model/cashflow-1000-base-classic-36.csv"
         },
         {
           "pages": "25",
@@ -81,14 +81,14 @@
         {
           "pages": "11–12",
           "topic": "Границы, вариант ничего не делать, TCO по категориям",
-          "people_application": "BAU, классический портал и AI-native сравниваются в одинаковых границах. Добавлен выход; нулевые лицензии/обучение собственной модели объяснены.",
+          "people_application": "BAU,A1classic,A2AI-native,A3reuse сравниваются в одной функциональной области;A3условен fit-gap и дополнительнымbaseline. Лицензии/доли ресурсов оплачены,своё обучениеfoundationmodel0с причиной.",
           "artifacts": "stage3/model/assumptions.json"
         },
         {
           "pages": "13",
           "topic": "Владелец эффекта; запуск в течение года; поток и payback",
           "people_application": "Эффект начинается после запуска и нарастает с adoption. Положительная ресурсная оценка не подменяет cash-результат.",
-          "artifacts": "stage3/model/cashflow-base-classic.csv; stage3/model/results.json"
+          "artifacts": "stage3/model/cashflow-1000-base-classic-36.csv; stage3/model/results.json"
         },
         {
           "pages": "14–15",

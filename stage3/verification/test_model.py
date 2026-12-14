@@ -1,94 +1,82 @@
-"""Boundary and accounting invariants; no application mutation or external calls."""
+"""Boundary/accounting tests for the four-scale full rollout model."""
 
 from pathlib import Path
-import sys, unittest, copy
+import sys, unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "model"))
 import calculate as m
 
 
-class ModelChecks(unittest.TestCase):
-    def test_no_prelaunch_benefit(self):
-        for key in m.A["scenarios"]:
-            for option in ["classic", "ai"]:
-                x = m.assess(key, option)
-                self.assertTrue(
-                    all(
-                        f["capacity_benefit"] == 0
-                        for f in x["monthly"]
-                        if f["month"] < x["launch_month"]
-                    )
-                )
+class RolloutTests(unittest.TestCase):
+    def test_all_combinations(self):
+        for n in [450, 1000, 5000, 10000]:
+            for s in ["downside", "base", "upside"]:
+                for o in ["classic", "ai", "reuse"]:
+                    for horizon in [36, 60]:
+                        x = m.assess(n, s, o, horizon)
+                        self.assertEqual(len(x["monthly"]), horizon + 1)
+                        self.assertAlmostEqual(
+                            x["tco"], sum(y["cost"] for y in x["monthly"])
+                        )
+                        self.assertAlmostEqual(
+                            x["cash_tco"], sum(y["cash_cost"] for y in x["monthly"])
+                        )
+                        self.assertAlmostEqual(
+                            x["economic_npv"],
+                            sum(y["economic_pv"] for y in x["monthly"]),
+                        )
+                        self.assertTrue(
+                            all(
+                                y["benefit"] == 0
+                                for y in x["monthly"]
+                                if y["month"] < x["launch_month"]
+                            )
+                        )
 
-    def test_cash_distinct_from_resources(self):
-        for option in ["classic", "ai"]:
-            x = m.assess("base", option)
-            self.assertLess(x["cash_tco"], x["tco"])
-            self.assertEqual(x["cash_benefit"], 0)
-            self.assertTrue(
-                all(
-                    abs(f["financial_cf"] + f["cash_cost"]) < 1e-8 for f in x["monthly"]
-                )
-            )
+    def test_real_cash_is_zero_by_default(self):
+        x = m.assess(1000, "base", "classic", 36)
+        self.assertEqual(x["cash_benefit"], 0)
+        self.assertLess(x["financial_npv"], 0)
 
-    def test_exit_recross_does_not_pay_back(self):
-        x = m.assess("base", "ai", {"annual_requests": 1593})
-        self.assertAlmostEqual(x["first_crossing_months"], 34.9977440374, places=6)
-        self.assertIsNone(x["economic_payback_months"])
-        self.assertLess(sum(f["economic_cf"] for f in x["monthly"]), 0)
+    def test_relocation_volume_not_headcount(self):
+        x = m.assess(450, "base", "reuse", 36)
+        self.assertAlmostEqual(x["steady_annual_relocations"], 67.5)
 
-    def test_no_agent_expenses_classic(self):
-        x = m.assess("base", "classic")
-        for f in x["monthly"]:
-            for k in ["runs", "model_cost", "human_review_cost", "expected_error_loss"]:
-                self.assertEqual(f[k], 0)
+    def test_agent_has_no_invented_extra_benefit(self):
+        a = m.assess(5000, "base", "classic", 60)
+        b = m.assess(5000, "base", "ai", 60)
+        self.assertEqual(
+            a["workplace_value_per_employee_year"],
+            b["workplace_value_per_employee_year"],
+        )
+        self.assertGreater(b["capex"], a["capex"])
 
-    def test_extra_agent_effect_affects_net_hours(self):
-        old = m.A["extra_minutes_saved_per_agent_run"]
-        try:
-            m.A["extra_minutes_saved_per_agent_run"] = 0
-            a = m.assess("base", "ai")
-            m.A["extra_minutes_saved_per_agent_run"] = 10
-            b = m.assess("base", "ai")
-            self.assertAlmostEqual(
-                b["net_hours_before_fixed_support"]
-                - a["net_hours_before_fixed_support"],
-                a["agent_runs"] / 6,
-            )
-            self.assertAlmostEqual(
-                a["full_resource_unit_cost"] - b["full_resource_unit_cost"], 125
-            )
-        finally:
-            m.A["extra_minutes_saved_per_agent_run"] = old
+    def test_reuse_not_free_and_conditional(self):
+        x = m.assess(450, "base", "reuse", 36)
+        self.assertGreater(x["cloud_monthly"], 0)
+        self.assertGreater(x["licenses_monthly"], 0)
+        self.assertEqual(x["functional_equivalence_status"], "fit_gap_pending")
 
-    def test_schedule(self):
-        self.assertEqual(m.assess("base", "classic")["weeks"], 16)
-        self.assertEqual(m.assess("base", "ai")["weeks"], 17)
-        for opt in ["classic", "ai"]:
-            for i, r in enumerate(m.A["resources"]):
-                self.assertEqual(
-                    sum(t[opt + "_role_hours"][i] for t in m.A["schedule"]),
-                    r[opt + "_hours"],
-                )
+    def test_exit_and_annual_events(self):
+        x = m.assess(450, "base", "reuse", 36)
+        self.assertGreater(x["monthly"][-1]["exit_cost"], 0)
+        self.assertEqual(sum(f["exit_cost"] > 0 for f in x["monthly"]), 1)
+        self.assertGreater(sum(f["annual_cost"] for f in x["monthly"]), 0)
 
-    def test_thresholds(self):
-        r = m.outputs()
-        for opt, q in r["economic_break_even_annual_requests"].items():
-            self.assertAlmostEqual(
-                m.assess("base", opt, {"annual_requests": q})["economic_npv"],
-                0,
-                places=4,
-            )
+    def test_payback_recross(self):
+        self.assertIsNone(m.payback([-100, 110, -20]))
+        self.assertAlmostEqual(m.payback([-100, 110, 20]), 1 / 1.1)
 
-    def test_totals(self):
-        for key in m.A["scenarios"]:
-            for opt in ["classic", "ai"]:
-                x = m.assess(key, opt)
-                self.assertEqual(len(x["monthly"]), 37)
-                self.assertAlmostEqual(x["tco"], sum(f["cost"] for f in x["monthly"]))
-                self.assertAlmostEqual(
-                    x["economic_npv"], sum(f["economic_pv"] for f in x["monthly"])
-                )
+    def test_threshold_reproduces_zero(self):
+        x = m.assess(1000, "base", "reuse", 60)
+        y = m.assess(
+            1000,
+            "base",
+            "reuse",
+            60,
+            {"benefit_factor": x["break_even_benefit_factor"]},
+        )
+        self.assertAlmostEqual(y["economic_npv"], 0, places=4)
 
 
 if __name__ == "__main__":
